@@ -1,0 +1,213 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="A practical calculator for scientific, engineering, industrial costing, GST and finance calculations."><meta name="theme-color" content="#e8eae4"><title>MechaniCalc — Engineering Calculator</title>
+<meta name="claude:search" content="MechaniCalc is a scientific calculator combined with engineering, electrical, airflow, costing, GST and loan calculators, a unit converter, a custom formula builder with a numeric solver, and a plain-language input bar. It looks like a drafting-table instrument with a dark brass readout. Similar to an engineer's handbook calculator or a Casio with a formula library.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8eae4;--pn:#f6f7f2;--ink:#17232e;--mut:#5b6872;--ln:#c8cec6;--ac:#a8650f;--acf:#fff;--dk:#14212b;--dkt:#e9c46f;--ok:#2b7a4b;--er:#b0402e;--key:#dde1d9;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1418;--pn:#172029;--ink:#e3e8e4;--mut:#8a98a2;--ln:#2a3641;--ac:#e2aa4c;--acf:#1a1205;--dk:#080c0f;--dkt:#f0c76e;--ok:#5fc08a;--er:#ef8a74;--key:#202c37;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1418;--pn:#172029;--ink:#e3e8e4;--mut:#8a98a2;--ln:#2a3641;--ac:#e2aa4c;--acf:#1a1205;--dk:#080c0f;--dkt:#f0c76e;--ok:#5fc08a;--er:#ef8a74;--key:#202c37;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;min-height:100vh}
+header{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--ln);background:var(--pn)}
+.br{font-weight:600;font-size:20px;letter-spacing:.2px}.br b{color:var(--ac)}
+#nl{flex:1;min-width:260px;display:flex;gap:8px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+button{font:inherit;cursor:pointer;border:1px solid var(--ln);background:var(--key);color:var(--ink);border-radius:6px;padding:8px 14px}
+button.pri{background:var(--ac);color:var(--acf);border-color:var(--ac);font-weight:600}
+#nlmsg{padding:0 20px;color:var(--mut)}#nlmsg:not(:empty){padding:10px 20px;border-bottom:1px solid var(--ln)}
+nav{display:flex;gap:2px;padding:0 20px;overflow-x:auto;border-bottom:1px solid var(--ln);background:var(--pn)}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:12px 14px;color:var(--mut);white-space:nowrap}
+nav button.on{color:var(--ink);border-color:var(--ac);font-weight:600}
+main{max-width:1080px;margin:0 auto;padding:20px}
+.two{display:grid;grid-template-columns:260px 1fr;gap:20px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:18px}
+h2{margin:0 0 4px;font-size:20px}h3{margin:16px 0 6px;font-size:14px;color:var(--mut);font-weight:600}
+.mono,pre{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.cat{margin:14px 0 4px;font-size:13px;font-weight:600;color:var(--mut)}
+.li{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px}.li:hover{background:var(--key)}.li.on{background:var(--key);font-weight:600;box-shadow:inset 3px 0 var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+label{display:block;font-size:13px;color:var(--mut)}label input,label select{margin-top:4px;color:var(--ink);font-size:15px}
+.u{font-size:12px;color:var(--mut)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.rv{background:var(--dk);color:var(--dkt);border-radius:8px;padding:12px 14px}.rv small{display:block;color:#9fb0bb;font-size:12px}.rv b{font:500 22px "IBM Plex Mono",monospace;word-break:break-all}
+pre{background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:10px;overflow-x:auto;margin:6px 0;font-size:13px;white-space:pre-wrap}
+.err{color:var(--er)}.ok{color:var(--ok)}.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--ln);padding:5px 6px;text-align:left}
+/* calculator */
+.calc{max-width:440px;margin:0 auto}
+#disp{background:var(--dk);border-radius:12px;padding:14px 16px;margin-bottom:12px;box-shadow:inset 0 2px 8px #0008}
+#disp input{background:none;border:0;color:#9fb0bb;font:400 18px "IBM Plex Mono",monospace;padding:4px 0;text-align:right}
+#rs{color:var(--dkt);font:500 40px "IBM Plex Mono",monospace;text-align:right;min-height:52px;overflow-x:auto;white-space:nowrap}
+.kp{display:grid;gap:7px}.k4{grid-template-columns:repeat(4,1fr)}.k5{grid-template-columns:repeat(5,1fr);margin-bottom:7px}
+.kp button{padding:13px 0;font-size:17px;background:var(--pn);font-family:"IBM Plex Mono",monospace}.k5 button{font-size:14px;padding:9px 0;background:var(--key)}
+.kp .op{background:var(--key);color:var(--ac);font-weight:600}.kp .eq{background:var(--ac);color:var(--acf);font-weight:600}
+#report{margin-top:18px;border-top:2px solid var(--ink);padding-top:12px}
+@media print{body *{visibility:hidden}#report,#report *{visibility:visible}#report{position:absolute;left:0;top:0;width:100%;color:#000;background:#fff;padding:16px}}
+</style></head><body>
+<header><div class="br">Mechani<b>Calc</b></div><form id="nl"><input id="nlq" aria-label="Plain-language calculation" placeholder="Try: torque for 75 kW motor at 1450 RPM"><button class="pri">Calculate</button></form></header>
+<div id="nlmsg" role="status"></div><nav id="tabs"></nav><main id="main"></main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fmt=(x,d=6)=>Number.isFinite(x)?(+x.toPrecision(12)).toLocaleString('en-IN',{maximumFractionDigits:d}):'—';
+/* ---------- expression evaluator (no eval) ---------- */
+let DEG=true;const R=x=>DEG?x*Math.PI/180:x,D=x=>DEG?x*180/Math.PI:x;
+const fact=n=>{if(n<0||n!==Math.floor(n)||n>170)throw Error('Factorial needs an integer from 0 to 170');let r=1;for(let i=2;i<=n;i++)r*=i;return r};
+const FN={sin:x=>Math.sin(R(x)),cos:x=>Math.cos(R(x)),tan:x=>Math.tan(R(x)),asin:x=>D(Math.asin(x)),acos:x=>D(Math.acos(x)),atan:x=>D(Math.atan(x)),ln:Math.log,log:Math.log10,sqrt:Math.sqrt,abs:Math.abs,exp:Math.exp};
+function ev(s,vars={}){
+ const source=String(s).replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi').replace(/√/g,'sqrt');
+ const re=/\s*(?:(\d*\.?\d+(?:e[+-]?\d+)?)|([A-Za-z_]\w*)|([-+*\/^%(),!]))/iy,t=[];let pos=0;
+ while(pos<source.length){re.lastIndex=pos;const m=re.exec(source);if(!m)throw Error('Invalid character at position '+pos);t.push(m[1]||m[2]||m[3]);pos=re.lastIndex}
+ if(!t.length)throw Error('Empty expression');let i=0;const C={pi:Math.PI,e:Math.E,...vars};
+ const ex=()=>{let v=tm();while(t[i]=='+'||t[i]=='-'){const o=t[i++],r=tm();v=o=='+'?v+r:v-r}return v};
+ const tm=()=>{let v=un();while(t[i]=='*'||t[i]=='/'){const o=t[i++],r=un();if(o=='/'&&r===0)throw Error('Division by zero');v=o=='*'?v*r:v/r}return v};
+ const un=()=>{if(t[i]=='-'){i++;return -un()}if(t[i]=='+'){i++;return un()}return pw()};
+ const pw=()=>{const b=pf();if(t[i]=='^'){i++;return Math.pow(b,un())}return b};
+ const pf=()=>{let v=at();while(t[i]=='!'){i++;v=fact(v)}if(t[i]=='%'){i++;v/=100}return v};
+ const at=()=>{const k=t[i++];if(k===undefined)throw Error('Incomplete expression');
+  if(k=='('){const v=ex();if(t[i++]!=')')throw Error('Missing )');return v}
+  if(/^[\d.]/.test(k))return parseFloat(k);const kl=k.toLowerCase();
+  if(t[i]=='('&&FN[kl]){i++;const v=ex();if(t[i++]!=')')throw Error('Missing )');return FN[kl](v)}
+  if(k in C)return C[k];if(kl in C)return C[kl];throw Error('Unknown name: '+k)};
+ const v=ex();if(i<t.length)throw Error('Unexpected '+t[i]);if(!Number.isFinite(v))throw Error('Result is not a finite number');return v}
+/* ---------- calculation registry ---------- */
+const NU='(\\d+(?:\\.\\d+)?)';
+const num=(k,l,u,d,nl,f={})=>({k,l,u,d,nl,...f}),sel=(k,l,opts,d)=>({k,l,opts,d});
+const r2=x=>Math.round((x+Number.EPSILON)*100)/100;
+const M=[
+{id:'torque',cat:'Motors',name:'Motor shaft torque',kw:[/torque/,/motor/,/\bkw\b/],f:'T = 30000·P / (π·N)  (≈ 9549.3·P / N)',
+ in:[num('P','Power','kW',null,NU+'\\s*(?:kw|kilowatt)'),num('N','Speed','rpm',null,NU+'\\s*rpm')],
+ as:['Torque at the shaft for the stated power. Losses before the shaft are not included.','The common constant 9550 is a rounded 30000/π = 9549.297.'],
+ run:v=>{const T=30000*v.P/(Math.PI*v.N);return{out:[['Torque',T,'N·m'],['Angular speed',2*Math.PI*v.N/60,'rad/s'],['Power in horsepower',v.P/.7456998716,'hp']],steps:[`T = 30000 × ${v.P} ÷ (π × ${v.N})`,`T = ${fmt(T)} N·m`]}},
+ tests:[[{P:75,N:1450},0,493.93,.01],[{P:11,N:1470},0,71.46,.01]]},
+{id:'current',cat:'Motors',name:'Three-phase motor current',kw:[/current|ampere|amps/,/three.?phase|3.?phase|motor/],f:'I = P·1000 / (√3 · V · cosφ · η)',
+ in:[num('P','Shaft power','kW',null,NU+'\\s*(?:kw)'),num('V','Line voltage','V',415,NU+'\\s*v\\b'),num('pf','Power factor','',0.85,'pf\\s*(?:of|=)?\\s*(\\d?\\.\\d+)',{max:1}),num('eta','Efficiency','%',92,NU+'\\s*%',{p:1})],
+ as:['Balanced three-phase load, steady running at the stated load.','Power factor and efficiency are inputs; defaults shown are typical, not nameplate values.','Starting current is not estimated here.'],
+ run:v=>{const I=v.P*1000/(Math.sqrt(3)*v.V*v.pf*v.eta/100),kva=Math.sqrt(3)*v.V*I/1000;return{out:[['Line current',I,'A'],['Apparent power',kva,'kVA'],['Input power',v.P/(v.eta/100),'kW']],steps:[`I = ${v.P}×1000 ÷ (√3 × ${v.V} × ${v.pf} × ${v.eta/100})`,`I = ${fmt(I)} A`]}},
+ tests:[[{P:75,V:415,pf:.85,eta:92},0,133.45,.05]]},
+{id:'gear',cat:'Gearbox',name:'Gearbox ratio and output torque',kw:[/gear/,/ratio/,/reduction/,/output speed/],f:'i = N_in / N_out ;  T_out = T_in · i · η',
+ in:[num('Ni','Input speed','rpm',null,'(?:motor|input) speed\\s*(?:is|=|of)?\\s*'+NU),num('No','Output speed','rpm',null,'output speed\\s*(?:is|=|of)?\\s*'+NU),num('Ti','Input torque (optional)','N·m',null,null,{o:1}),num('eta','Gear efficiency','%',96,null,{p:1})],
+ as:['Single overall ratio; efficiency applies to torque only.','Service factor is not applied. Select the gearbox after multiplying by the duty factor.'],
+ run:v=>{const i=v.Ni/v.No,out=[['Reduction ratio',i,': 1']],st=[`i = ${v.Ni} ÷ ${v.No} = ${fmt(i)}`];if(v.Ti!=null){const T=v.Ti*i*v.eta/100;out.push(['Output torque',T,'N·m']);st.push(`T_out = ${v.Ti} × ${fmt(i)} × ${v.eta/100} = ${fmt(T)} N·m`)}return{out,steps:st}},
+ tests:[[{Ni:1450,No:20,Ti:null,eta:96},0,72.5,1e-9],[{Ni:1450,No:20,Ti:100,eta:96},1,6960,.01]]},
+{id:'duct',cat:'Airflow',name:'Duct airflow and velocity pressure',kw:[/airflow|air flow/,/duct/,/m\/s/,/cfm|cmh/],f:'Q = (π·D²/4)·v ;  Qn = Q·(273.15/T)·(p/101.325) ;  p_v = ½·ρ·v²',
+ in:[num('D','Duct diameter','mm',null,NU+'\\s*mm'),num('v','Air velocity','m/s',null,NU+'\\s*m/s'),num('T','Gas temperature','°C',20,'(?:at\\s*)?'+NU+'\\s*°?c\\b',{z:1,neg:1,min:-273.149}),num('p','Absolute pressure','kPa',101.325)],
+ as:['Round duct, dry air, ideal gas (R = 287.058 J/kg·K). Actual flow is at the stated T and p.','Normal flow is referred to 0 °C and 101.325 kPa.','Friction loss is not included.'],
+ run:v=>{const A=Math.PI*(v.D/1000)**2/4,Q=A*v.v,TK=v.T+273.15,rho=v.p*1000/(287.058*TK);return{out:[['Actual flow',Q*3600,'m³/h'],['Actual flow',Q,'m³/s'],['Actual flow',Q*2118.88,'CFM'],['Normal flow',Q*3600*273.15/TK*v.p/101.325,'Nm³/h'],['Duct area',A,'m²'],['Air density',rho,'kg/m³'],['Velocity pressure',.5*rho*v.v**2,'Pa']],steps:[`A = π × (${v.D}/1000)² ÷ 4 = ${fmt(A)} m²`,`Q = ${fmt(A)} × ${v.v} = ${fmt(Q)} m³/s`,`ρ = ${v.p}×1000 ÷ (287.058 × ${fmt(TK)}) = ${fmt(rho)} kg/m³`]}},
+ tests:[[{D:500,v:18,T:20,p:101.325},0,12723.45,.1],[{D:500,v:18,T:20,p:101.325},5,1.2041,.001]]},
+{id:'fan',cat:'Airflow',name:'Fan or blower power',kw:[/fan|blower/,/power/],f:'P_air = Q·Δp ;  P_shaft = P_air / η',
+ in:[num('Q','Flow','m³/h',null,NU+'\\s*m³/h'),num('dp','Total pressure rise','Pa',null,NU+'\\s*pa\\b'),num('eta','Total efficiency','%',65,null,{p:1})],
+ as:['Total (not static) pressure rise. Drive and motor losses are not included.'],
+ run:v=>{const a=v.Q/3600*v.dp/1000,s=a/(v.eta/100);return{out:[['Air power',a,'kW'],['Shaft power',s,'kW']],steps:[`P_air = ${v.Q}/3600 × ${v.dp} ÷ 1000 = ${fmt(a)} kW`,`P_shaft = ${fmt(a)} ÷ ${v.eta/100} = ${fmt(s)} kW`]}},
+ tests:[[{Q:3600,dp:1000,eta:50},0,1,1e-9],[{Q:3600,dp:1000,eta:50},1,2,1e-9]]},
+{id:'pump',cat:'Pumps',name:'Pump hydraulic and shaft power',kw:[/pump/],f:'P_h = ρ·g·Q·H ;  P_shaft = P_h / η ;  P_motor = P_shaft·SF',
+ in:[num('Q','Flow','m³/h',null,NU+'\\s*m³/h'),num('H','Total head','m',null,NU+'\\s*m\\b'),num('rho','Fluid density','kg/m³',1000),num('eta','Pump efficiency','%',70,null,{p:1}),num('sf','Motor service factor','',1.15)],
+ as:['g = 9.80665 m/s². Head is total dynamic head including pipe losses.','Service factor 1.15 is an input you should confirm against your standard.'],
+ run:v=>{const h=v.rho*9.80665*(v.Q/3600)*v.H/1000,s=h/(v.eta/100);return{out:[['Hydraulic power',h,'kW'],['Shaft power',s,'kW'],['Motor power required',s*v.sf,'kW']],steps:[`P_h = ${v.rho} × 9.80665 × ${v.Q}/3600 × ${v.H} ÷ 1000 = ${fmt(h)} kW`,`P_shaft = ${fmt(h)} ÷ ${v.eta/100} = ${fmt(s)} kW`]}},
+ tests:[[{Q:36,H:50,rho:1000,eta:70,sf:1.15},0,4.9033,.001],[{Q:36,H:50,rho:1000,eta:70,sf:1.15},1,7.0047,.001]]},
+{id:'dp',cat:'Airflow',name:'Duct pressure drop (Darcy–Weisbach)',kw:[/pressure drop|pressure loss|friction/,/duct|pipe/,/reynolds|darcy/],f:'Δp = (f·L/D + ΣK)·ρ·v²/2 ;  Re = ρ·v·D/μ ;  f = 0.25 / [log10(ε/3.7D + 5.74/Re^0.9)]²',
+ in:[num('Q','Flow','m³/h',null,NU+'\\s*(?:m³/h|cmh)'),num('D','Duct diameter','mm',null,NU+'\\s*mm'),num('L','Straight length','m',null,'length\\s*(?:of|is|=)?\\s*'+NU),num('e','Wall roughness ε','mm',0.15,null,{z:1}),num('K','Fittings ΣK','',0,null,{z:1}),num('T','Gas temperature','°C',20,null,{neg:1,min:-273.149}),num('p','Absolute pressure','kPa',101.325)],
+ as:['Round duct, dry air as an ideal gas; viscosity from Sutherland’s law.','Friction factor: 64/Re below Re 2300, Swamee–Jain above it (valid for Re 5000 to 10⁸). Between 2300 and 4000 the flow is transitional and the result is unreliable.','Roughness 0.15 mm is typical for galvanised steel. Confirm it for your duct material.','Fitting losses use the ΣK you enter; none are assumed. Add the result to the fan total pressure rise.'],
+ run:v=>{const A=Math.PI*(v.D/1000)**2/4,vel=v.Q/3600/A,TK=v.T+273.15,rho=v.p*1000/(287.058*TK),mu=1.716e-5*Math.pow(TK/273.15,1.5)*(383.55/(TK+110.4)),Re=rho*vel*(v.D/1000)/mu,f=Re<2300?64/Re:.25/Math.pow(Math.log10(v.e/v.D/3.7+5.74/Math.pow(Re,.9)),2),q=rho*vel*vel/2,a=f*v.L/(v.D/1000)*q,b=v.K*q;return{out:[['Friction loss',a,'Pa',1],['Fitting loss',b,'Pa',1],['Total pressure drop',a+b,'Pa',1],['Velocity',vel,'m/s'],['Reynolds number',Re,'',0],['Friction factor',f,'',5]],steps:[`v = ${v.Q}/3600 ÷ ${fmt(A)} m² = ${fmt(vel)} m/s`,`ρ = ${fmt(rho)} kg/m³ ,  μ = ${fmt(mu*1e6,4)}×10⁻⁶ Pa·s`,`Re = ${fmt(Re,0)} ${Re<2300?'(laminar)':Re<4000?'(transitional, unreliable)':'(turbulent)'}`,`f = ${fmt(f,5)}`,`Δp = (${fmt(f,5)} × ${v.L} ÷ ${v.D/1000} + ${v.K}) × ${fmt(q)} = ${fmt(a+b,1)} Pa`]}},
+ tests:[[{Q:12723.45,D:500,L:100,e:0.15,K:0,T:20,p:101.325},0,631.4,6.3],[{Q:12723.45,D:500,L:100,e:0.15,K:2,T:20,p:101.325},1,390.1,4]]},
+{id:'bearing',cat:'Bearings',name:'Bearing L10 life',kw:[/bearing|l10/],f:'L10 = (C/P)^p  [million rev] ;  L10h = L10·10⁶ / (60·n)',
+ in:[num('C','Dynamic load rating C','kN',null,'c\\s*=?\\s*'+NU+'\\s*kn'),num('P','Equivalent load P','kN',null,'p\\s*=?\\s*'+NU+'\\s*kn'),num('n','Speed','rpm',null,NU+'\\s*rpm'),sel('p','Type',[['3','Ball (p = 3)'],['3.3333333333','Roller (p = 10/3)']],'3')],
+ as:['Basic rating life at 90 % reliability. No modification factors (a1, aISO).'],
+ run:v=>{const L=Math.pow(v.C/v.P,+v.p);return{out:[['L10',L,'million rev'],['L10h',L*1e6/(60*v.n),'hours']],steps:[`L10 = (${v.C}/${v.P})^${fmt(+v.p,4)} = ${fmt(L)} Mrev`,`L10h = ${fmt(L)}×10⁶ ÷ (60 × ${v.n})`]}},
+ tests:[[{C:30,P:10,n:1000,p:'3'},0,27,1e-9],[{C:30,P:10,n:1000,p:'3'},1,450,1e-9]]},
+{id:'gst',cat:'GST',name:'GST invoice split',kw:[/gst/,/tax/,/invoice/],f:'Exclusive: GST = base·r ;  Inclusive: base = amount·100/(100+r)',
+ in:[num('amt','Amount','₹',null,'(?:on|of|₹|rs\\.?)\\s*'+NU),num('r','GST rate','%',18,NU+'\\s*%',{z:1,p:1}),sel('mode','Amount is',[['ex','Exclusive of GST'],['in','Inclusive of GST']],'ex'),sel('sup','Supply',[['intra','Within state (CGST + SGST)'],['inter','Interstate (IGST)']],'intra')],
+ as:['Each tax line is rounded to the paisa. Where the tax is odd in paise, SGST takes the remainder.','Cess, TCS and ITC set-off are not handled.'],
+ run:v=>{const inc=v.mode=='in',base=inc?r2(v.amt*100/(100+v.r)):v.amt,tax=inc?r2(v.amt-base):r2(base*v.r/100),intra=v.sup=='intra',c=intra?r2(tax/2):0,s=intra?r2(tax-c):0,ig=intra?0:tax;return{out:[['Taxable value',base,'₹',2],['CGST',c,'₹',2],['SGST',s,'₹',2],['IGST',ig,'₹',2],['Total GST',tax,'₹',2],['Invoice total',r2(base+tax),'₹',2]],steps:[inc?`Taxable = ${v.amt} × 100 ÷ (100 + ${v.r}) = ${fmt(base,2)}`:`GST = ${v.amt} × ${v.r}% = ${fmt(tax,2)}`,`Total = ${fmt(base,2)} + ${fmt(tax,2)} = ${fmt(r2(base+tax),2)}`]}},
+ tests:[[{amt:10000,r:18,mode:'ex',sup:'intra'},5,11800,.001],[{amt:10000,r:18,mode:'ex',sup:'intra'},1,900,.001],[{amt:11800,r:18,mode:'in',sup:'inter'},0,10000,.001]]},
+{id:'emi',cat:'Finance',name:'Loan EMI',kw:[/emi/,/loan/,/instal/],f:'EMI = P·r·(1+r)ⁿ / ((1+r)ⁿ − 1),  r = annual rate / 1200',
+ in:[num('P','Loan amount','₹',null,'(?:loan|₹|rs\\.?)\\s*(?:of\\s*)?'+NU),num('a','Annual interest','%',null,NU+'\\s*%',{z:1}),num('n','Tenure','months',null,NU+'\\s*months',{integer:1})],
+ as:['Fixed rate, equal monthly instalments in arrears, no fees.'],
+ run:v=>{const r=v.a/1200,e=r==0?v.P/v.n:v.P*r*Math.pow(1+r,v.n)/(Math.pow(1+r,v.n)-1);return{out:[['Monthly EMI',r2(e),'₹',2],['Total payable',r2(e*v.n),'₹',2],['Total interest',r2(e*v.n-v.P),'₹',2]],steps:[`r = ${v.a}/1200 = ${fmt(r,8)}`,`EMI = ${fmt(e,2)}`]}},
+ tests:[[{P:1000000,a:9,n:120},0,12667.58,.02],[{P:1200,a:0,n:12},0,100,1e-9]]},
+{id:'cost',cat:'Costing',name:'Manufacturing cost per MT',kw:[/cost/,/\bmt\b/,/manufactur/,/kwh/],f:'Variable/MT = raw + kWh·tariff + fuel + labour + media + maint + packing ;  break-even = fixed ÷ (price − variable)',
+ in:[num('raw','Raw material','₹/MT',null),num('kwh','Electricity','kWh/MT',null,NU+'\\s*kwh'),num('tar','Tariff','₹/kWh',null),num('fuel','Fuel','₹/MT',0,null,{z:1}),num('lab','Labour','₹/MT',0,null,{z:1}),num('med','Media and liners','₹/MT',0,null,{z:1}),num('mai','Maintenance','₹/MT',0,null,{z:1}),num('pak','Packaging','₹/MT',0,null,{z:1}),num('qty','Production','MT/month',null),num('fix','Fixed cost','₹/month',0,null,{z:1}),num('price','Selling price (optional)','₹/MT',null,null,{o:1})],
+ as:['All variable heads are per MT of saleable output. Moisture loss is assumed to be inside the raw material cost.','Administrative cost, depreciation and finance cost belong in Fixed cost and are not split here.'],
+ run:v=>{const el=v.kwh*v.tar,vc=v.raw+el+v.fuel+v.lab+v.med+v.mai+v.pak,out=[['Variable cost',vc,'₹/MT',2],['Electricity',el,'₹/MT',2],['Variable cost, monthly',vc*v.qty,'₹',0],['Total cost incl. fixed',vc+v.fix/v.qty,'₹/MT',2]],st=[`Electricity = ${v.kwh} × ${v.tar} = ${fmt(el,2)}`,`Variable = ${fmt(vc,2)} ₹/MT`];
+  if(v.price!=null){const c=v.price-vc;out.push(['Contribution',c,'₹/MT',2],['Gross margin',v.price?c/v.price*100:0,'%',2]);if(c>0)out.push(['Break-even',v.fix/c,'MT/month',1]);st.push(`Contribution = ${v.price} − ${fmt(vc,2)} = ${fmt(c,2)}`)}return{out,steps:st}},
+ tests:[[{raw:1000,kwh:120,tar:7,fuel:0,lab:0,med:0,mai:0,pak:0,qty:100,fix:0,price:null},0,1840,1e-9],[{raw:1000,kwh:120,tar:7,fuel:0,lab:0,med:0,mai:0,pak:0,qty:100,fix:50000,price:2340},6,100,1e-9]]}
+];
+/* ---------- units ---------- */
+const U={Length:{m:1,mm:.001,cm:.01,km:1e3,in:.0254,ft:.3048,yd:.9144,mile:1609.344},Area:{'m²':1,'cm²':1e-4,'mm²':1e-6,'ft²':.09290304,'in²':6.4516e-4,acre:4046.8564224},Volume:{'m³':1,L:.001,mL:1e-6,'ft³':.028316846592,'US gal':.003785411784},Mass:{kg:1,g:.001,t:1e3,lb:.45359237,oz:.028349523125},Density:{'kg/m³':1,'g/cm³':1e3,'lb/ft³':16.01846337},Pressure:{Pa:1,kPa:1e3,bar:1e5,MPa:1e6,psi:6894.757293,atm:101325,mmHg:133.322387,mmH2O:9.80665},Power:{W:1,kW:1e3,MW:1e6,hp:745.6998716,'BTU/h':.29307107},Energy:{J:1,kJ:1e3,MJ:1e6,kWh:3.6e6,kcal:4184,BTU:1055.05585},Torque:{'N·m':1,'kgf·m':9.80665,'lbf·ft':1.3558179483},Speed:{rpm:1,'rad/s':60/(2*Math.PI),Hz:60},Flow:{'m³/s':1,'m³/h':1/3600,'L/s':.001,'L/min':1/60000,CFM:4.71947443e-4,'US gpm':6.30901964e-5},Velocity:{'m/s':1,'km/h':1/3.6,'ft/s':.3048,mph:.44704,'ft/min':.00508},Viscosity:{'Pa·s':1,cP:.001,P:.1},Temperature:null};
+const toK={'°C':x=>x+273.15,'°F':x=>(x-32)*5/9+273.15,K:x=>x},fromK={'°C':x=>x-273.15,'°F':x=>(x-273.15)*9/5+32,K:x=>x};
+const conv=(c,v,a,b)=>c=='Temperature'?fromK[b](toK[a](v)):v*U[c][a]/U[c][b];
+/* ---------- state, history ---------- */
+let tab='calc',cur=M[0],last=0,fx={};
+const hist=()=>S.g('mc_hist',[]);
+function log(e){const h=hist();h.unshift({t:Date.now(),...e});S.s('mc_hist',h.slice(0,60))}
+const TABS=[['calc','Calculator'],['eng','Engineering'],['conv','Convert'],['fx','Formulas'],['his','History']];
+function go(t){tab=t;$('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="${k==t?'on':''}" data-t="${k}">${l}</button>`).join('');({calc:vCalc,eng:vEng,conv:vConv,fx:vFx,his:vHis})[t]()}
+$('#tabs').onclick=e=>{const t=e.target.dataset.t;if(t)go(t)};
+/* ---------- calculator ---------- */
+const K={'÷':'/','×':'*','−':'-','x²':'^2','xʸ':'^','√':'sqrt(','sin':'sin(','cos':'cos(','tan':'tan(','ln':'ln(','log':'log('};
+function vCalc(){const sci=['sin','cos','tan','ln','log','√','x²','xʸ','π','e','(',')','!','%','DEG'],main=['AC','⌫','Ans','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','00','='];
+ $('#main').innerHTML=`<div class="calc"><div id="disp"><input id="ex" aria-label="Expression" autocomplete="off" inputmode="text" placeholder="Type or tap"><div id="rs">0</div></div><div class="kp k5">${sci.map(k=>`<button data-k="${k}" ${k=='DEG'?'id="dg"':''}>${k=='DEG'?(DEG?'DEG':'RAD'):k}</button>`).join('')}</div><div class="kp k4">${main.map(k=>`<button data-k="${k}" class="${k=='='?'eq':'÷×−+'.includes(k)||k=='AC'||k=='⌫'?'op':''}">${k}</button>`).join('')}</div></div>`;
+ const e=$('#ex');const prev=()=>{try{$('#rs').textContent=e.value?fmt(ev(e.value,{Ans:last}),10):'0'}catch(x){}};
+ const commit=()=>{try{const r=ev(e.value,{Ans:last});$('#rs').textContent=fmt(r,10);log({title:'Calculator',sum:e.value+' = '+fmt(r,10),ex:e.value});last=r;e.value=String(+r.toPrecision(12))}catch(x){$('#rs').textContent=x.message;$('#rs').style.fontSize='16px';setTimeout(()=>$('#rs')&&($('#rs').style.fontSize=''),1800)}};
+ e.oninput=prev;e.onkeydown=ev2=>{if(ev2.key=='Enter')commit()};
+ $('.calc').onclick=c=>{const k=c.target.dataset.k;if(!k)return;
+  if(k=='AC')e.value='';else if(k=='⌫')e.value=e.value.slice(0,-1);else if(k=='=')return commit();else if(k=='DEG'){DEG=!DEG;c.target.textContent=DEG?'DEG':'RAD'}else e.value+=K[k]??k;prev()}}
+/* ---------- engineering ---------- */
+function vEng(){$('#main').innerHTML=`<div class="two"><aside><input id="sq" aria-label="Search calculations" placeholder="Search calculations"><div id="ml"></div><div class="row"><button id="st">Run all self-tests</button></div></aside><section class="pn" id="mp"></section></div>`;
+ const list=()=>{const q=$('#sq').value.toLowerCase(),cats={};M.filter(m=>(m.name+m.cat).toLowerCase().includes(q)).forEach(m=>(cats[m.cat]=cats[m.cat]||[]).push(m));$('#ml').innerHTML=Object.entries(cats).map(([c,a])=>`<div class="cat">${c}</div>`+a.map(m=>`<button class="li ${m.id==cur.id?'on':''}" data-m="${m.id}">${m.name}</button>`).join('')).join('')||'<p class="u">No match. Try a word like pump, GST or torque.</p>'};
+ $('#sq').oninput=list;$('#ml').onclick=e=>{const id=e.target.dataset.m;if(id){openMod(id);list()}};$('#st').onclick=()=>{$('#mp').innerHTML=selfTest()};list();openMod(cur.id,fx._pre)}
+function openMod(id,pre={}){cur=M.find(m=>m.id==id);if(tab!='eng'){go('eng');}const p=pre||{};
+ $('#mp').innerHTML=`<h2>${cur.name}</h2><div class="u">${cur.cat}</div><pre>${esc(cur.f)}</pre><div class="grid">${cur.in.map(i=>i.opts?`<label>${i.l}<select id="f_${i.k}">${i.opts.map(([v,t])=>`<option value="${v}" ${(p[i.k]??i.d)==v?'selected':''}>${t}</option>`).join('')}</select></label>`:`<label>${i.l} <span class="u">${i.u}</span><input id="f_${i.k}" inputmode="decimal" autocomplete="off" value="${p[i.k]??i.d??''}"></label>`).join('')}</div><div id="rr"></div>`;
+ $('#mp').oninput=compute;compute()}
+function readIn(m){const v={},miss=[];for(const i of m.in){const el=$('#f_'+i.k),raw=el.value.trim();if(i.opts){v[i.k]=raw;continue}
+ if(raw===''){if(!i.o)miss.push(i.l);v[i.k]=null;continue}let x;try{x=ev(raw.replace(/,/g,''))}catch(e){throw Error(i.l+': enter a number')}
+ if(i.min!=null&&x<i.min)throw Error(`${i.l} must be at least ${i.min}`);if(i.integer&&!Number.isInteger(x))throw Error(`${i.l} must be a whole number`);if(i.neg){}else if(i.z?x<0:x<=0)throw Error(`${i.l} must be ${i.z?'0 or more':'greater than 0'}`);if(i.p&&x>100)throw Error(i.l+' cannot exceed 100 %');if(i.max&&x>i.max)throw Error(i.l+' cannot exceed '+i.max);v[i.k]=x}return{v,miss}}
+function compute(){const m=cur,box=$('#rr');if(!box)return;let r,res;try{r=readIn(m)}catch(e){box.innerHTML=`<p class="err">${e.message}</p>`;return}
+ if(r.miss.length){box.innerHTML=`<p class="u">Waiting for: ${r.miss.join(', ')}</p>`;return}
+ try{res=m.run(r.v)}catch(e){box.innerHTML=`<p class="err">${e.message}</p>`;return}
+ const ref='MC-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+(Math.abs([...JSON.stringify(r.v)+m.id].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7))%46656).toString(36).toUpperCase().padStart(3,'0');
+ box.innerHTML=`<div class="res">${res.out.map(o=>`<div class="rv"><small>${o[0]}</small><b>${fmt(o[1],o[3]??6)}</b> <small style="display:inline">${o[2]}</small></div>`).join('')}</div><div class="row"><button class="pri" id="lg">Save to history</button><button id="pr">Print report (Export → PDF)</button></div>
+ <div id="report"><h2>${m.name}</h2><div class="u">Project <input id="proj" style="width:200px;display:inline-block" placeholder="Project name"> · ${new Date().toLocaleDateString('en-IN')} · Ref ${ref}</div>
+ <h3>Inputs</h3><table>${m.in.filter(i=>r.v[i.k]!=null&&r.v[i.k]!=='').map(i=>`<tr><td>${i.l}</td><td class="mono">${i.opts?esc(i.opts.find(o=>o[0]==r.v[i.k])[1]):fmt(r.v[i.k])}</td><td>${i.u||''}</td></tr>`).join('')}</table>
+ <h3>Formula</h3><pre>${esc(m.f)}</pre><h3>Calculation steps</h3><pre>${res.steps.map(esc).join('\n')}</pre>
+ <h3>Results</h3><table>${res.out.map(o=>`<tr><td>${o[0]}</td><td class="mono">${fmt(o[1],o[3]??6)}</td><td>${o[2]}</td></tr>`).join('')}</table>
+ <h3>Assumptions and limitations</h3><ul>${m.as.map(a=>`<li>${a}</li>`).join('')}</ul><div class="u">Theoretical result for the stated inputs. Not an engineering approval.</div></div>`;
+ $('#lg').onclick=()=>{log({title:m.name,sum:res.out.slice(0,2).map(o=>`${o[0]} ${fmt(o[1],o[3]??6)} ${o[2]}`).join(' · '),mod:m.id,vals:r.v});$('#lg').textContent='Saved'};$('#pr').onclick=()=>window.print()}
+function selfTest(){let ok=0,n=0,rows=[];const chk=(name,got,exp,tol)=>{n++;const p=Math.abs(got-exp)<=tol;ok+=p;rows.push(`<tr><td>${name}</td><td class="mono">${fmt(got,6)}</td><td class="mono">${exp}</td><td class="${p?'ok':'err'}">${p?'pass':'FAIL'}</td></tr>`)};
+ M.forEach(m=>m.tests.forEach(([i,k,e,t])=>{try{chk(m.name,m.run(i).out[k][1],e,t)}catch(x){chk(m.name,NaN,e,t)}}));
+ DEG=true;[['2+3*4',14],['2^3^2',512],['-2^2',-4],['sin(30)',.5],['50%*200',100],['5!',120]].forEach(([s,e])=>chk('Evaluator '+s,ev(s),e,1e-9));
+ [['Power',1,'hp','kW',.7456998716],['Pressure',1,'bar','psi',14.5037738],['Temperature',100,'°C','°F',212],['Length',1,'ft','mm',304.8]].forEach(([c,v,a,b,e])=>chk(`Convert ${v} ${a} → ${b}`,conv(c,v,a,b),e,1e-4));
+ return`<h2>Self-tests: ${ok}/${n} passed</h2><table><tr><th>Test</th><th>Got</th><th>Expected</th><th></th></tr>${rows.join('')}</table>`}
+/* ---------- converter ---------- */
+function vConv(){const cats=[...Object.keys(U)];$('#main').innerHTML=`<div class="pn" style="max-width:640px;margin:auto"><h2>Unit converter</h2><div class="u">Only units of the same quantity can be converted.</div><div class="grid"><label>Quantity<select id="cc">${cats.map(c=>`<option>${c}</option>`).join('')}</select></label><label>Value<input id="cv" inputmode="decimal" value="1"></label><label>From<select id="ca"></select></label><label>To<select id="cb"></select></label></div><div class="rv"><small id="cl"></small><b id="co"></b></div></div>`;
+ const fill=()=>{const us=Object.keys($('#cc').value=='Temperature'?toK:U[$('#cc').value]);$('#ca').innerHTML=us.map(u=>`<option>${u}</option>`).join('');$('#cb').innerHTML=us.map((u,i)=>`<option ${i==1?'selected':''}>${u}</option>`).join('');run()};
+ const run=()=>{try{const v=ev($('#cv').value),r=conv($('#cc').value,v,$('#ca').value,$('#cb').value);$('#cl').textContent=`${$('#cv').value} ${$('#ca').value} =`;$('#co').textContent=fmt(r,8)+' '+$('#cb').value}catch(e){$('#co').textContent=e.message}};
+ $('#cc').onchange=fill;['#cv','#ca','#cb'].forEach(s=>$(s).oninput=run);$('#ca').onchange=$('#cb').onchange=run;fill()}
+/* ---------- formula builder ---------- */
+const vars=s=>[...new Set((s.replace(/(?<![\w.])\d+\.?\d*(?:e[+-]?\d+)?/gi,' ').match(/[A-Za-z_]\w*/g)||[]).filter(x=>!(x.toLowerCase() in FN)&&x.toLowerCase()!='pi'&&x!='e'&&x!='Ans'))];
+function solve(expr,vals,unk,target){const g=x=>ev(expr,{...vals,[unk]:x})-target,xs=[];for(let e=9;e>=-6;e-=.25)xs.push(-Math.pow(10,e));xs.push(0);for(let e=-6;e<=9;e+=.25)xs.push(Math.pow(10,e));
+ let pa=null,ga=null;for(const x of xs){let gx;try{gx=g(x)}catch(e){pa=null;continue}if(!Number.isFinite(gx)){pa=null;continue}if(gx===0)return x;if(pa!==null&&ga*gx<0){let a=pa,b=x,fa=ga;for(let i=0;i<200;i++){const m=(a+b)/2,fm=g(m);if(fa*fm<=0)b=m;else{a=m;fa=fm}}return(a+b)/2}pa=x;ga=gx}return null}
+function vFx(){const saved=S.g('mc_fx',[]);$('#main').innerHTML=`<div class="two"><aside><h3>Saved formulas</h3><div id="fl"></div></aside><section class="pn"><h2>Formula builder</h2><div class="u">Use letters for variables. Functions: sin cos tan ln log sqrt abs exp. Leave the unknown blank by choosing it under Find.</div><div class="grid"><label>Name<input id="fn" value="Potential energy"></label><label>Expression<input id="fe" value="m*g*h" autocomplete="off"></label></div><div id="fv"></div><div class="row"><button id="fs">Save formula</button></div><div id="fo"></div></section></div>`;
+ const list=()=>{const s=S.g('mc_fx',[]);$('#fl').innerHTML=s.length?s.map((f,i)=>`<div class="row" style="margin:2px 0"><button class="li" data-l="${i}">${esc(f.n)}<br><span class="u mono">${esc(f.e)}</span></button><button data-d="${i}" aria-label="Delete ${esc(f.n)}">×</button></div>`).join(''):'<p class="u">Nothing saved yet.</p>'};
+ const form=()=>{const vs=vars($('#fe').value);$('#fv').innerHTML=`<div class="grid">${vs.map(v=>`<label>${esc(v)}<input data-v="${esc(v)}" inputmode="decimal" value="${esc(fx[v]??'')}"></label>`).join('')}<label>Find<select id="fd"><option value="">Result</option>${vs.map(v=>`<option>${esc(v)}</option>`).join('')}</select></label><label id="tl" hidden>Result equals<input id="tg" inputmode="decimal" value="${esc(fx._t??'')}"></label></div>`;run()};
+ const run=()=>{const f=$('#fd')?.value;$('#tl').hidden=!f;const vals={};let miss=false;document.querySelectorAll('#fv [data-v]').forEach(i=>{fx[i.dataset.v]=i.value;if(i.dataset.v==f)return;try{vals[i.dataset.v]=ev(i.value)}catch(e){miss=true}});fx._t=$('#tg').value;const o=$('#fo');
+  try{if(miss)return o.innerHTML='<p class="u">Fill every variable except the one you are finding.</p>';
+   if(!f){const r=ev($('#fe').value,vals);o.innerHTML=`<div class="rv"><small>Result</small><b>${fmt(r,8)}</b></div>`;o.dataset.s=$('#fn').value+' = '+fmt(r,8)}
+   else{const t=ev($('#tg').value),r=solve($('#fe').value,vals,f,t);o.innerHTML=r==null?'<p class="err">No solution found between −10⁹ and 10⁹ for these values.</p>':`<div class="rv"><small>${esc(f)} (numeric solution, first root)</small><b>${fmt(r,8)}</b></div>`;o.dataset.s=f+' = '+(r==null?'none':fmt(r,8))}}catch(e){o.innerHTML=`<p class="err">${esc(e.message)}</p>`}};
+ $('#fe').oninput=form;$('#fv').oninput=run;$('#fv').onchange=run;$('#fn').oninput=()=>{};
+ $('#fs').onclick=()=>{const s=S.g('mc_fx',[]);s.unshift({n:$('#fn').value||'Untitled',e:$('#fe').value});S.s('mc_fx',s);list();log({title:'Formula: '+$('#fn').value,sum:$('#fo').dataset.s||$('#fe').value})};
+ $('#fl').onclick=e=>{const i=e.target.closest('[data-l]')?.dataset.l,d=e.target.dataset.d,s=S.g('mc_fx',[]);if(d!=null){s.splice(+d,1);S.s('mc_fx',s);list()}else if(i!=null){$('#fn').value=s[i].n;$('#fe').value=s[i].e;form()}};list();form()}
+/* ---------- history ---------- */
+function vHis(){const h=hist();$('#main').innerHTML=`<div class="pn"><h2>History</h2>${h.length?`<table>${h.map((e,i)=>`<tr><td><button class="li" data-i="${i}"><b>${esc(e.title)}</b><br><span class="u">${esc(e.sum)}</span></button></td><td class="u">${new Date(e.t).toLocaleString('en-IN')}</td></tr>`).join('')}</table><div class="row"><button id="hc">Clear history</button></div>`:'<p class="u">No calculations yet. Results you save appear here and reopen with one tap.</p>'}</div>`;
+ $('#main').onclick=e=>{if(e.target.id=='hc'){S.s('mc_hist',[]);vHis();return}const b=e.target.closest('[data-i]');if(!b)return;const x=h[b.dataset.i];if(x.mod){fx._pre=x.vals;tab='eng';go('eng');fx._pre=null}else if(x.ex){go('calc');$('#ex').value=x.ex;$('#ex').dispatchEvent(new Event('input'))}}}
+/* ---------- natural language ---------- */
+$('#nl').onsubmit=e=>{e.preventDefault();const q=$('#nlq').value.toLowerCase().replace(/(\d),(?=\d{3})/g,'$1'),msg=$('#nlmsg');if(!q.trim())return;
+ let best=null,bs=0;M.forEach(m=>{const s=m.kw.filter(r=>r.test(q)).length;if(s>bs){bs=s;best=m}});
+ if(!best){try{const r=ev(q);msg.textContent=`${$('#nlq').value} = ${fmt(r,10)}`;return}catch(x){msg.textContent='No matching calculation. Try “gearbox ratio if motor speed is 1450 RPM and output speed is 20 RPM”, or open Engineering to browse all.';return}}
+ const pre={},found=[],need=[];best.in.forEach(i=>{if(i.nl){const m=q.match(new RegExp(i.nl));if(m){pre[i.k]=m[1];found.push(`${i.l} = ${m[1]} ${i.u}`)}}});
+ best.in.forEach(i=>{if(!i.opts&&i.d==null&&!i.o&&pre[i.k]==null)need.push(i.l)});
+ fx._pre=pre;tab='eng';cur=best;go('eng');fx._pre=null;
+ msg.textContent=`Matched “${best.name}”. Read from your text: ${found.join(', ')||'nothing'}. ${need.length?'Still needed: '+need.join(', ')+'.':'Calculated below from the registry formula.'}`};
+go('calc');
+</script></body></html>
