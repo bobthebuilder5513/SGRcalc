@@ -1,0 +1,77 @@
+# MechaniCalc formula and calculation registry
+
+This catalogue describes the calculations currently exposed in the application. Each calculator shows its equation, inputs with units, intermediate steps, outputs, assumptions and limitations. It is a growing engineering reference library, not a claim that every possible machine design calculation is already covered.
+
+**Validation status:** each listed calculator has at least one deterministic regression vector in tests/calculations.test.js. Passing a regression vector verifies software implementation against that expected case; it does **not** independently certify the engineering model, its applicability, a design code or a real machine. Independent engineering review and reference-source verification remain required before safety-critical or commercial use.
+
+| ID | Category | Calculator | Core equation shown in app | Reference basis / validation route |
+|---|---|---|---|---|
+| torque | Motors | Motor shaft torque | T = 30000·P / (π·N)  (≈ 9549.3·P / N) | General engineering relation; independent review pending. |
+| current | Motors | Three-phase motor current | I = P·1000 / (√3 · V · cosφ · η) | General engineering relation; independent review pending. |
+| gear | Gearbox | Gearbox ratio and output torque | i = N_in / N_out ;  T_out = T_in · i · η | General engineering relation; independent review pending. |
+| duct | Airflow | Duct airflow and velocity pressure | Q = (π·D²/4)·v ;  Qn = Q·(273.15/T)·(p/101.325) ;  p_v = ½·ρ·v² | General engineering relation; independent review pending. |
+| fan | Airflow | Fan or blower power | P_air = Q·Δp ;  P_shaft = P_air / η | General engineering relation; independent review pending. |
+| pump | Pumps | Pump hydraulic and shaft power | P_h = ρ·g·Q·H ;  P_shaft = P_h / η ;  P_motor = P_shaft·SF | General engineering relation; independent review pending. |
+| dp | Airflow | Duct pressure drop (Darcy–Weisbach) | Δp = (f·L/D + ΣK)·ρ·v²/2 ;  Re = ρ·v·D/μ ;  f = 0.25 / [log10(ε/3.7D + 5.74/Re^0.9)]² | General engineering relation; independent review pending. |
+| bearing | Bearings | Bearing L10 life | L10 = (C/P)^p  [million rev] ;  L10h = L10·10⁶ / (60·n) | General engineering relation; independent review pending. |
+| gst | GST | GST invoice split | Exclusive: GST = base·r ;  Inclusive: base = amount·100/(100+r) | General engineering relation; independent review pending. |
+| emi | Finance | Loan EMI | EMI = P·r·(1+r)ⁿ / ((1+r)ⁿ − 1),  r = annual rate / 1200 | General engineering relation; independent review pending. |
+| cost | Costing | Manufacturing cost per MT | Variable/MT = raw + kWh·tariff + fuel + labour + media + maint + packing ;  break-even = fixed ÷ (price − variable) | General engineering relation; independent review pending. |
+| shaft-torsion | Shaft Design | Solid / hollow shaft torsional stress | τmax = 16 T Dₒ / [π (Dₒ⁴ − Dᵢ⁴)] | Shigley’s Mechanical Engineering Design; Machinery’s Handbook. |
+| shaft-combined | Shaft Design | Shaft combined bending and torsion | σb = 32M/(πd³); τ = 16T/(πd³); σVM = √(σb² + 3τ²) | Shigley’s Mechanical Engineering Design; Machinery’s Handbook. |
+| beam-udl | Structural Mechanics | Simply supported beam — full-span UDL | Mmax = wL²/8; δmax = 5wL⁴/(384EI) | Hibbeler, Mechanics of Materials; standard Euler–Bernoulli beam theory. |
+| beam-cantilever | Structural Mechanics | Cantilever beam — end point load | δ = FL³/(3EI); Mroot = FL | Hibbeler, Mechanics of Materials; standard Euler–Bernoulli beam theory. |
+| column-euler | Structural Mechanics | Euler column buckling load | Pcr = π²EI/(KL)² | Hibbeler, Mechanics of Materials; standard Euler–Bernoulli beam theory. |
+| key-design | Shaft Design | Parallel key — shear and crushing check | τ = 2T/(d b L); σc = 4T/(d h L) | Shigley’s Mechanical Engineering Design; Machinery’s Handbook. |
+| bolt-group | Fasteners | Bolt group — direct tensile load | σ = F/(nA); FoS = Sproof/σ | Shigley’s Mechanical Engineering Design; Machinery’s Handbook. |
+| spring | Machine Elements | Helical compression spring rate and stress | k = Gd⁴/(8D³n); τ = K₍w₎·8FD/(πd³) | Shigley’s Mechanical Engineering Design; Machinery’s Handbook. |
+| flywheel-energy | Machine Elements | Flywheel energy exchanged | ΔE = ½I(ω₁² − ω₂²) | Shigley’s Mechanical Engineering Design; Machinery’s Handbook. |
+| belt-drive | Drives | Belt drive speed, velocity and power tension | n₂ = n₁D₁/D₂(1−s); v = πD₁n₁/60 | Machinery’s Handbook; manufacturer drive-design catalogues. |
+| chain-drive | Drives | Roller chain drive ratio and speed | n₂ = n₁z₁/z₂; v = pz₁n₁/60 | Machinery’s Handbook; manufacturer drive-design catalogues. |
+| spur-gear | Gears | Spur gear geometry and mesh forces | d = mz; a = m(z₁+z₂)/2; Ft = 2T/d | ISO 6336 / AGMA gear-rating methods for full design; Shigley for basic geometry and force relations. |
+| gear-forces | Gears | Gear tooth force from torque and pitch diameter | Ft = 2T/d; Fr = Ft tanφ; Fa = Ft tanβ | ISO 6336 / AGMA gear-rating methods for full design; Shigley for basic geometry and force relations. |
+| screw-jack | Machine Elements | Power screw lifting torque | T = W·dm/2 · tan(φ + λ); λ = atan(l/(πdm)) | Shigley’s Mechanical Engineering Design; Machinery’s Handbook. |
+| hydraulic-cylinder | Hydraulics | Hydraulic cylinder force and speed | F = pAη; v = Q/A | Fluid Power with Applications; manufacturer cylinder data. |
+| pneumatic-cylinder | Pneumatics | Pneumatic cylinder theoretical force | F = p·πD²/4 | Fluid Power with Applications; manufacturer cylinder data. |
+| reynolds-pipe | Fluid Mechanics | Pipe Reynolds number and flow regime | Re = ρvD/μ | Crane Technical Paper 410; standard Darcy–Weisbach and Reynolds relations. |
+| pipe-loss | Fluid Mechanics | Liquid pipe friction pressure loss | Δp = f(L/D)(ρv²/2) + ΣK(ρv²/2) | Crane Technical Paper 410; standard Darcy–Weisbach and Reynolds relations. |
+| npsha | Pumps | Pump available NPSH | NPSHa = (pₛ−pᵥ)/(ρg) + z − hL | Hydraulic Institute guidance and pump manufacturer curves. |
+| fan-affinity | Airflow | Fan affinity laws — speed change | Q₂/Q₁=N₂/N₁; Δp₂/Δp₁=(N₂/N₁)²; P₂/P₁=(N₂/N₁)³ | ASHRAE Fundamentals; fan manufacturer performance curves. |
+| compressor-power | Compressors | Compressor ideal gas power estimate | P = k/(k−1)·p₁Q₁[(p₂/p₁)^((k−1)/k)−1]/η | Perry’s Chemical Engineers’ Handbook; compressor manufacturer maps. |
+| thermal-expansion | Thermal Engineering | Linear thermal expansion | ΔL = αL₀ΔT | Perry’s Chemical Engineers’ Handbook; standard heat-transfer relations. |
+| heat-duty | Thermal Engineering | Sensible heat duty | Q̇ = ṁ·cp·ΔT | Perry’s Chemical Engineers’ Handbook; standard heat-transfer relations. |
+| lmtd | Thermal Engineering | Heat exchanger LMTD and area estimate | LMTD = (ΔT₁−ΔT₂)/ln(ΔT₁/ΔT₂); A = Q/(U·F·LMTD) | Perry’s Chemical Engineers’ Handbook; standard heat-transfer relations. |
+| dryer-evap | Drying | Dryer water evaporation and thermal duty | m_evap = m_solid[Xᵢ−Xₒ]; Q ≈ m_evap·λ + sensible heat | Perry’s Chemical Engineers’ Handbook; drying equipment vendor heat and mass balances. |
+| mill-critical | Grinding Mills | Ball mill critical speed and operating speed | Nc = 42.3/√(D−d); Nop = %Nc·Nc | Bond comminution theory; SME Mineral Processing Handbook; mill manufacturer data. |
+| bond-energy | Grinding Mills | Bond ball-mill specific energy estimate | W = 10·Wi·(1/√P₈₀ − 1/√F₈₀) | Bond comminution theory; SME Mineral Processing Handbook; mill manufacturer data. |
+| mill-charge | Grinding Mills | Ball mill media charge mass estimate | V = πD²L/4; Mcharge = V·J·ρbulk | Bond comminution theory; SME Mineral Processing Handbook; mill manufacturer data. |
+| conveyor-power | Bulk Handling | Belt conveyor drive power estimate | P = Fv/η; F = f·m·g·L + m·g·H | CEMA belt-conveyor guidance and screw/bucket conveyor manufacturer design data. |
+| screw-conveyor | Bulk Handling | Screw conveyor theoretical capacity | vₐ = pitch·rpm/60; Q = A·fill·vₐ·3600·ρ | CEMA belt-conveyor guidance and screw/bucket conveyor manufacturer design data. |
+| bucket-elevator | Bulk Handling | Bucket elevator theoretical capacity | Q = Vbucket·(60v/s)·fill·ρ | CEMA belt-conveyor guidance and screw/bucket conveyor manufacturer design data. |
+| weld-fillet | Fabrication | Fillet weld direct shear capacity check | Aₜ = 0.707aL; τ = F/Aₜ | AWS welding design references; governing fabrication code. |
+| pressure-vessel | Pressure Equipment | Thin-wall cylindrical vessel required thickness | t = pD/(2SE−p) + corrosion allowance | ASME BPVC Section VIII must govern code design; displayed relation is only a simplified estimate. |
+| unbalance-force | Rotordynamics | Rotating unbalance force | F = Uω² | ISO 21940 balance standards and rotordynamics references. |
+| power-torque | Motors | Power, torque and rotational speed relation | P = Tω; T = 9550P/N | General engineering relation; independently verify for the application. |
+
+## Design and calculation rules
+
+1. Use SI units internally wherever practical; the field label states the input and output units. Do not assume a value is in a different unit from the one shown.
+2. Every result is deterministic: the same validated inputs produce the same numerical result. Natural-language matching only routes to a calculator; it must not invent missing inputs or replace the formula engine.
+3. Every result should retain the formula, intermediate steps, input values, assumptions, limitations and a report reference.
+4. A theoretical equation is not a complete machine design. Real selection may require duty/service factors, fatigue, transient loads, material certificates, manufacturing tolerances, lubrication, thermal limits, dynamic behavior, code rules, vendor curves and site conditions.
+5. Where a vendor curve or code-specific factor is needed, the app must request the actual source data rather than silently substituting a generic value.
+6. Unknown or unsupported calculation requests must be reported as unsupported or incomplete; the app must not fabricate a result.
+
+## Reference library for independent review
+
+- Shigley’s Mechanical Engineering Design and Machinery’s Handbook: shafts, keys, fasteners, springs, gears and machine elements.
+- Hibbeler, Mechanics of Materials: beam deflection, bending and column stability fundamentals.
+- Crane Technical Paper No. 410: pipe flow and pressure-loss methods.
+- ASHRAE Handbook—Fundamentals: air properties, airflow and duct system methods.
+- Hydraulic Institute standards and pump manufacturer curves: pump selection, NPSH and operating limits.
+- Perry’s Chemical Engineers’ Handbook: heat transfer, thermodynamics and drying mass/energy balances.
+- Bond comminution theory and SME mineral-processing references: grinding energy; mill-specific design must additionally use testwork and vendor data.
+- CEMA publications and equipment manufacturer data: bulk-material handling.
+- ISO 6336 / AGMA gear-rating methods, ISO 281 bearing-life methods, ISO 21940 balancing and ASME BPVC: use the applicable current edition and all required design clauses for code-based work.
+
+The references above are a review roadmap, not evidence that each formula has already been checked against a specific edition or clause. The pressure-vessel calculator is explicitly a simplified thin-wall estimate and must never be represented as ASME code design.

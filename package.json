@@ -1,0 +1,12 @@
+{
+  "name": "mechanicalc",
+  "version": "0.3.0",
+  "private": true,
+  "description": "A browser-based scientific and engineering calculator.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
