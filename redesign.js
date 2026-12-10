@@ -5,7 +5,7 @@ const E=esc,main=document.getElementById('main'),$$=(s,r=document)=>[...r.queryS
 const IC={home:'M3 11l9-8 9 8M5 10v10h14V10',lib:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',calc:'M6 3h12v18H6zM9 7h6M9 12h2M13 12h2M9 16h2M13 16h2',solve:'M18 5H6l7 7-7 7h12',cmp:'M4 20V10M10 20V4M16 20v-8M22 20H2',stu:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',conv:'M7 7h13l-3-3M17 17H4l3 3',fx:'M9 4C6 4 6 7 6 9v6c0 2 0 5-3 5M7 12h6M15 8l5 8M20 8l-5 8',his:'M12 7v5l3 2M3 12a9 9 0 1 0 3-6.7M3 3v5h5',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',srch:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',back:'M15 6l-6 6 6 6',th:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 3v18',pr:'M7 9V3h10v6M6 17H4v-6h16v6h-2M7 14h10v7H7z',cp:'M9 9h10v11H9zM5 15V4h10',sv:'M5 4h12l2 2v14H5zM8 4v6h7V4M8 20v-6h8v6'};
 const ic=(n,c='')=>`<svg class="mx-i ${c}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[n]}"/></svg>`;
 const H={home:'home',eng:'library',calc:'calc',solver:'solver',compare:'compare',studio:'studio',conv:'convert',fx:'formulas',his:'history'},K2=Object.fromEntries(Object.entries(H).map(([k,v])=>[v,k]));
-const NAV=[['WORKSPACE',[['home','Dashboard','home'],['eng','Library','lib'],['calc','Calculator','calc']]],['ANALYSIS',[['solver','Equation Solver','solve'],['compare','Compare & Graph','cmp'],['studio','Engineering Studio','stu']]],['TOOLS',[['conv','Unit Converter','conv'],['fx','Formula Builder','fx'],['his','History','his']]]];
+const NAV=[['WORKSPACE',[['home','All Calculators','home'],['eng','Find & Filter','lib'],['calc','Calculator','calc']]],['ANALYSIS',[['solver','Equation Solver','solve'],['compare','Compare & Graph','cmp'],['studio','Engineering Studio','stu']]],['TOOLS',[['conv','Unit Converter','conv'],['fx','Formula Builder','fx'],['his','History','his']]]];
 const TT={};NAV.forEach(([g,a])=>a.forEach(([k,l])=>TT[k]=[g,l]));
 const cats=()=>[...new Set(M.map(m=>m.cat))];
 const rel=t=>{const n=new Date(),s=new Date(n.getFullYear(),n.getMonth(),n.getDate()),d=new Date(t);return d>=s?'Today':d>=new Date(+s-864e5)?'Yesterday':d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
@@ -47,17 +47,15 @@ const clicks=e=>{const t=e.target,q=s=>t.closest(s);let b;
 function reopen(i){const x=hist()[i];if(!x)return;if(x.mod)openMod(x.mod,x.vals);else if(x.ex){window._ex=x.ex;go('calc')}else go('fx')}
 /* ---------- dashboard (every figure comes from the registry, history or storage) ---------- */
 function dash(){
- const h=hist(),f=favorites().filter(id=>M.some(m=>m.id===id)),nf=S.g('mc_fx',[]).length,wk=h.filter(x=>x.t>Date.now()-6048e5).length,cs=cats(),seen=new Set(),rec=[];
- h.forEach((x,i)=>{if(x.mod&&!seen.has(x.mod)&&rec.length<6&&M.some(m=>m.id===x.mod)){seen.add(x.mod);rec.push(i)}});
- const row=(id,sub,hi)=>{const m=M.find(t=>t.id===id);return m?`<button class="mx-row" data-open="${E(id)}"${hi!=null?` data-hi="${hi}"`:''}><span><strong>${E(m.name)}</strong><small>${E(sub||m.cat)}</small></span>${ic('back','mx-fl')}</button>`:''};
- const l=h[0],lt=l?(l.mod?row(l.mod,l.sum,0):`<button class="mx-row" data-hi="0"><span><strong>${E(l.title)}</strong><small>${E(l.sum)}</small></span>${ic('back','mx-fl')}</button>`):`<div class="mx-empty"><strong>Nothing saved yet</strong><p>Run a calculator and choose Save to History. It will appear here.</p><button class="mx-b pri" data-gocat="">Open the Library</button></div>`;
- main.innerHTML=head('Dashboard',new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),'WORKSTATION')+
- `<div class="mx-stats">${[[M.length,'Calculators'],[cs.length,'Disciplines'],[h.length,'Saved results'],[wk,'Saved this week'],[f.length,'Favorites'],[nf,'Saved formulas']].map(([n,t])=>`<div class="mx-stat"><b>${n}</b><span>${t}</span></div>`).join('')}</div>
- <div class="mx-two"><div class="mx-stack"><section class="mx-c"><h2 class="mx-h2">Continue where you left off</h2>${lt}</section><section class="mx-c"><h2 class="mx-h2">Recently used calculators</h2>${rec.length?rec.map(i=>row(h[i].mod,h[i].sum,i)).join(''):'<p class="mx-mut">Calculators you save will be listed here.</p>'}</section></div>
- <div class="mx-stack"><section class="mx-c"><h2 class="mx-h2">Calculation engine</h2><div class="mx-big ${HL.f.length?'bad':'good'}">${HL.p}<small> / ${HL.t}</small></div><p class="mx-mut">registered regression tests pass.</p>${HL.f.length?`<p class="mx-bad">Failing: ${HL.f.map(E).join(', ')}</p>`:''}<button class="mx-b" data-diag>View test report</button></section>
- <section class="mx-c"><h2 class="mx-h2">Favorites</h2>${f.length?f.slice(0,6).map(id=>row(id)).join(''):'<p class="mx-mut">Star a calculator in the Library to pin it here.</p>'}</section></div></div>
- <section class="mx-sec"><h2 class="mx-h2">Disciplines</h2><div class="mx-dg">${cs.map(c=>`<button class="mx-chip big" data-gocat="${E(c)}"><span>${E(c)}</span><b>${M.filter(m=>m.cat===c).length}</b></button>`).join('')}</div></section>`;
- main.onclick=clicks}
+ const cs=cats();
+ const groups=cs.map(c=>{
+  const items=M.filter(m=>m.cat===c).sort((a,b)=>a.name.localeCompare(b.name));
+  return `<section class="mx-catalog-group"><div class="mx-catalog-heading"><h2>${E(c)}</h2><span>${items.length} calculators</span></div><div class="mx-catalog-rows">${items.map(m=>`<a class="mx-catalog-row" href="#/tool/${E(m.id)}"><span><strong>${E(m.name)}</strong><small>${E(m.f)}</small></span><span class="mx-catalog-open">Open →</span></a>`).join('')}</div></section>`;
+ }).join('');
+ main.innerHTML=head('All engineering calculators',`Every calculator is listed below by discipline. Open any calculator directly, or use the search bar above to find one by name.`,'MECHANICALC · COMPLETE TOOL LIST')+
+ `<div class="mx-catalog-summary"><strong>${M.length} calculators</strong><span>${cs.length} disciplines · All tools visible · No hidden categories</span></div><div id="mx-catalog" class="mx-catalog">${groups}</div>`;
+ main.onclick=clicks
+}
 /* ---------- library ---------- */
 function library(){const cs=cats();
  main.innerHTML=head('Calculators',`Browse all ${M.length} engineering and utility calculators across ${cs.length} disciplines.`,'CALCULATOR LIBRARY')+`
@@ -80,18 +78,24 @@ function library(){const cs=cats();
  redraw()}
 
 /* ---------- calculator workspace ---------- */
-function toolView(m,pre={}){const fav=favorites().includes(m.id),as=(m.in||[]);
+function toolView(m,pre={}){
+ const fav=favorites().includes(m.id),as=(m.in||[]);
  const fld=i=>i.opts?`<div class="mx-f"><label for="f_${i.k}">${E(i.l)}</label><select id="f_${i.k}" class="mx-in">${i.opts.map(([v,t])=>`<option value="${E(v)}"${(pre[i.k]??i.d)==v?' selected':''}>${E(t)}</option>`).join('')}</select></div>`:`<div class="mx-f"><label for="f_${i.k}">${E(i.l)}${i.u?` <span class="mx-u">${E(i.u)}</span>`:''}</label><input id="f_${i.k}" class="mx-in mono" inputmode="decimal" autocomplete="off" spellcheck="false" value="${E(pre[i.k]??i.d??'')}" aria-describedby="e_${i.k}"><small id="e_${i.k}" class="mx-err" hidden></small></div>`;
- const G=[['Required inputs',as.filter(i=>!i.opts&&!i.o&&i.d==null)],['Defaults and assumptions',as.filter(i=>!i.opts&&!i.o&&i.d!=null)],['Options',as.filter(i=>i.opts)],['Optional inputs',as.filter(i=>!i.opts&&i.o)]].filter(g=>g[1].length);
- main.innerHTML=head(E(m.name),`<code class="mx-fm">${E(m.f)}</code>`,`<a href="#/library" class="mx-back">${ic('back')}All calculators</a> · ${E(m.cat)}`,`<button class="mx-b" data-reset>Reset inputs</button><button class="mx-b${fav?' on':''}" data-fav="${E(m.id)}" data-lbl aria-pressed="${fav}">${ic('star')}<span>${fav?'Favorited':'Favorite'}</span></button><button class="mx-b" data-copy>${ic('cp')}Copy result</button><button class="mx-b" data-print>${ic('pr')}Print</button><button class="mx-b pri" data-save>${ic('sv')}Save result</button>`)+
- `<div class="mx-ws">
+ const ordered=[...as.filter(i=>!i.opts&&!i.o&&i.d==null),...as.filter(i=>!i.opts&&!i.o&&i.d!=null),...as.filter(i=>i.opts),...as.filter(i=>!i.opts&&i.o)];
+ const required=as.filter(i=>!i.opts&&!i.o&&i.d==null).length;
+ main.innerHTML=head(E(m.name),`<code class="mx-fm">${E(m.f)}</code>`,`<a href="#/home" class="mx-back">${ic('back')}All calculators</a> · ${E(m.cat)}`,`<button class="mx-b" data-reset>Reset</button><button class="mx-b${fav?' on':''}" data-fav="${E(m.id)}" data-lbl aria-pressed="${fav}">${ic('star')}<span>${fav?'Favorited':'Favorite'}</span></button><button class="mx-b" data-copy>${ic('cp')}Copy</button><button class="mx-b" data-print>${ic('pr')}Print</button><button class="mx-b pri" data-save>${ic('sv')}Save result</button>`)+
+ `<div class="mx-workbench">
   <section class="mx-input-panel" aria-label="Calculator inputs">
-   <div class="mx-panel-heading"><h2>Enter your values</h2><p>Results update automatically when you change an input.</p></div>
-   <div class="mx-fields">${G.map(([t,a])=>`<div class="mx-field-group"><h3>${t}</h3>${a.map(fld).join('')}</div>`).join('')}</div>
+   <div class="mx-panel-heading"><h2>1. Enter values</h2><p>${as.length} inputs · ${required} required · Optional values can be left blank.</p></div>
+   <div class="mx-fields">${ordered.map(fld).join('')}</div>
   </section>
-  <section id="rr" class="mx-output-panel" aria-label="Calculation results" aria-live="polite"><div class="mx-result-empty"><strong>Your result will appear here</strong><p>Enter the required values to calculate.</p></div></section>
+  <section id="rr" class="mx-output-panel" aria-label="Calculation results" aria-live="polite">
+   <div class="mx-panel-heading"><h2>2. Calculation result</h2><p>Updates when all required values are entered.</p></div>
+   <div class="mx-result-empty"><strong>Waiting for required values</strong><p>Enter the values on the left. Your result will appear here.</p></div>
+  </section>
  </div>`;
- main.oninput=calc;main.onclick=clicks;calc()}
+ main.oninput=calc;main.onclick=clicks;calc()
+}
 
 function calc(){const m=cur,box=document.getElementById('rr');if(!box)return;$$('.mx-err').forEach(x=>x.hidden=true);$$('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));lastRes=null;
  const bad=msg=>{const i=m.in.find(i=>!i.opts&&msg.startsWith(i.l));if(i){const f=document.getElementById('f_'+i.k),e=document.getElementById('e_'+i.k);f.setAttribute('aria-invalid','true');e.textContent=msg;e.hidden=false}box.innerHTML=`<div class="mx-alert" role="alert"><strong>${E(msg)}</strong><p>Correct the highlighted input to see the result.</p></div>`};
@@ -101,9 +105,9 @@ function calc(){const m=cur,box=document.getElementById('rr');if(!box)return;$$(
  try{res=window.MCWorkbench?MCWorkbench.execute(m,r.v):m.run(r.v)}catch(e){return bad(e.message)}
  lastRes={m,v:r.v,res};const[p0,...rest]=res.out;
  const ref='MC-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+(Math.abs([...JSON.stringify(r.v)+m.id].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7))%46656).toString(36).toUpperCase().padStart(3,'0');
- box.innerHTML=`<div class="mx-output-heading"><span>RESULT</span><small>Updates automatically</small></div>
- <div class="mx-hero"><span class="mx-eb">${E(p0[0])}</span><div><b>${val(p0)}</b><span>${E(p0[2])}</span></div></div>
- ${rest.length?`<div class="mx-secondary-results"><h3>Other results</h3><dl class="mx-res">${rest.map(o=>`<div><dt>${E(o[0])}</dt><dd>${val(o)} <span>${E(o[2])}</span></dd></div>`).join('')}</dl></div>`:''}
+ box.innerHTML=`<div class="mx-output-heading"><span>RESULT</span><small>${res.out.length} calculated values</small></div>
+ <div class="mx-hero"><span class="mx-eb">MAIN RESULT · ${E(p0[0])}</span><div><b>${val(p0)}</b><span>${E(p0[2])}</span></div></div>
+ ${rest.length?`<div class="mx-secondary-results"><h3>Other calculated values</h3><dl class="mx-res">${rest.map(o=>`<div><dt>${E(o[0])}</dt><dd>${val(o)} <span>${E(o[2])}</span></dd></div>`).join('')}</dl></div>`:''}
  <details id="report" class="mx-report"><summary>Calculation details, inputs and assumptions</summary>
  <div class="mx-report-body"><p class="mx-mut">Ref ${ref} · ${new Date().toLocaleDateString('en-IN')}</p>
  <h3>Inputs used</h3><table class="mx-t"><tbody>${m.in.filter(i=>r.v[i.k]!=null&&r.v[i.k]!=='').map(i=>`<tr><th scope="row">${E(i.l)}</th><td class="mono">${i.opts?E(i.opts.find(o=>o[0]==r.v[i.k])?.[1]??r.v[i.k]):fmt(r.v[i.k])}</td><td>${E(i.u||'')}</td></tr>`).join('')}</tbody></table>
@@ -211,13 +215,35 @@ dialog{width:min(920px,94vw);max-height:88vh;overflow:auto;border:1px solid var(
 @media(max-width:1100px){#mx-top{gap:12px}#mx-nav{order:3;flex:1 1 100%;min-width:0;padding-top:4px;border-top:1px solid var(--ln)}.mx-cmd{margin-left:auto;flex:1 1 260px}.mx-list-link{grid-template-columns:120px minmax(150px,1fr) minmax(120px,1fr) 60px}}
 @media(max-width:760px){#mx-top{padding:10px 14px;gap:10px}.mx-brand{font-size:15px}#mx-nav{gap:0}#mx-nav a{padding:8px;font-size:12px}#mx-nav a .mx-i{display:none}.mx-cmd{order:4;flex:1 1 100%;min-width:0}#mx-app #main{padding:20px 14px 60px}.mx-ph h1{font-size:23px}.mx-ws{grid-template-columns:1fr;gap:22px}.mx-output-panel{border-left:0;border-top:1px solid var(--ln);padding:20px 0 0}.mx-fields{grid-template-columns:1fr}.mx-list-row{grid-template-columns:minmax(0,1fr) 34px}.mx-list-link{grid-template-columns:minmax(0,1fr) 64px;gap:4px 10px}.mx-list-link strong{grid-column:1}.mx-list-link code{grid-column:1}.mx-list-link small{grid-column:2;grid-row:1/4}.mx-list-cat{grid-column:1}.mx-open{display:none}.mx-list-head span{display:none}.mx-library-tools>.mx-f{flex-basis:100%}}
 @media print{#mx-top,.mx-pa,.mx-note{display:none!important}#mx-app #main{max-width:none;padding:0}.mx-ws{grid-template-columns:1fr}.mx-report{display:block}.mx-report summary{display:none}}
+
+/* Clear, open catalog and calculator layout. */
+.mx-catalog-summary{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding:10px 0 18px;border-bottom:1px solid var(--ln);color:var(--mut);font-size:13px}
+.mx-catalog-summary strong{font:600 18px "IBM Plex Mono",monospace;color:var(--ink)}
+.mx-catalog{display:block}.mx-catalog-group{padding:18px 0 8px;border-bottom:1px solid var(--ln)}
+.mx-catalog-heading{display:flex;align-items:baseline;gap:12px;margin:0 0 5px}.mx-catalog-heading h2{font-size:17px;font-weight:650;margin:0}.mx-catalog-heading span{font-size:12px;color:var(--mut)}
+.mx-catalog-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 4px;border-bottom:1px solid color-mix(in srgb,var(--ln) 65%,transparent);color:var(--ink);text-decoration:none}
+.mx-catalog-row:last-child{border-bottom:0}.mx-catalog-row:hover{background:var(--pn)}.mx-catalog-row strong{display:block;font-size:14px;font-weight:550}.mx-catalog-row small{display:block;color:var(--mut);font:11.5px "IBM Plex Mono",monospace;margin-top:2px}.mx-catalog-open{font-size:12px;color:var(--ac);white-space:nowrap}
+.mx-workbench{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:36px;align-items:start}
+.mx-workbench .mx-input-panel,.mx-workbench .mx-output-panel{background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;min-width:0}
+.mx-workbench .mx-output-panel{border-left:1px solid var(--ln);padding-left:28px;min-height:260px}
+.mx-workbench .mx-panel-heading{padding:0 0 12px;border-bottom:1px solid var(--ln);margin:0 0 16px}
+.mx-workbench .mx-panel-heading h2{font-size:17px;margin:0 0 3px}.mx-workbench .mx-panel-heading p{font-size:12.5px;color:var(--mut);margin:0}
+.mx-workbench .mx-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.mx-workbench .mx-f{margin-bottom:13px}.mx-workbench .mx-in{height:40px}
+.mx-workbench .mx-output-heading{display:flex;justify-content:space-between;align-items:center;padding:0 0 12px;border-bottom:1px solid var(--ln);margin:0 0 12px;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.mx-workbench .mx-output-heading small{font:12px "IBM Plex Sans",sans-serif;color:var(--mut);letter-spacing:0}
+.mx-workbench .mx-hero{background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--ln);border-radius:0;padding:8px 0 18px;margin:0 0 14px}
+.mx-workbench .mx-hero .mx-eb{color:var(--mut)}.mx-workbench .mx-hero b{font:600 clamp(30px,3.5vw,42px) "IBM Plex Mono",monospace;color:var(--ac);word-break:break-word}.mx-workbench .mx-hero div span{color:var(--mut);font-size:13px}
+.mx-workbench .mx-secondary-results h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:12px 0 5px}
+.mx-workbench .mx-res{margin:0 0 12px}.mx-workbench .mx-res div{padding:8px 2px}.mx-workbench .mx-result-empty{padding:16px 0}
+@media(max-width:760px){.mx-workbench{grid-template-columns:1fr;gap:24px}.mx-workbench .mx-output-panel{border-left:0;border-top:1px solid var(--ln);padding:18px 0 0}.mx-workbench .mx-fields{grid-template-columns:1fr}.mx-catalog-row{padding:10px 2px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 `;
 function shell(){document.body.classList.add('mx');const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
  const link=([k,l,i])=>`<a href="#/${H[k]}" data-k="${k}">${ic(i)}<span>${E(l)}</span></a>`;
  const all=NAV.flatMap(g=>g[1]);
  const app=document.createElement('div');app.id='mx-app';
- app.innerHTML=`<div id="mx-col"><header id="mx-top"><a class="mx-brand" href="#/library"><span class="mx-mark">Mc</span><span>MechaniCalc</span></a><nav id="mx-nav" aria-label="Main navigation">${all.map(link).join('')}</nav><div class="mx-cmd">${ic('srch')}<input id="mx-q" role="combobox" aria-expanded="false" aria-controls="mx-dd" aria-autocomplete="list" autocomplete="off" aria-label="Search calculators or describe a calculation" placeholder="Search calculators or describe a calculation"><div id="mx-dd" role="listbox" hidden></div></div><button id="mx-th" aria-label="Change theme">${ic('th')}</button></header><div id="mx-msg" role="status" aria-live="polite"></div></div>`;
+ app.innerHTML=`<div id="mx-col"><header id="mx-top"><a class="mx-brand" href="#/home"><span class="mx-mark">Mc</span><span>MechaniCalc</span></a><nav id="mx-nav" aria-label="Main navigation">${all.map(link).join('')}</nav><div class="mx-cmd">${ic('srch')}<input id="mx-q" role="combobox" aria-expanded="false" aria-controls="mx-dd" aria-autocomplete="list" autocomplete="off" aria-label="Search calculators or describe a calculation" placeholder="Search calculators or describe a calculation"><div id="mx-dd" role="listbox" hidden></div></div><button id="mx-th" aria-label="Change theme">${ic('th')}</button></header><div id="mx-msg" role="status" aria-live="polite"></div></div>`;
  document.body.prepend(app);$('#mx-col').appendChild(main);main.tabIndex=-1;
  const sk=document.createElement('a');sk.href='#';sk.className='mx-skip';sk.textContent='Skip to content';sk.onclick=e=>{e.preventDefault();main.focus()};document.body.prepend(sk);
  const d=document.createElement('dialog');d.id='mx-dlg';d.setAttribute('aria-labelledby','mx-dt');d.innerHTML='<div class="mx-dh"><h2 id="mx-dt"></h2><button class="mx-b" data-x aria-label="Close">×</button></div><div id="mx-db"></div>';document.body.appendChild(d);
@@ -228,5 +254,5 @@ function shell(){document.body.classList.add('mx');const st=document.createEleme
 }
 
 shell();cmd();window.addEventListener('hashchange',route);
-location.hash?route():(location.hash='#/library');
+location.hash?route():(location.hash='#/home');
 })();
