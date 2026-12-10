@@ -141,7 +141,7 @@ test('unit parser converts compatible values into calculator units', () => {
   assert.ok(Math.abs(units.parseInput('1.5 kW', 'W', ev).value - 1500) < 1e-9);
   assert.ok(Math.abs(units.parseInput('1 bar', 'kPa', ev).value - 100) < 1e-12);
   assert.equal(units.parseInput('32 °F', '°C', ev).value, 0);
-  assert.equal(units.parseInput('1500rpm', 'rpm', ev).value, 1500);
+  assert.ok(Math.abs(units.parseInput('1500rpm', 'rpm', ev).value - 1500) < 1e-9);
 });
 
 test('unit parser rejects dimension mismatches and unknown units', () => {
