@@ -18,7 +18,20 @@ The current build contains **46 registered calculators** across:
 - Fabrication and pressure equipment: fillet weld direct shear and simplified thin-wall shell estimate.
 - Commercial tools retained from the previous version: GST arithmetic, EMI and manufacturing cost per tonne.
 
-It also retains the scientific expression calculator, unit converter, custom formula builder, local history, natural-language routing and printable calculation reports.
+It also includes a universal calculation contract, a dimensional quantity-expression engine, a multi-root equation solver, simultaneous linear-system solver, three-scenario comparison, SVG input-sweep graphs and connected Engineering Studio templates (Drive train, Air system, Pump and pipe). The original scientific calculator, unit converter, formula builder, local history, natural-language routing and printable calculation reports remain available.
+
+## New calculation platform capabilities
+
+- **Universal engine:** registered calculators share a stable execution/result contract with finite-output checks, formula metadata, assumptions, references and timestamps.
+- **Dimensional intelligence:** unit registry supports canonical base conversion and typed quantity arithmetic. Addition/subtraction require matching dimensions; multiplication/division combine dimensions; powers and square roots validate dimensional exponents. Engineering input fields accept compatible unit suffixes.
+- **Equation solver:** scans a user-selected range for multiple real roots, brackets sign changes, checks stationary points for repeated roots and solves simultaneous linear systems with pivoted Gaussian elimination.
+- **Scenario analysis:** compare three input cases for one calculation and inspect every returned output side by side.
+- **Graphs:** sweep a selected input and plot each finite output using dependency-free SVG.
+- **Engineering Studio:** run linked multi-step workflows. Current templates connect Motor torque → Gearbox → Shaft torsion; Duct flow → Duct pressure loss → Fan power; and Pump duty → Pipe loss, with an additional suction NPSH check.
+
+### Current dimensional coverage boundary
+
+The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 46 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
 
 ## Engineering integrity
 
@@ -53,6 +66,12 @@ The project site URL is normally `https://<username>.github.io/<repository-name>
 ```text
 index.html                         Application and deterministic calculation registry
 package.json                       Test command and Node requirement
+units.js                            Unit registry and unit-aware input conversion
+workbench.js                        Universal execution contract and dimensional quantities
+solver.js                            Equation and simultaneous-system solver
+charts.js                            SVG graph renderer
+studio.js                            Linked engineering workflow definitions
+ui.js                                Comparison, solver and studio interfaces
 tests/calculations.test.js         Reference, edge-case and registry tests
 docs/FORMULA_CATALOG.md            Formula list, reference basis and validation notes
 AUDIT.md                           Current audit findings and open work
