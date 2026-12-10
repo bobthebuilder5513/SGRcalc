@@ -73,7 +73,7 @@ function parseInput(raw,expectedUnit,evaluate){
   if(!Number.isFinite(converted))throw new Error('Converted input is not a finite number.');
   return {value:converted,enteredUnit:tail,enteredValue:value,converted:true};
  }
- const unknown=text.match(/^(.+?)\\s+([A-Za-zµ°][A-Za-z0-9µ°²³·/]*?)$/);
+ const unknown=text.match(/^(.+?)\s+([A-Za-zµ°][A-Za-z0-9µ°²³·/]*?)$/);
  if(unknown){try{evaluate(unknown[1]);throw new Error('Unrecognized unit: '+unknown[2])}catch(e){if(String(e.message).startsWith('Unrecognized unit:'))throw e}}
  return {value:evaluate(text),enteredUnit:null,enteredValue:null,converted:false};
 }
