@@ -641,5 +641,5 @@ $('#nl').onsubmit=e=>{e.preventDefault();const q=$('#nlq').value.toLowerCase().r
  fx._pre=pre;tab='eng';cur=best;go('eng');fx._pre=null;
  msg.textContent=`Matched “${best.name}”. Read from your text: ${found.join(', ')||'nothing'}. ${need.length?'Still needed: '+need.join(', ')+'.':'Calculated below from the registry formula.'}`};
 window.MCViews=MCFeatureViews.create({$: $,M:M,S:S,ev:ev,fmt:fmt,esc:esc,log:log});
-if(!location.hash)go('library');
+if(!location.hash)location.hash='#/library';
 </script><script src="./redesign.js"></script></body></html>
