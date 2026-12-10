@@ -74,3 +74,12 @@ jobs:
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify deployed website
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          curl --retry 10 --retry-delay 3 --retry-all-errors -fsSL "$PAGE_URL" -o /tmp/live-index.html
+          grep -q 'src="./redesign.js"' /tmp/live-index.html
+          curl --retry 10 --retry-delay 3 --retry-all-errors -fsSL "$PAGE_URL/redesign.js" -o /tmp/live-redesign.js
+          grep -q 'MechaniCalc workstation shell' /tmp/live-redesign.js
+          echo "Live Pages deployment verified: $PAGE_URL"
