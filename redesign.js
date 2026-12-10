@@ -27,14 +27,15 @@ window.readIn=m=>{const v={},miss=[];for(const i of m.in){const el=document.getE
 /* ---------- navigation ---------- */
 window.go=t=>{const h='#/'+H[t];location.hash===h?route():location.hash=h};
 window.openMod=(id,pre)=>{fx._pre=pre||null;const h='#/tool/'+id;location.hash===h?route():location.hash=h};
-const mark=(k,t)=>{$$('#mx-rail a,#mx-tab a').forEach(a=>a.dataset.k===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const [g,l]=TT[k]||[];$('#mx-crumb').innerHTML=`<span class="mx-eb">${g}</span><span>/</span><strong>${E(t||l)}</strong>`;document.title=(t||l)+' · MechaniCalc'};
+const mark=(k,t)=>{$$('#mx-nav a').forEach(a=>a.dataset.k===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const [g,l]=TT[k]||[];$('#mx-crumb').innerHTML=`<span class="mx-eb">${g||'MECHANICAL'}</span><span>/</span><strong>${E(t||l||'Calculators')}</strong>`;document.title=(t||l||'Calculators')+' · MechaniCalc'};
+
 function note(t,k){const m=$('#mx-msg');m.className='mx-note'+(k?' '+k:'');m.innerHTML=`<span>${E(t)}</span><button class="mx-b" data-nx aria-label="Dismiss message">×</button>`}
 function dlg(t,html,ok){okFn=ok||null;$('#mx-dt').textContent=t;$('#mx-db').innerHTML=html;const d=$('#mx-dlg');d.showModal?d.showModal():d.setAttribute('open','')}
 function fail(e){main.innerHTML=head('This workspace could not load','','ERROR')+`<div class="mx-alert" role="alert"><strong>${E(e.message||e)}</strong><p>The rest of the application is unaffected. Use the navigation to continue.</p></div>`}
 /* ---------- shared click handling for built-in views ---------- */
 const clicks=e=>{const t=e.target,q=s=>t.closest(s);let b;
  if(b=q('[data-fav]')){const id=b.dataset.fav;setFavorite(id);const on=favorites().includes(id);$$(`[data-fav="${id}"]`).forEach(x=>{x.setAttribute('aria-pressed',on);x.classList.toggle('on',on);if(x.dataset.lbl)x.querySelector('span').textContent=on?'Favorited':'Add to favorites'});redraw&&redraw();return}
- if(b=q('[data-hi]')){reopen(+b.dataset.hi);return}
+ if(q('[data-reset]')){m.in.forEach(i=>{const el=document.getElementById('f_'+i.k);if(el)el.value=i.d??(i.opts?i.opts[0]?.[0]??'':'')});calc();return}\n if(b=q('[data-hi]')){reopen(+b.dataset.hi);return}
  if(b=q('[data-open]')){openMod(b.dataset.open);return}
  if(b=q('[data-gocat]')){lib.cat=b.dataset.gocat;go('eng');return}
  if(q('[data-diag]')){dlg('Regression test report',selfTest());return}
@@ -59,38 +60,58 @@ function dash(){
  main.onclick=clicks}
 /* ---------- library ---------- */
 function library(){const cs=cats();
- main.innerHTML=head('Library',`${M.length} calculators · ${cs.length} disciplines`,'ENGINEERING')+`<div class="mx-lib"><aside class="mx-flt" aria-label="Filters"><div class="mx-f"><label for="lq">Search</label><input id="lq" class="mx-in" type="search" autocomplete="off" placeholder="Name, formula or keyword" value="${E(lib.q)}"></div><div class="mx-gt">Discipline</div><div id="lc" role="group" aria-label="Discipline" class="mx-cats"></div><label class="mx-chk"><input type="checkbox" id="lf"${lib.fav?' checked':''}> Favorites only</label></aside><section aria-label="Calculators"><div class="mx-bar"><span id="ln" role="status"></span><label class="mx-sr" for="ls">Sort</label><select id="ls" class="mx-in" style="width:auto"><option value="az">Name A–Z</option><option value="cat"${lib.sort==='cat'?' selected':''}>Discipline</option></select></div><div id="lg" class="mx-cards"></div></section></div>`;
+ main.innerHTML=head('Calculators',`Browse all ${M.length} engineering and utility calculators across ${cs.length} disciplines.`,'CALCULATOR LIBRARY')+`
+ <div class="mx-library-tools">
+  <div class="mx-f"><label for="lq">Find a calculator</label><input id="lq" class="mx-in" type="search" autocomplete="off" placeholder="Search by name, discipline or formula" value="${E(lib.q)}"></div>
+  <label class="mx-chk"><input type="checkbox" id="lf"${lib.fav?' checked':''}> Favorites only</label>
+  <label class="mx-sort">Sort <select id="ls" class="mx-in"><option value="az">Name A–Z</option><option value="cat"${lib.sort==='cat'?' selected':''}>Discipline</option></select></label>
+ </div>
+ <div class="mx-category-strip" id="lc" aria-label="Filter by discipline"></div>
+ <div class="mx-list-head"><strong id="ln" role="status"></strong><span>Choose a calculator to open its inputs and results.</span></div>
+ <div id="lg" class="mx-list" aria-label="Available calculators"></div>`;
  const hay=m=>(m.name+' '+m.cat+' '+m.f+' '+(m.kw||[]).map(r=>r.source).join(' ')).toLowerCase();
- const base=()=>{const t=lib.q.toLowerCase().split(/\s+/).filter(Boolean),f=favorites();return M.filter(m=>t.every(x=>hay(m).includes(x))&&(!lib.fav||f.includes(m.id)))};
+ const base=()=>{const t=lib.q.toLowerCase().split(/\\s+/).filter(Boolean),f=favorites();return M.filter(m=>t.every(x=>hay(m).includes(x))&&(!lib.fav||f.includes(m.id)))};
  redraw=()=>{const b=base(),f=favorites(),list=b.filter(m=>!lib.cat||m.cat===lib.cat).sort((a,c)=>lib.sort==='cat'?a.cat.localeCompare(c.cat)||a.name.localeCompare(c.name):a.name.localeCompare(c.name));
-  $('#lc').innerHTML=[['','All',b.length],...cs.map(c=>[c,c,b.filter(m=>m.cat===c).length])].filter(([c,,n])=>c===''||n>0||c===lib.cat).map(([c,l,n])=>`<button class="mx-chip" data-cat="${E(c)}" aria-pressed="${lib.cat===c}"><span>${E(l)}</span><b>${n}</b></button>`).join('');
+  $('#lc').innerHTML=[['','All disciplines',b.length],...cs.map(c=>[c,c,b.filter(m=>m.cat===c).length])].filter(([c,,n])=>c===''||n>0||c===lib.cat).map(([c,l,n])=>`<button class="mx-chip" data-cat="${E(c)}" aria-pressed="${lib.cat===c}"><span>${E(l)}</span><b>${n}</b></button>`).join('');
   $('#ln').textContent=`${list.length} of ${M.length} calculators`;
-  $('#lg').innerHTML=list.length?list.map(m=>{const on=f.includes(m.id);return `<article class="mx-card"><button class="mx-fav${on?' on':''}" data-fav="${E(m.id)}" aria-pressed="${on}" aria-label="Favorite: ${E(m.name)}">${ic('star')}</button><a class="mx-ct" href="#/tool/${E(m.id)}"><span class="mx-eb">${E(m.cat)}</span><strong>${E(m.name)}</strong><code>${E(m.f)}</code><span class="mx-meta">${m.in.length} inputs · ${(m.tests||[]).length} regression test${(m.tests||[]).length===1?'':'s'}</span></a></article>`}).join(''):`<div class="mx-empty"><strong>No calculators match these filters</strong><p>Try fewer words or a broader discipline.</p><button class="mx-b" data-clr>Clear filters</button></div>`};
+  $('#lg').innerHTML=list.length?list.map(m=>{const on=f.includes(m.id);return `<div class="mx-list-row"><a class="mx-list-link" href="#/tool/${E(m.id)}"><span class="mx-list-cat">${E(m.cat)}</span><strong>${E(m.name)}</strong><code>${E(m.f)}</code><small>${m.in.length} inputs</small></a><button class="mx-fav${on?' on':''}" data-fav="${E(m.id)}" aria-pressed="${on}" aria-label="Favorite: ${E(m.name)}">${ic('star')}</button><a class="mx-open" href="#/tool/${E(m.id)}">Open calculator →</a></div>`}).join(''):`<div class="mx-empty"><strong>No calculators match these filters</strong><p>Try fewer words or choose All disciplines.</p><button class="mx-b" data-clr>Clear filters</button></div>`};
  main.oninput=e=>{const t=e.target;if(t.id==='lq')lib.q=t.value;else if(t.id==='lf')lib.fav=t.checked;else if(t.id==='ls')lib.sort=t.value;else return;redraw()};
  main.onclick=e=>{const b=e.target.closest('[data-cat]');if(b){lib.cat=b.dataset.cat;redraw();return}if(e.target.closest('[data-clr]')){lib={q:'',cat:'',fav:false,sort:'az'};library();return}clicks(e)};
  redraw()}
+
 /* ---------- calculator workspace ---------- */
 function toolView(m,pre={}){const fav=favorites().includes(m.id),as=(m.in||[]);
  const fld=i=>i.opts?`<div class="mx-f"><label for="f_${i.k}">${E(i.l)}</label><select id="f_${i.k}" class="mx-in">${i.opts.map(([v,t])=>`<option value="${E(v)}"${(pre[i.k]??i.d)==v?' selected':''}>${E(t)}</option>`).join('')}</select></div>`:`<div class="mx-f"><label for="f_${i.k}">${E(i.l)}${i.u?` <span class="mx-u">${E(i.u)}</span>`:''}</label><input id="f_${i.k}" class="mx-in mono" inputmode="decimal" autocomplete="off" spellcheck="false" value="${E(pre[i.k]??i.d??'')}" aria-describedby="e_${i.k}"><small id="e_${i.k}" class="mx-err" hidden></small></div>`;
- const G=[['Required inputs','',as.filter(i=>!i.opts&&!i.o&&i.d==null)],['Assumed values','Defaults are applied. Confirm they suit your case.',as.filter(i=>!i.opts&&!i.o&&i.d!=null)],['Options','',as.filter(i=>i.opts)],['Optional','Leave blank to skip.',as.filter(i=>!i.opts&&i.o)]].filter(g=>g[2].length);
- main.innerHTML=head(E(m.name),`<code class="mx-fm">${E(m.f)}</code>`,`<a href="#/library" class="mx-back">${ic('back')}Library</a> · ${E(m.cat)}`,`<button class="mx-b${fav?' on':''}" data-fav="${E(m.id)}" data-lbl aria-pressed="${fav}">${ic('star')}<span>${fav?'Favorited':'Add to favorites'}</span></button><button class="mx-b" data-copy>${ic('cp')}Copy</button><button class="mx-b" data-print>${ic('pr')}Print report</button><button class="mx-b pri" data-save>${ic('sv')}Save to History</button>`)+
- `<div class="mx-ws"><section class="mx-inp" aria-label="Inputs"><div id="pr" class="mx-pr" aria-live="polite"></div>${G.map(([t,s,a])=>`<fieldset class="mx-fs"><legend>${t}</legend>${s?`<p class="mx-mut">${s}</p>`:''}${a.map(fld).join('')}</fieldset>`).join('')}</section><section id="rr" aria-label="Results" aria-live="polite"></section></div>`;
+ const G=[['Required inputs',as.filter(i=>!i.opts&&!i.o&&i.d==null)],['Defaults and assumptions',as.filter(i=>!i.opts&&!i.o&&i.d!=null)],['Options',as.filter(i=>i.opts)],['Optional inputs',as.filter(i=>!i.opts&&i.o)]].filter(g=>g[1].length);
+ main.innerHTML=head(E(m.name),`<code class="mx-fm">${E(m.f)}</code>`,`<a href="#/library" class="mx-back">${ic('back')}All calculators</a> · ${E(m.cat)}`,`<button class="mx-b" data-reset>Reset inputs</button><button class="mx-b${fav?' on':''}" data-fav="${E(m.id)}" data-lbl aria-pressed="${fav}">${ic('star')}<span>${fav?'Favorited':'Favorite'}</span></button><button class="mx-b" data-copy>${ic('cp')}Copy result</button><button class="mx-b" data-print>${ic('pr')}Print</button><button class="mx-b pri" data-save>${ic('sv')}Save result</button>`)+
+ `<div class="mx-ws">
+  <section class="mx-input-panel" aria-label="Calculator inputs">
+   <div class="mx-panel-heading"><h2>Enter your values</h2><p>Results update automatically when you change an input.</p></div>
+   <div class="mx-fields">${G.map(([t,a])=>`<div class="mx-field-group"><h3>${t}</h3>${a.map(fld).join('')}</div>`).join('')}</div>
+  </section>
+  <section id="rr" class="mx-output-panel" aria-label="Calculation results" aria-live="polite"><div class="mx-result-empty"><strong>Your result will appear here</strong><p>Enter the required values to calculate.</p></div></section>
+ </div>`;
  main.oninput=calc;main.onclick=clicks;calc()}
+
 function calc(){const m=cur,box=document.getElementById('rr');if(!box)return;$$('.mx-err').forEach(x=>x.hidden=true);$$('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));lastRes=null;
- const bad=msg=>{const i=m.in.find(i=>!i.opts&&msg.startsWith(i.l));if(i){const f=document.getElementById('f_'+i.k),e=document.getElementById('e_'+i.k);f.setAttribute('aria-invalid','true');e.textContent=msg;e.hidden=false}$('#pr').innerHTML='<span class="mx-eb">RESULT</span><b>—</b>';box.innerHTML=`<div class="mx-alert" role="alert"><strong>${E(msg)}</strong><p>Correct the highlighted input to see results.</p></div>`};
+ const bad=msg=>{const i=m.in.find(i=>!i.opts&&msg.startsWith(i.l));if(i){const f=document.getElementById('f_'+i.k),e=document.getElementById('e_'+i.k);f.setAttribute('aria-invalid','true');e.textContent=msg;e.hidden=false}box.innerHTML=`<div class="mx-alert" role="alert"><strong>${E(msg)}</strong><p>Correct the highlighted input to see the result.</p></div>`};
  let r,res;try{r=readIn(m)}catch(e){return bad(e.message)}
  const need=m.in.filter(i=>!i.opts&&!i.o&&i.d==null),got=need.length-r.miss.length;
- if(r.miss.length){$('#pr').innerHTML='<span class="mx-eb">RESULT</span><b>—</b>';box.innerHTML=`<div class="mx-empty"><strong>${got} of ${need.length} required inputs entered</strong><progress max="${need.length}" value="${got}"></progress><p>Still needed: ${r.miss.map(E).join(', ')}.</p></div>`;return}
+ if(r.miss.length){box.innerHTML=`<div class="mx-result-empty"><strong>${got} of ${need.length} required inputs entered</strong><p>Still needed: ${r.miss.map(E).join(', ')}.</p></div>`;return}
  try{res=window.MCWorkbench?MCWorkbench.execute(m,r.v):m.run(r.v)}catch(e){return bad(e.message)}
  lastRes={m,v:r.v,res};const[p0,...rest]=res.out;
  const ref='MC-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+(Math.abs([...JSON.stringify(r.v)+m.id].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7))%46656).toString(36).toUpperCase().padStart(3,'0');
- $('#pr').innerHTML=`<span class="mx-eb">${E(p0[0])}</span><b>${val(p0)}</b> <span class="mx-u">${E(p0[2])}</span>`;
- box.innerHTML=`<div class="mx-hero"><span class="mx-eb">${E(p0[0])}</span><div><b>${val(p0)}</b><span>${E(p0[2])}</span></div></div>${rest.length?`<dl class="mx-res">${rest.map(o=>`<div><dt>${E(o[0])}</dt><dd>${val(o)} <span>${E(o[2])}</span></dd></div>`).join('')}</dl>`:''}
- <article id="report" class="mx-c"><h2 class="mx-h2">${E(m.name)} — calculation report</h2><div class="mx-mut"><label>Project <input id="proj" class="mx-in" style="width:220px;display:inline-block" placeholder="Project name"></label> · ${new Date().toLocaleDateString('en-IN')} · Ref ${ref}</div>
- <h3>Inputs</h3><table class="mx-t"><tbody>${m.in.filter(i=>r.v[i.k]!=null&&r.v[i.k]!=='').map(i=>`<tr><th scope="row">${E(i.l)}</th><td class="mono">${i.opts?E(i.opts.find(o=>o[0]==r.v[i.k])?.[1]??r.v[i.k]):fmt(r.v[i.k])}</td><td>${E(i.u||'')}</td></tr>`).join('')}</tbody></table>
- <h3>Formula</h3><pre>${E(m.f)}</pre><h3>Calculation steps</h3><pre>${res.steps.map(E).join('\n')}</pre>
- <h3>Results</h3><table class="mx-t"><tbody>${res.out.map(o=>`<tr><th scope="row">${E(o[0])}</th><td class="mono">${val(o)}</td><td>${E(o[2])}</td></tr>`).join('')}</tbody></table>
- <h3>Assumptions and limitations</h3><ul>${(m.as||[]).map(a=>`<li>${E(a)}</li>`).join('')}</ul><h3>Reference basis</h3><p>${E(m.reference||'General engineering relation; reference validation pending.')}</p><p class="mx-mut">Theoretical result for the stated inputs. Not an engineering approval. Verify material data, duty cycle, code requirements and manufacturer limits before selection or fabrication.</p></article>`}
+ box.innerHTML=`<div class="mx-output-heading"><span>RESULT</span><small>Updates automatically</small></div>
+ <div class="mx-hero"><span class="mx-eb">${E(p0[0])}</span><div><b>${val(p0)}</b><span>${E(p0[2])}</span></div></div>
+ ${rest.length?`<div class="mx-secondary-results"><h3>Other results</h3><dl class="mx-res">${rest.map(o=>`<div><dt>${E(o[0])}</dt><dd>${val(o)} <span>${E(o[2])}</span></dd></div>`).join('')}</dl></div>`:''}
+ <details id="report" class="mx-report"><summary>Calculation details, inputs and assumptions</summary>
+ <div class="mx-report-body"><p class="mx-mut">Ref ${ref} · ${new Date().toLocaleDateString('en-IN')}</p>
+ <h3>Inputs used</h3><table class="mx-t"><tbody>${m.in.filter(i=>r.v[i.k]!=null&&r.v[i.k]!=='').map(i=>`<tr><th scope="row">${E(i.l)}</th><td class="mono">${i.opts?E(i.opts.find(o=>o[0]==r.v[i.k])?.[1]??r.v[i.k]):fmt(r.v[i.k])}</td><td>${E(i.u||'')}</td></tr>`).join('')}</tbody></table>
+ <h3>Formula</h3><pre>${E(m.f)}</pre><h3>Calculation steps</h3><pre>${res.steps.map(E).join('\\n')}</pre>
+ <h3>All results</h3><table class="mx-t"><tbody>${res.out.map(o=>`<tr><th scope="row">${E(o[0])}</th><td class="mono">${val(o)}</td><td>${E(o[2])}</td></tr>`).join('')}</tbody></table>
+ <h3>Assumptions and limitations</h3><ul>${(m.as||[]).map(a=>`<li>${E(a)}</li>`).join('')}</ul><h3>Reference basis</h3><p>${E(m.reference||'General engineering relation; reference validation pending.')}</p>
+ <p class="mx-mut">Theoretical result for the stated inputs. Not an engineering approval. Verify material data, duty cycle, code requirements and manufacturer limits before selection or fabrication.</p></div></details>`}
+
 /* ---------- unit converter ---------- */
 function convert(){const un=c=>Object.keys(c==='Temperature'?toK:U[c]);if(!un(cv.c).includes(cv.a))cv.a=un(cv.c)[0];
  const op=(a,s)=>a.map(x=>`<option${x===s?' selected':''}>${E(x)}</option>`).join('');
@@ -106,7 +127,7 @@ function history(){const all=hist(),kind=x=>x.mod?'tool':x.ex?'calc':'formula',q
 /* ---------- unchanged feature views, now inside the new shell ---------- */
 function legacy(k){const v=window.MCViews,f={calc:()=>vCalc(),fx:()=>vFx(),compare:()=>v.vCompare(),solver:()=>v.vSolver(),studio:()=>v.vStudio()}[k];if(!f||(!v&&!/^(calc|fx)$/.test(k)))throw Error('Feature scripts are not loaded (units.js, workbench.js, solver.js, charts.js, studio.js, ui.js).');f()}
 function route(){main.onclick=main.oninput=null;redraw=null;
- const p=location.hash.replace(/^#\/?/,'').split('?')[0].split('/'),k=p[0]||'home';let key=K2[k]||'home',m=null;
+ const p=location.hash.replace(/^#\/?/,'').split('?')[0].split('/'),k=p[0]||'library';let key=K2[k]||'home',m=null;
  if(k==='tool'){m=M.find(x=>x.id===decodeURIComponent(p[1]||''));if(!m)key='eng'}
  tab=m?'eng':key;mark(m?'eng':key,m?m.name:null);
  try{if(m){cur=m;toolView(m,fx._pre||{});fx._pre=null}else if(key==='home')dash();else if(key==='eng')library();else if(key==='conv')convert();else if(key==='his')history();else{legacy(key);if(key==='calc'&&window._ex){$('#ex').value=window._ex;$('#ex').dispatchEvent(new Event('input'));window._ex=null}}}catch(e){fail(e)}
@@ -125,95 +146,87 @@ function cmd(){const i=$('#mx-q'),dd=$('#mx-dd');let items=[],ai=-1;
  i.oninput=draw;i.onkeydown=e=>{const c=items.length+(i.value.trim()?1:0);if(e.key==='ArrowDown'){e.preventDefault();sel((ai+1)%c)}else if(e.key==='ArrowUp'){e.preventDefault();sel((ai-1+c)%c)}else if(e.key==='Enter'){e.preventDefault();run(ai)}else if(e.key==='Escape'){i.value='';draw()}};
  dd.onmousedown=e=>{e.preventDefault();const o=e.target.closest('[data-n]');if(o)run(+o.dataset.n)};i.onblur=()=>{dd.hidden=true};i.onfocus=draw;
  document.addEventListener('keydown',e=>{if((e.key==='k'&&(e.ctrlKey||e.metaKey))||(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))){e.preventDefault();i.focus()}})}
-/* ---------- shell ---------- */
-const LT='--bg:#eceeed;--pn:#f8f9f8;--p2:#fff;--ink:#161a1e;--mut:#56606a;--ln:#ccd2d5;--ac:#a95a05;--acf:#fff;--acs:#f0a020;--dk:#0d1114;--dkt:#f2b84b;--ok:#1d7a4a;--er:#b3392b;--key:#e2e6e5;--rail:#12161a;color-scheme:light',DK='--bg:#0f1316;--pn:#161c21;--p2:#1c242a;--ink:#e6eaed;--mut:#95a2ac;--ln:#2b353d;--ac:#f0a63a;--acf:#1b1203;--acs:#f0a63a;--dk:#080b0d;--dkt:#f2b84b;--ok:#5fcf93;--er:#ff8d7e;--key:#222c33;--rail:#0a0d0f;color-scheme:dark';
-const CSS=`:root:root:root{${LT}}@media(prefers-color-scheme:dark){:root:root:root:not([data-theme=light]){${DK}}}:root:root:root[data-theme=dark]{${DK}}
-body.mx{background:var(--bg);background-image:none;color:var(--ink);font:14.5px/1.5 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:0}
+/* ---------- clean, visible navigation and layout ---------- */
+const CSS=`
+:root{--bg:#f3f5f4;--pn:#fff;--p2:#fff;--ink:#18232b;--mut:#5b6871;--ln:#d8dfe1;--ac:#a85d0a;--acf:#fff;--dk:#14212a;--dkt:#ffd27c;--ok:#1d7a4a;--er:#b3392b;color-scheme:light}
+:root[data-theme=dark]{--bg:#11171b;--pn:#192229;--p2:#202b33;--ink:#e7ecef;--mut:#9ba8b0;--ln:#34414a;--ac:#f0aa45;--acf:#211607;--dk:#080d10;--dkt:#ffd27c;--ok:#5fcf93;--er:#ff8d7e;color-scheme:dark}
+*{box-sizing:border-box}body.mx{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:0}
 .mc-app-layout,body>header,#nlmsg{display:none!important}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.mx-skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--ac);color:var(--acf);padding:8px 12px;border-radius:4px}.mx-skip:focus{left:8px}
+.mx-skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--ac);color:var(--acf);padding:8px 12px}.mx-skip:focus{left:8px}
 .mx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-#mx-app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
-#mx-rail{position:sticky;top:0;height:100vh;background:var(--rail);color:#c4ccd2;display:flex;flex-direction:column;padding:16px 12px;overflow:auto}
-#mx-rail nav{flex:1}
-.mx-brand{display:flex;align-items:center;gap:10px;padding:2px 6px 14px;color:#fff;font-weight:600;font-size:17px}
-.mx-mark{width:30px;height:30px;border:1.5px solid var(--acs);color:var(--acs);display:grid;place-items:center;font:600 13px "IBM Plex Mono",monospace;border-radius:3px;flex:none}
-.mx-grp{font:600 10px "IBM Plex Mono",monospace;letter-spacing:.14em;color:#7d8993;padding:16px 10px 6px}
-#mx-rail a{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:5px;color:inherit;text-decoration:none;font-size:13.5px;border-left:2px solid transparent}
-#mx-rail a:hover{background:#1c2227;color:#fff}#mx-rail a[aria-current=page]{background:#1f262c;color:#fff;border-left-color:var(--acs)}
-.mx-i{width:18px;height:18px;flex:none}
-.mx-rf{padding-top:10px;border-top:1px solid #222b32;display:grid;gap:8px}
-.mx-rf .mx-b{background:transparent;color:#c4ccd2;border-color:#2c363e;justify-content:flex-start}
-#mx-hl{font:11px "IBM Plex Mono",monospace;color:#8f9ba5;padding:0 4px}
-#mx-col{min-width:0;display:flex;flex-direction:column}
-#mx-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:10px 32px;background:var(--pn);border-bottom:1px solid var(--ln)}
-#mx-crumb{display:flex;gap:8px;align-items:center;white-space:nowrap;color:var(--mut)}
-.mx-cmd{position:relative;flex:1;max-width:560px;margin-left:auto}
+#mx-app{min-height:100vh;display:block}
+#mx-col{min-width:0}
+#mx-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px clamp(16px,3vw,42px);background:var(--pn);border-bottom:1px solid var(--ln)}
+.mx-brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;font-size:17px;white-space:nowrap;text-decoration:none}
+.mx-mark{width:30px;height:30px;border:1.5px solid var(--ac);color:var(--ac);display:grid;place-items:center;font:600 13px "IBM Plex Mono",monospace;border-radius:3px}
+#mx-nav{display:flex;align-items:center;gap:3px;flex:1;min-width:300px;overflow-x:auto}
+#mx-nav a{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:5px;color:var(--mut);text-decoration:none;font-size:13px;white-space:nowrap}
+#mx-nav a:hover,#mx-nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+#mx-nav a[aria-current=page]{font-weight:600;box-shadow:inset 0 -2px var(--ac)}
+#mx-nav .mx-i{width:16px;height:16px}
+.mx-cmd{position:relative;flex:0 1 300px;min-width:210px}
 .mx-cmd .mx-i{position:absolute;left:11px;top:11px;color:var(--mut)}
-#mx-q{width:100%;height:40px;padding:0 12px 0 36px;border:1px solid var(--ln);border-radius:5px;background:var(--p2);color:var(--ink)}
-#mx-dd{position:absolute;left:0;right:0;top:44px;background:var(--p2);border:1px solid var(--ln);border-radius:6px;box-shadow:0 14px 30px #0003;z-index:30;overflow:hidden}
-#mx-dd [role=option]{padding:9px 12px;display:flex;justify-content:space-between;gap:10px;cursor:pointer}#mx-dd [aria-selected=true],#mx-dd [role=option]:hover{background:var(--key)}
-#mx-dd small{color:var(--mut)}
-.mx-note{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 32px 0;padding:10px 14px;border:1px solid var(--ln);border-left:3px solid var(--acs);background:var(--pn);border-radius:5px}.mx-note.warn{border-left-color:var(--er)}
-#mx-msg:empty{display:none}
-#mx-app #main{width:100%;max-width:1400px;margin:0 auto;padding:28px clamp(16px,3vw,40px) 72px;outline:0}
+#mx-q{width:100%;height:39px;padding:0 12px 0 36px;border:1px solid var(--ln);border-radius:5px;background:var(--p2);color:var(--ink)}
+#mx-dd{position:absolute;left:0;right:0;top:44px;background:var(--p2);border:1px solid var(--ln);border-radius:6px;box-shadow:0 14px 30px #0003;z-index:40;overflow:hidden}
+#mx-dd [role=option]{padding:9px 12px;display:flex;justify-content:space-between;gap:10px;cursor:pointer}#mx-dd [aria-selected=true],#mx-dd [role=option]:hover{background:var(--bg)}#mx-dd small{color:var(--mut)}
+#mx-th{flex:none;border:1px solid var(--ln);background:var(--p2);color:var(--ink);border-radius:5px;padding:8px;cursor:pointer}
+#mx-msg:empty{display:none}.mx-note{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px auto 0;padding:10px 14px;max-width:1450px;border:1px solid var(--ln);border-left:3px solid var(--ac);background:var(--pn)}
+#mx-app #main{width:100%;max-width:1450px;margin:0 auto;padding:28px clamp(16px,3vw,42px) 70px;outline:0}
+.mx-ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:15px;border-bottom:1px solid var(--ln)}
+.mx-ph h1{margin:3px 0;font-size:28px;line-height:1.2;letter-spacing:-.4px;font-weight:650}.mx-ph p{margin:0;color:var(--mut)}
 .mx-eb{font:600 10.5px "IBM Plex Mono",monospace;letter-spacing:.13em;color:var(--mut);text-transform:uppercase}
-.mx-ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--ln);background-image:linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:24px 100%;background-position:right bottom}
-.mx-ph h1{margin:4px 0 2px;font-size:27px;line-height:1.15;letter-spacing:-.4px;font-weight:600}.mx-ph p{margin:0;color:var(--mut)}
-.mx-pa{display:flex;gap:8px;flex-wrap:wrap}.mx-back{color:var(--ac);text-decoration:none;display:inline-flex;align-items:center;gap:2px}
-.mx-fm,.mx-card code{font:12.5px "IBM Plex Mono",monospace;color:var(--mut)}
-.mx-b{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ln);background:var(--p2);color:var(--ink);border-radius:5px;padding:8px 13px;font:500 13px "IBM Plex Sans",sans-serif;cursor:pointer}
-#mx-app .mx-b:hover,#mx-app button:hover{transform:none;box-shadow:none;border-color:var(--ac)}.mx-b.pri{background:var(--ac);color:var(--acf);border-color:var(--ac)}.mx-b.on{border-color:var(--ac);color:var(--ac)}
-.mx-c{background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:18px;box-shadow:none}.mx-h2{margin:0 0 10px;font-size:15px;font-weight:600}
+.mx-pa{display:flex;gap:7px;flex-wrap:wrap}.mx-back{color:var(--ac);text-decoration:none;display:inline-flex;align-items:center;gap:3px}
+.mx-fm{font:12.5px "IBM Plex Mono",monospace;color:var(--mut)}
+.mx-b{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ln);background:var(--p2);color:var(--ink);border-radius:5px;padding:8px 12px;font:500 13px "IBM Plex Sans",sans-serif;cursor:pointer}
+.mx-b:hover,#mx-app button:hover{border-color:var(--ac)}.mx-b.pri{background:var(--ac);color:var(--acf);border-color:var(--ac)}.mx-b.on{border-color:var(--ac);color:var(--ac)}
+.mx-i{width:18px;height:18px;flex:none}
 .mx-mut{color:var(--mut)}.mx-bad{color:var(--er)}
-.mx-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:6px;overflow:hidden;margin-bottom:20px}
-.mx-stat{background:var(--pn);padding:14px 16px}.mx-stat b{display:block;font:500 28px "IBM Plex Mono",monospace}.mx-stat span{font-size:12px;color:var(--mut)}
-.mx-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}.mx-stack{display:grid;gap:20px;align-content:start}.mx-sec{margin-top:24px}
-.mx-big{font:500 40px "IBM Plex Mono",monospace}.mx-big small{font-size:20px;color:var(--mut)}.mx-big.good{color:var(--ok)}.mx-big.bad{color:var(--er)}
-.mx-row,.mx-hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:10px 12px;margin:0 0 6px;background:var(--p2);border:1px solid var(--ln);border-radius:5px;color:var(--ink);cursor:pointer}
-.mx-row small,.mx-hrow small{display:block;color:var(--mut)}.mx-fl{transform:rotate(180deg);color:var(--ac)}.mx-hrow{cursor:default}.mx-hrow time{margin-left:auto;color:var(--mut);font:12px "IBM Plex Mono",monospace}.mx-hrow>span{min-width:0;overflow-wrap:anywhere}
-.mx-day{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--mut);text-transform:uppercase;margin:14px 0 8px}
-.mx-dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
-.mx-chip{display:flex;justify-content:space-between;gap:8px;width:100%;padding:8px 11px;background:var(--p2);border:1px solid var(--ln);border-radius:5px;color:var(--ink);cursor:pointer;text-align:left}.mx-chip b{font:12px "IBM Plex Mono",monospace;color:var(--ac)}.mx-chip[aria-pressed=true]{border-color:var(--ac);background:var(--key);font-weight:600}
-.mx-lib{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}.mx-flt{position:sticky;top:76px;display:grid;gap:10px}.mx-cats{display:grid;gap:5px}
-.mx-gt{font:600 10.5px "IBM Plex Mono",monospace;letter-spacing:.13em;color:var(--mut);text-transform:uppercase;margin-top:6px}.mx-chk{display:flex;gap:8px;align-items:center}
-.mx-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;color:var(--mut)}
-.mx-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.mx-card{position:relative;background:var(--pn);border:1px solid var(--ln);border-radius:6px}.mx-card:hover{border-color:var(--ac)}
-.mx-ct{display:grid;gap:5px;padding:14px 46px 14px 14px;color:inherit;text-decoration:none;height:100%}.mx-ct strong{font-size:14.5px}.mx-card code{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mx-meta{font-size:11.5px;color:var(--mut)}
-.mx-fav{position:absolute;right:8px;top:8px;width:32px;height:32px;display:grid;place-items:center;border:0;background:transparent;color:var(--mut);cursor:pointer;border-radius:5px}.mx-fav.on,.mx-fav.on svg{color:var(--acs);fill:var(--acs)}
-.mx-b.on svg{fill:var(--ac)}
-.mx-ws{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:22px;align-items:start}.mx-inp{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;padding-right:4px}
-.mx-pr{background:var(--dk);color:var(--dkt);border-radius:6px;padding:12px 16px;margin-bottom:14px;position:sticky;top:0;z-index:2}.mx-pr .mx-eb{display:block;color:#9fb0bb}.mx-pr b{font:500 26px "IBM Plex Mono",monospace;word-break:break-all}
-.mx-fs{border:1px solid var(--ln);border-radius:6px;padding:12px 14px;margin:0 0 14px;background:var(--pn)}.mx-fs legend{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);padding:0 6px}
-.mx-f{display:grid;gap:4px;margin-bottom:12px}.mx-f label{font-size:13px;font-weight:500;color:var(--ink)}.mx-u{font:11.5px "IBM Plex Mono",monospace;color:var(--mut);font-weight:400}
-.mx-in{height:40px;padding:0 11px;border:1px solid var(--ln);border-radius:5px;background:var(--p2);color:var(--ink);font-size:15px;width:100%;min-width:0}.mx-in.mono{font-family:"IBM Plex Mono",monospace}
+.mx-library-tools{display:flex;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:16px}.mx-library-tools>.mx-f{flex:1 1 380px;margin:0}.mx-library-tools .mx-in{max-width:700px}.mx-chk{display:flex;gap:8px;align-items:center;padding:9px 0}.mx-sort{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}.mx-sort .mx-in{width:auto;min-width:150px}
+.mx-category-strip{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}.mx-chip{display:inline-flex;align-items:center;gap:10px;padding:7px 11px;background:var(--pn);border:1px solid var(--ln);border-radius:4px;color:var(--ink);cursor:pointer}.mx-chip b{font:12px "IBM Plex Mono",monospace;color:var(--ac)}.mx-chip[aria-pressed=true]{border-color:var(--ac);background:var(--p2);font-weight:600}
+.mx-list-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--ln);color:var(--mut);font-size:12px}.mx-list-head strong{color:var(--ink)}
+.mx-list{display:block}.mx-list-row{display:grid;grid-template-columns:minmax(0,1fr) 36px 130px;align-items:center;gap:12px;padding:12px 8px;border-bottom:1px solid var(--ln)}.mx-list-row:hover{background:var(--pn)}
+.mx-list-link{min-width:0;display:grid;grid-template-columns:150px minmax(180px,1.1fr) minmax(180px,1.3fr) 75px;align-items:center;gap:12px;text-decoration:none;color:inherit}.mx-list-link strong{font-size:14px}.mx-list-link code{font:12px "IBM Plex Mono",monospace;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mx-list-link small{color:var(--mut);font-size:11px}.mx-list-cat{font-size:12px;color:var(--ac)}
+.mx-open{font-size:12px;color:var(--ac);text-decoration:none;white-space:nowrap}.mx-open:hover{text-decoration:underline}
+.mx-fav{width:34px;height:34px;display:grid;place-items:center;border:1px solid transparent;background:transparent;color:var(--mut);cursor:pointer;border-radius:4px}.mx-fav.on,.mx-fav.on svg{color:var(--ac);fill:var(--ac)}
+.mx-ws{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:34px;align-items:start}
+.mx-input-panel,.mx-output-panel{min-width:0}.mx-panel-heading{padding-bottom:12px;border-bottom:1px solid var(--ln);margin-bottom:16px}.mx-panel-heading h2{font-size:18px;margin:0 0 3px}.mx-panel-heading p{font-size:13px;color:var(--mut);margin:0}
+.mx-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;row-gap:12px}.mx-field-group{min-width:0}.mx-field-group h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ac);margin:4px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--ln)}
+.mx-f{display:grid;gap:5px;margin:0 0 14px}.mx-f label{font-size:13px;font-weight:500;color:var(--ink)}.mx-u{font:11.5px "IBM Plex Mono",monospace;color:var(--mut);font-weight:400}
+.mx-in{height:42px;padding:0 11px;border:1px solid var(--ln);border-radius:4px;background:var(--p2);color:var(--ink);font-size:15px;width:100%;min-width:0}.mx-in.mono{font-family:"IBM Plex Mono",monospace}
 .mx-in[aria-invalid=true]{border-color:var(--er);box-shadow:0 0 0 2px #b3392b33}.mx-err{color:var(--er)}
-.mx-hero{background:var(--dk);color:var(--dkt);border-radius:6px;padding:18px 22px;margin-bottom:12px}.mx-hero .mx-eb{color:#9fb0bb}.mx-hero div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.mx-hero b{font:500 clamp(30px,5vw,46px) "IBM Plex Mono",monospace;word-break:break-all}.mx-hero span:last-child{color:#9fb0bb}
-.mx-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:6px;overflow:hidden;margin:0 0 16px}.mx-res div{background:var(--pn);padding:11px 14px}.mx-res dt{font-size:12px;color:var(--mut)}.mx-res dd{margin:2px 0 0;font:500 18px "IBM Plex Mono",monospace;word-break:break-all}.mx-res dd span{font-size:12px;color:var(--mut)}
-#report h3{margin:16px 0 6px;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}#report pre{background:var(--p2);border:1px solid var(--ln);border-radius:5px;padding:10px;font:12.5px "IBM Plex Mono",monospace;white-space:pre-wrap;overflow-x:auto}
-.mx-t{width:100%;border-collapse:collapse;border:1px solid var(--ln);border-radius:5px}.mx-t th,.mx-t td{padding:8px 12px;border-bottom:1px solid var(--ln);text-align:left;background:transparent;font-weight:400;font-size:14px;text-transform:none;letter-spacing:0;color:var(--ink)}.mx-t thead th{font-weight:600;color:var(--mut)}.mx-t tr.mx-sel td,.mx-t tr.mx-sel th{background:var(--key);font-weight:600}
-.mx-empty{padding:22px;border:1px dashed var(--ln);border-radius:6px;text-align:center;display:grid;gap:8px;justify-items:center;color:var(--mut)}.mx-empty strong{color:var(--ink)}.mx-empty p{margin:0}.mx-empty progress{width:60%}
-.mx-alert{border:1px solid var(--er);border-left-width:4px;border-radius:5px;padding:12px 16px;background:var(--pn)}.mx-alert p{margin:4px 0 0;color:var(--mut)}
+.mx-output-panel{border-left:1px solid var(--ln);padding-left:28px;min-height:280px}.mx-output-heading{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--ln);margin-bottom:18px;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em}.mx-output-heading small{font:12px "IBM Plex Sans",sans-serif;color:var(--mut);letter-spacing:0}
+.mx-hero{background:var(--dk);color:var(--dkt);border-radius:5px;padding:22px 24px;margin:0 0 20px}.mx-hero .mx-eb{color:#aab9c2}.mx-hero div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.mx-hero b{font:500 clamp(32px,4vw,48px) "IBM Plex Mono",monospace;word-break:break-all}.mx-hero div span{color:#aab9c2}
+.mx-secondary-results h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0 0 6px}.mx-res{display:block;margin:0 0 20px}.mx-res div{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--ln)}.mx-res dt{font-size:13px;color:var(--mut)}.mx-res dd{margin:0;text-align:right;font:500 15px "IBM Plex Mono",monospace;overflow-wrap:anywhere}.mx-res dd span{font-size:12px;color:var(--mut)}
+.mx-result-empty{padding:28px 0;color:var(--mut)}.mx-result-empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:5px}.mx-result-empty p{margin:0;font-size:13px}
+.mx-report{border-top:1px solid var(--ln);padding-top:13px;margin-top:22px}.mx-report summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ac)}.mx-report-body{padding-top:12px}.mx-report-body h3{margin:16px 0 6px;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}.mx-report-body pre{background:var(--pn);border:1px solid var(--ln);padding:10px;font:12.5px "IBM Plex Mono",monospace;white-space:pre-wrap;overflow-x:auto}
+.mx-t{width:100%;border-collapse:collapse}.mx-t th,.mx-t td{padding:8px 10px;border-bottom:1px solid var(--ln);text-align:left;font-size:13px;font-weight:400}.mx-t th{color:var(--mut)}.mx-alert{border-left:3px solid var(--er);padding:12px 14px;background:var(--pn)}.mx-alert p{margin:4px 0 0;color:var(--mut)}
+.mx-c{background:var(--pn);border:1px solid var(--ln);padding:16px;border-radius:4px}.mx-h2{margin:0 0 10px;font-size:15px}
+.mx-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);margin-bottom:20px}.mx-stat{background:var(--pn);padding:14px 16px}.mx-stat b{display:block;font:500 28px "IBM Plex Mono",monospace}.mx-stat span{font-size:12px;color:var(--mut)}
+.mx-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}.mx-stack{display:grid;gap:16px;align-content:start}.mx-sec{margin-top:24px}.mx-big{font:500 40px "IBM Plex Mono",monospace}.mx-big small{font-size:20px;color:var(--mut)}.mx-big.good{color:var(--ok)}.mx-big.bad{color:var(--er)}
+.mx-row,.mx-hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:10px 12px;margin:0 0 6px;background:var(--p2);border:1px solid var(--ln);color:var(--ink);cursor:pointer}.mx-row small,.mx-hrow small{display:block;color:var(--mut)}
+.mx-dg{display:flex;flex-wrap:wrap;gap:8px}.mx-day{font:600 11px "IBM Plex Mono",monospace;color:var(--mut);margin:14px 0 8px}.mx-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;color:var(--mut)}
 .mx-cvf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}.mx-cvf .mx-f{margin:0}
-dialog{width:min(920px,94vw);max-height:88vh;overflow:auto;border:1px solid var(--ln);border-radius:8px;background:var(--pn);color:var(--ink);padding:20px}dialog::backdrop{background:#050a0e99}.mx-dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.mx-dh h2{margin:0;font-size:19px}
-#mx-tab{display:none}
-@media(max-width:1024px){#mx-app{grid-template-columns:64px minmax(0,1fr)}.mx-l{display:none}#mx-rail{padding:14px 8px}#mx-rail a,.mx-rf .mx-b{justify-content:center}.mx-brand{justify-content:center;padding:2px 0 12px}.mx-two,.mx-lib,.mx-ws{grid-template-columns:1fr}.mx-flt,.mx-inp{position:static;max-height:none}.mx-pr{position:sticky;top:60px}}
-@media(max-width:760px){#mx-app{display:block}#mx-rail{display:none}#mx-tab{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--rail);overflow-x:auto;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}#mx-tab a{flex:1 0 66px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;color:#aeb8c0;font-size:10.5px;text-decoration:none;border-top:2px solid transparent;white-space:nowrap}#mx-tab a[aria-current=page]{color:#fff;border-top-color:var(--acs)}#mx-app #main{padding:18px 14px 100px}#mx-top{padding:10px 14px}#mx-crumb{display:none}.mx-note{margin:10px 14px 0}.mx-ph h1{font-size:23px}.mx-cmd{max-width:none}}
-@media print{#mx-rail,#mx-top,#mx-tab,.mx-note{display:none!important}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}`;
+dialog{width:min(920px,94vw);max-height:88vh;overflow:auto;border:1px solid var(--ln);border-radius:6px;background:var(--pn);color:var(--ink);padding:20px}dialog::backdrop{background:#050a0e99}.mx-dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.mx-dh h2{margin:0;font-size:19px}
+@media(max-width:1100px){#mx-top{gap:12px}#mx-nav{order:3;flex:1 1 100%;min-width:0;padding-top:4px;border-top:1px solid var(--ln)}.mx-cmd{margin-left:auto;flex:1 1 260px}.mx-list-link{grid-template-columns:120px minmax(150px,1fr) minmax(120px,1fr) 60px}}
+@media(max-width:760px){#mx-top{padding:10px 14px;gap:10px}.mx-brand{font-size:15px}#mx-nav{gap:0}#mx-nav a{padding:8px;font-size:12px}#mx-nav a .mx-i{display:none}.mx-cmd{order:4;flex:1 1 100%;min-width:0}#mx-app #main{padding:20px 14px 60px}.mx-ph h1{font-size:23px}.mx-ws{grid-template-columns:1fr;gap:22px}.mx-output-panel{border-left:0;border-top:1px solid var(--ln);padding:20px 0 0}.mx-fields{grid-template-columns:1fr}.mx-list-row{grid-template-columns:minmax(0,1fr) 34px}.mx-list-link{grid-template-columns:minmax(0,1fr) 64px;gap:4px 10px}.mx-list-link strong{grid-column:1}.mx-list-link code{grid-column:1}.mx-list-link small{grid-column:2;grid-row:1/4}.mx-list-cat{grid-column:1}.mx-open{display:none}.mx-list-head span{display:none}.mx-library-tools>.mx-f{flex-basis:100%}}
+@media print{#mx-top,.mx-pa,.mx-note{display:none!important}#mx-app #main{max-width:none;padding:0}.mx-ws{grid-template-columns:1fr}.mx-report{display:block}.mx-report summary{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+`;
 function shell(){document.body.classList.add('mx');const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
- const link=([k,l,i])=>`<a href="#/${H[k]}" data-k="${k}" title="${E(l)}" aria-label="${E(l)}">${ic(i)}<span class="mx-l">${E(l)}</span></a>`,tl=([k,l,i])=>`<a href="#/${H[k]}" data-k="${k}">${ic(i)}<span>${E(l.replace('Equation ','').replace('Engineering ','').replace('Unit ','').replace('Formula Builder','Formulas'))}</span></a>`,all=NAV.flatMap(g=>g[1]);
+ const link=([k,l,i])=>`<a href="#/${H[k]}" data-k="${k}">${ic(i)}<span>${E(l)}</span></a>`;
+ const all=NAV.flatMap(g=>g[1]);
  const app=document.createElement('div');app.id='mx-app';
- app.innerHTML=`<aside id="mx-rail"><div class="mx-brand"><span class="mx-mark">Mc</span><span class="mx-l">MechaniCalc</span></div><nav aria-label="Main">${NAV.map(([g,a])=>`<div class="mx-grp mx-l">${g}</div>${a.map(link).join('')}`).join('')}</nav><div class="mx-rf"><button id="mx-th" class="mx-b" aria-label="Change theme">${ic('th')}<span class="mx-l"></span></button><div id="mx-hl" class="mx-l"></div></div></aside><div id="mx-col"><header id="mx-top"><div id="mx-crumb"></div><div class="mx-cmd">${ic('srch')}<input id="mx-q" role="combobox" aria-expanded="false" aria-controls="mx-dd" aria-autocomplete="list" autocomplete="off" aria-label="Search calculators or describe a calculation" placeholder="Search, or describe: torque for 75 kW at 1450 RPM   (Ctrl+K)"><div id="mx-dd" role="listbox" hidden></div></div></header><div id="mx-msg" role="status" aria-live="polite"></div></div><nav id="mx-tab" aria-label="Main (mobile)">${all.map(tl).join('')}</nav>`;
+ app.innerHTML=`<div id="mx-col"><header id="mx-top"><a class="mx-brand" href="#/library"><span class="mx-mark">Mc</span><span>MechaniCalc</span></a><nav id="mx-nav" aria-label="Main navigation">${all.map(link).join('')}</nav><div class="mx-cmd">${ic('srch')}<input id="mx-q" role="combobox" aria-expanded="false" aria-controls="mx-dd" aria-autocomplete="list" autocomplete="off" aria-label="Search calculators or describe a calculation" placeholder="Search calculators or describe a calculation"><div id="mx-dd" role="listbox" hidden></div></div><button id="mx-th" aria-label="Change theme">${ic('th')}</button></header><div id="mx-msg" role="status" aria-live="polite"></div></div>`;
  document.body.prepend(app);$('#mx-col').appendChild(main);main.tabIndex=-1;
  const sk=document.createElement('a');sk.href='#';sk.className='mx-skip';sk.textContent='Skip to content';sk.onclick=e=>{e.preventDefault();main.focus()};document.body.prepend(sk);
  const d=document.createElement('dialog');d.id='mx-dlg';d.setAttribute('aria-labelledby','mx-dt');d.innerHTML='<div class="mx-dh"><h2 id="mx-dt"></h2><button class="mx-b" data-x aria-label="Close">×</button></div><div id="mx-db"></div>';document.body.appendChild(d);
  d.onclick=e=>{if(e.target===d||e.target.closest('[data-x]'))d.close();else if(e.target.closest('[data-ok]')){const f=okFn;d.close();f&&f()}};
  $('#mx-msg').onclick=e=>{if(e.target.closest('[data-nx]'))$('#mx-msg').innerHTML=''};
- const TH=['auto','light','dark'];let th=S.g('mx_th','auto');const ap=()=>{th==='auto'?delete document.documentElement.dataset.theme:document.documentElement.dataset.theme=th;$('#mx-th .mx-l').textContent='Theme: '+th};ap();
+ const TH=['auto','light','dark'];let th=S.g('mx_th','auto');const ap=()=>{th==='auto'?delete document.documentElement.dataset.theme:document.documentElement.dataset.theme=th;$('#mx-th').title='Theme: '+th};ap();
  $('#mx-th').onclick=()=>{th=TH[(TH.indexOf(th)+1)%3];S.s('mx_th',th);ap()};
- $('#mx-hl').textContent=`Engine ${HL.p}/${HL.t} tests`}
+}
+
 shell();cmd();window.addEventListener('hashchange',route);
-location.hash?route():(location.hash='#/home');
+location.hash?route():(location.hash='#/library');
 })();
