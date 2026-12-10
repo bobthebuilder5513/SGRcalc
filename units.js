@@ -41,9 +41,17 @@ add('W/m²·K|W/m2K','HEAT_TRANSFER'); add('W/m·K|W/mK','THERMAL_COND');
 add('kJ/kg water','SPECIFIC_ENERGY',1000); add('kWh/t','SPECIFIC_ENERGY',3600);
 add('kJ/kg·K','SPECIFIC_HEAT',1000); add('µm/m·K','EXPANSION',1e-6);
 add('kg·mm','MASS_LENGTH',.001); add('kg·m²','MASS_MOI');
-const normalize=s=>String(s).trim().replace(/μ/g,'µ').replace(/\s+/g,' ').toLowerCase();
+const normalize=s=>String(s).trim().replace(/μ/g,'µ').replace(/\\s+/g,' ');
+const fold=s=>normalize(s).toLowerCase();
 const map=new Map(entries.map(([name,meta])=>[normalize(name),meta]));
+const folded=new Map();
+for(const [name,meta] of entries){const key=fold(name),list=folded.get(key)||[];list.push(meta);folded.set(key,list)}
 const aliases=[...map.keys()].sort((a,b)=>b.length-a.length);
+function resolveUnit(name){
+ const exact=map.get(normalize(name));if(exact)return exact;
+ const matches=folded.get(fold(name))||[];
+ return matches.length===1?matches[0]:null;
+}
 function sameDim(a,b){return a.length===b.length&&a.every((v,i)=>v===b[i])}
 function parseInput(raw,expectedUnit,evaluate){
  const text=String(raw).trim();
