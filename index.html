@@ -196,6 +196,24 @@ summary{cursor:pointer;color:var(--ac);font-weight:600}
 @media(max-width:760px){.eng-browser{padding:0}.eng-hero{padding:24px 20px;border-radius:15px}.eng-hero-stat{min-width:105px;padding:12px}.eng-hero-stat strong{font-size:27px}.eng-hero-stat span{font-size:8px}.eng-toolbar{gap:7px;padding:8px}.eng-secondary{padding:0 10px;font-size:10px}.eng-categories{grid-template-columns:1fr}.eng-category-body{grid-template-columns:1fr}.eng-tools{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.eng-tools-label{grid-column:1/-1}.eng-calculator{padding:15px!important}}
 @media(max-width:420px){.eng-hero{align-items:flex-start}.eng-hero-stat{min-width:82px}.eng-hero-stat span{font-size:7px}.eng-tools{grid-template-columns:1fr}}
 
+
+/* Diagnostics results live in a contained, closable overlay */
+.mc-diagnostics-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:rgba(5,18,29,.68);backdrop-filter:blur(7px)}
+.mc-diagnostics-dialog{display:flex;flex-direction:column;width:min(1080px,96vw);max-height:min(88vh,900px);min-height:240px;overflow:hidden;border:1px solid var(--ln);border-radius:18px;background:var(--pn);box-shadow:0 28px 90px rgba(0,0,0,.3)}
+.mc-diagnostics-head{position:relative;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 26px;border-bottom:1px solid var(--ln);background:var(--pn)}
+.mc-diagnostics-head h2{margin:5px 0 3px;font-size:22px}
+.mc-diagnostics-head p{margin:0;color:var(--mut);font-size:13px}
+.mc-diagnostics-close{flex:0 0 40px;width:40px;height:40px;font-size:25px}
+.mc-diagnostics-content{min-height:0;overflow:auto;padding:20px 26px 26px}
+.mc-diagnostics-content h2{margin:0 0 14px;font-size:19px}
+.mc-diagnostics-content table{width:100%;table-layout:fixed}
+.mc-diagnostics-content th,.mc-diagnostics-content td{overflow-wrap:anywhere;word-break:normal}
+.mc-diagnostics-content th:nth-child(1),.mc-diagnostics-content td:nth-child(1){width:42%}
+.mc-diagnostics-content th:nth-child(2),.mc-diagnostics-content td:nth-child(2){width:20%}
+.mc-diagnostics-content th:nth-child(3),.mc-diagnostics-content td:nth-child(3){width:20%}
+.mc-diagnostics-content th:nth-child(4),.mc-diagnostics-content td:nth-child(4){width:18%}
+@media(max-width:620px){.mc-diagnostics-backdrop{padding:8px}.mc-diagnostics-dialog{width:100%;max-height:92vh;border-radius:13px}.mc-diagnostics-head{padding:16px}.mc-diagnostics-content{padding:12px}.mc-diagnostics-content table{font-size:11px}.mc-diagnostics-content th,.mc-diagnostics-content td{padding:7px 5px}.mc-diagnostics-content th:nth-child(1),.mc-diagnostics-content td:nth-child(1){width:38%}}
+
 </style></head><body>
 <header><div class="br">Mechani<b>Calc</b></div><form id="nl"><input id="nlq" aria-label="Plain-language calculation" placeholder="Ask a calculation: shaft stress, ball mill critical speed, pump NPSH, dryer evaporation…"><button class="pri">Calculate</button></form></header>
 <div id="nlmsg" role="status"></div><nav id="tabs"></nav><main id="main"></main>
@@ -487,7 +505,17 @@ function vEng(){
   const id=e.target.closest('[data-m]')?.dataset.m;
   if(id){cur=M.find(m=>m.id===id);window.engActiveCat=cur.cat;list();openMod(id,fx._pre)}
  };
- $('#st').onclick=()=>{const panel=$('#mp');if(panel)panel.innerHTML=selfTest();else $('#ml').innerHTML='<section class="pn">'+selfTest()+'</section>'};
+ $('#st').onclick=()=>{
+  document.getElementById('mc-diagnostics')?.remove();
+  const modal=document.createElement('div');modal.id='mc-diagnostics';modal.className='mc-diagnostics-backdrop';
+  modal.innerHTML='<section class="mc-diagnostics-dialog" role="dialog" aria-modal="true" aria-labelledby="mc-diagnostics-title"><header class="mc-diagnostics-head"><div><div class="eng-calc-kicker">SYSTEM CHECK</div><h2 id="mc-diagnostics-title">MechaniCalc diagnostics</h2><p>Calculation engine and unit-conversion test results.</p></div><button type="button" class="eng-close mc-diagnostics-close" aria-label="Close diagnostics" title="Close diagnostics">×</button></header><div class="mc-diagnostics-content">'+selfTest()+'</div></section>';
+  document.body.appendChild(modal);
+  modal.querySelector('.mc-diagnostics-close').onclick=()=>modal.remove();
+  modal.addEventListener('click',ev=>{if(ev.target===modal)modal.remove()});
+  const escClose=ev=>{if(ev.key==='Escape'){modal.remove();document.removeEventListener('keydown',escClose)}};
+  document.addEventListener('keydown',escClose);
+  modal.querySelector('.mc-diagnostics-close').focus();
+ };
  list();if(window.engActiveCat!==null){const panel=$('#mp');if(panel)openMod(cur.id,fx._pre)}
 }
 function openMod(id,pre={}){cur=M.find(m=>m.id==id);if(tab!='eng'){go('eng');}const p=pre||{};
