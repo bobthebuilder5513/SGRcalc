@@ -62,7 +62,10 @@ const { chromium } = require('playwright');
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('#mx-nav a[data-k="eng"]').click();
+    await page.locator('#lq').fill('ball mill critical speed');
     await page.locator('#lg .mx-list-link').first().click();
+    await page.locator('#f_D').fill('2.6');
+    await page.locator('#f_d').fill('0.08');
     await page.waitForSelector('#rr .mx-hero', { timeout: 10000 });
     const mobile = await page.evaluate(() => ({
       nav: getComputedStyle(document.querySelector('#mx-nav')).display,
