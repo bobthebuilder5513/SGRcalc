@@ -10,15 +10,19 @@ const { chromium } = require('playwright');
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
     await page.waitForSelector('#mx-app');
     const landing = (await page.locator('#main h1').innerText()).trim();
-    if (landing !== 'Calculators') throw new Error('Calculator library is not the landing page.');
+    if (landing !== 'All engineering calculators') throw new Error('Visible calculator catalog is not the landing page.');
     const navText = (await page.locator('#mx-nav').innerText()).replace(/\\s+/g, ' ');
-    for (const item of ['Dashboard', 'Library', 'Calculator', 'Equation Solver', 'Compare & Graph', 'Engineering Studio', 'Unit Converter', 'Formula Builder', 'History']) {
+    for (const item of ['All Calculators', 'Find & Filter', 'Calculator', 'Equation Solver', 'Compare & Graph', 'Engineering Studio', 'Unit Converter', 'Formula Builder', 'History']) {
       if (!navText.includes(item)) throw new Error('Navigation item is hidden: ' + item);
     }
 
+    await page.waitForSelector('#mx-catalog .mx-catalog-row');
+    const visibleCatalogCount = await page.locator('#mx-catalog .mx-catalog-row').count();
+    if (visibleCatalogCount < 40) throw new Error('Visible calculator catalog is incomplete: ' + visibleCatalogCount);
+    await page.locator('#mx-nav a[data-k="eng"]').click();
     await page.waitForSelector('#lg .mx-list-row');
     const calculatorCount = await page.locator('#lg .mx-list-row').count();
-    if (calculatorCount < 40) throw new Error('Calculator library is incomplete: ' + calculatorCount);
+    if (calculatorCount < 40) throw new Error('Filterable calculator library is incomplete: ' + calculatorCount);
     await page.locator('#lq').fill('ball mill critical speed');
     await page.waitForSelector('#lg .mx-list-link');
     await page.locator('#lg .mx-list-link').first().click();
@@ -30,8 +34,8 @@ const { chromium } = require('playwright');
     await page.locator('#f_D').fill('2.6');
     await page.locator('#f_d').fill('0.08');
     await page.waitForSelector('#rr .mx-hero', { timeout: 10000 });
-    if (await page.locator('#rr .mx-c').count()) {
-      throw new Error('Nested result cards are still present.');
+    if (await page.locator('.mx-workbench .mx-c, .mx-workbench .mx-field-group').count()) {
+      throw new Error('Nested cards or grouped input tiles are still present.');
     }
     if (await page.locator('#report').evaluate(el => el.open)) {
       throw new Error('Calculation report should be collapsed by default.');
@@ -77,6 +81,7 @@ const { chromium } = require('playwright');
       result: 'PASS',
       landingPage: landing,
       visibleNavigation: navText,
+      visibleCatalogCalculators: visibleCatalogCount,
       libraryCalculators: calculatorCount,
       calculatorWorkspace: calculatorTitle,
       liveCalculationResult: primaryResult,
