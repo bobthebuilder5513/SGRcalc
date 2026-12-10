@@ -7,6 +7,8 @@ const units = require('./units.js');
 const workbench = require('./workbench.js');
 const solver = require('./solver.js');
 const studio = require('./studio.js');
+const featureViews = require('./ui.js');
+const charts = require('./charts.js');
 
 const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 const inlineScript = html.split('<script>')[1]?.split('</script>')[0];
@@ -221,4 +223,12 @@ test('all linked engineering studio templates execute end-to-end', () => {
       for (const output of result.out) assert.ok(Number.isFinite(output[1]));
     }
   }
+});
+
+
+test('advanced user-interface modules load and graph renderer emits SVG', () => {
+  assert.equal(typeof featureViews.create, 'function');
+  const svg = charts.lineChart({ title: 'Test', series: [{ name: 'y=x', points: [{ x: 0, y: 0 }, { x: 1, y: 1 }] }] });
+  assert.match(svg, /<svg/);
+  assert.match(svg, /polyline/);
 });
