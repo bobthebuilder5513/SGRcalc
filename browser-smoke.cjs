@@ -9,15 +9,17 @@ const { chromium } = require('playwright');
   try {
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
     await page.waitForSelector('#mx-app');
-    const dashboard = (await page.locator('#main h1').innerText()).trim();
-    if (dashboard !== 'Dashboard') throw new Error('Dashboard did not load.');
+    const landing = (await page.locator('#main h1').innerText()).trim();
+    if (landing !== 'Calculators') throw new Error('Calculator library is not the landing page.');
+    const navText = (await page.locator('#mx-nav').innerText()).replace(/\\s+/g, ' ');
+    for (const item of ['Dashboard', 'Library', 'Calculator', 'Equation Solver', 'Compare & Graph', 'Engineering Studio', 'Unit Converter', 'Formula Builder', 'History']) {
+      if (!navText.includes(item)) throw new Error('Navigation item is hidden: ' + item);
+    }
 
-    await page.locator('#mx-rail a[data-k="eng"]').click();
-    await page.waitForSelector('#lg .mx-card');
-    const cardCount = await page.locator('#lg .mx-card').count();
-    if (!cardCount) throw new Error('Calculator library is empty.');
-
-    await page.locator('#lg .mx-card a').first().click();
+    await page.waitForSelector('#lg .mx-list-row');
+    const calculatorCount = await page.locator('#lg .mx-list-row').count();
+    if (calculatorCount < 40) throw new Error('Calculator library is incomplete: ' + calculatorCount);
+    await page.locator('#lg .mx-list-link').first().click();
     await page.waitForSelector('#rr');
     const calculatorTitle = (await page.locator('#main h1').innerText()).trim();
     if (!calculatorTitle || calculatorTitle === 'This workspace could not load') {
@@ -33,7 +35,7 @@ const { chromium } = require('playwright');
       ['his', 'History']
     ];
     for (const [key, expected] of routes) {
-      await page.locator('#mx-rail a[data-k="' + key + '"]').click();
+      await page.locator('#mx-nav a[data-k="' + key + '"]').click();
       await page.waitForTimeout(120);
       const content = (await page.locator('#main').innerText()).trim();
       if (!content || content.includes('This workspace could not load')) {
@@ -43,18 +45,21 @@ const { chromium } = require('playwright');
 
     await page.setViewportSize({ width: 390, height: 844 });
     const mobile = await page.evaluate(() => ({
-      tab: getComputedStyle(document.querySelector('#mx-tab')).display,
-      rail: getComputedStyle(document.querySelector('#mx-rail')).display
+      nav: getComputedStyle(document.querySelector('#mx-nav')).display,
+      navWidth: document.querySelector('#mx-nav').scrollWidth,
+      navClient: document.querySelector('#mx-nav').clientWidth,
+      mainWidth: document.querySelector('#main').clientWidth
     }));
-    if (mobile.tab === 'none' || mobile.rail !== 'none') {
-      throw new Error('Mobile navigation breakpoint failed.');
+    if (mobile.nav === 'none' || mobile.mainWidth > 390) {
+      throw new Error('Mobile navigation or layout failed.');
     }
 
     if (pageErrors.length) throw new Error('Browser errors: ' + pageErrors.join(' | '));
     console.log(JSON.stringify({
       result: 'PASS',
-      dashboard,
-      libraryCalculators: cardCount,
+      landingPage: landing,
+      visibleNavigation: navText,
+      libraryCalculators: calculatorCount,
       calculatorWorkspace: calculatorTitle,
       routesChecked: routes.map(x => x[0]),
       mobileNavigation: 'PASS',
