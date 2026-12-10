@@ -3,12 +3,13 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
+const units = require('./units.js');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 const inlineScript = html.split('<script>')[1]?.split('</script>')[0];
 assert.ok(inlineScript, 'index.html must contain the application script');
 const calculationCore = inlineScript.slice(0, inlineScript.indexOf('/* ---------- state, history ---------- */'));
-const context = vm.createContext({ console, Math, Number, Error, String, RegExp, Set, Object, Array });
+const context = vm.createContext({ console, Math, Number, Error, String, RegExp, Set, Object, Array, window: { MCUnits: units } });
 vm.runInContext(`
   ${calculationCore}
   globalThis.core={ev,M,conv,U};
@@ -131,4 +132,33 @@ test('thermal expansion accepts sub-zero Celsius temperatures', () => {
   const thermal = M.find((module) => module.id === 'thermal-expansion');
   const result = thermal.run({ L: 10, alpha: 12, T1: -20, T2: 20 });
   assert.ok(Math.abs(result.out[0][1] - 4.8) < 1e-12);
+});
+
+
+test('unit parser converts compatible values into calculator units', () => {
+  const r = units.parseInput('1000 mm', 'm', ev);
+  assert.equal(r.value, 1);
+  assert.equal(units.parseInput('1.5 kW', 'W', ev).value, 1500);
+  assert.ok(Math.abs(units.parseInput('1 bar', 'kPa', ev).value - 100) < 1e-12);
+  assert.equal(units.parseInput('32 °F', '°C', ev).value, 0);
+  assert.equal(units.parseInput('1500rpm', 'rpm', ev).value, 1500);
+});
+
+test('unit parser rejects dimension mismatches and unknown units', () => {
+  assert.throws(() => units.parseInput('5 kg', 'm', ev), /Incompatible unit/);
+  assert.throws(() => units.parseInput('5 furlongs', 'm', ev), /Invalid character|Unknown name/);
+  assert.throws(() => units.parseInput('5 mm', '', ev), /unitless/);
+});
+
+test('unit parser keeps unitless expressions unchanged', () => {
+  assert.equal(units.parseInput('2+3*4', '', ev).value, 14);
+});
+
+test('engineering input parser accepts converted units and blocks wrong dimensions', () => {
+  const thermal = M.find((module) => module.id === 'thermal-expansion');
+  context.setMockInputs({ L: '1000 mm', alpha: '12', T1: '20', T2: '80' });
+  const parsed = context.readInputs(thermal);
+  assert.equal(parsed.v.L, 1);
+  context.setMockInputs({ L: '1000 kg', alpha: '12', T1: '20', T2: '80' });
+  assert.throws(() => context.readInputs(thermal), /Incompatible unit/);
 });
