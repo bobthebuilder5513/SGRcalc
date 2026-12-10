@@ -366,7 +366,7 @@ function openMod(id,pre={}){cur=M.find(m=>m.id==id);if(tab!='eng'){go('eng');}co
  $('#mp').oninput=compute;compute()}
 function readIn(m){const v={},miss=[];for(const i of m.in){const el=$('#f_'+i.k),raw=el.value.trim();if(i.opts){v[i.k]=raw;continue}
  if(raw===''){if(!i.o)miss.push(i.l);v[i.k]=null;continue}
- let x;try{x=window.MCUnits?window.MCUnits.parseInput(raw.replace(/,/g,'')i.u,ev).value:ev(raw.replace(/,/g,''))}catch(e){throw Error(i.l+': '+(e.message||'enter a number'))}
+ let x;try{x=window.MCUnits?window.MCUnits.parseInput(raw.replace(/,/g,''),i.u,ev).value:ev(raw.replace(/,/g,''))}catch(e){throw Error(i.l+': '+(e.message||'enter a number'))}
  if(i.min!=null&&x<i.min)throw Error(`${i.l} must be at least ${i.min}`);if(i.integer&&!Number.isInteger(x))throw Error(`${i.l} must be a whole number`);if(i.neg){}else if(i.z?x<0:x<=0)throw Error(`${i.l} must be ${i.z}?'0 or more':'greater than 0'}`);if(i.p&&x>100)throw Error(i.l+' cannot exceed 100 %');if(i.max&&x>i.max)throw Error(i.l+' cannot exceed '+i.max);v[i.k]=x}return{v,miss}}
 function compute(){const m=cur,box=$('#rr');if(!box)return;let r,res;try{r=readIn(m)}catch(e){box.innerHTML=`<p class="err">${e.message}</p>`;return}
  if(r.miss.length){box.innerHTML=`<p class="u">Waiting for: ${r.miss.join(', ')}</p>`;return}
