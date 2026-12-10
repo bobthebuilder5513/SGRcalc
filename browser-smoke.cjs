@@ -25,6 +25,20 @@ const { chromium } = require('playwright');
     if (!calculatorTitle || calculatorTitle === 'This workspace could not load') {
       throw new Error('Calculator workspace did not load.');
     }
+    const inputs = page.locator('#main input[id^="f_"]');
+    for (let n = 0; n < await inputs.count(); n++) {
+      const field = inputs.nth(n);
+      if (!(await field.inputValue()).trim()) await field.fill('1');
+    }
+    await page.waitForSelector('#rr .mx-hero', { timeout: 10000 });
+    if (await page.locator('#rr .mx-c').count()) {
+      throw new Error('Nested result cards are still present.');
+    }
+    if (await page.locator('#report').evaluate(el => el.open)) {
+      throw new Error('Calculation report should be collapsed by default.');
+    }
+    const primaryResult = (await page.locator('#rr .mx-hero').innerText()).trim();
+    if (!primaryResult) throw new Error('Primary result is not visible.');
 
     const routes = [
       ['solver', 'Equation Solver'],
@@ -44,13 +58,18 @@ const { chromium } = require('playwright');
     }
 
     await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('#mx-nav a[data-k="eng"]').click();
+    await page.locator('#lg .mx-list-link').first().click();
+    await page.waitForSelector('#rr .mx-hero', { timeout: 10000 });
     const mobile = await page.evaluate(() => ({
       nav: getComputedStyle(document.querySelector('#mx-nav')).display,
       navWidth: document.querySelector('#mx-nav').scrollWidth,
       navClient: document.querySelector('#mx-nav').clientWidth,
-      mainWidth: document.querySelector('#main').clientWidth
+      mainWidth: document.querySelector('#main').clientWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: window.innerWidth
     }));
-    if (mobile.nav === 'none' || mobile.mainWidth > 390) {
+    if (mobile.nav === 'none' || mobile.mainWidth > 390 || mobile.documentWidth > mobile.viewportWidth + 1) {
       throw new Error('Mobile navigation or layout failed.');
     }
 
@@ -61,6 +80,9 @@ const { chromium } = require('playwright');
       visibleNavigation: navText,
       libraryCalculators: calculatorCount,
       calculatorWorkspace: calculatorTitle,
+      liveCalculationResult: primaryResult,
+      nestedResultCards: 0,
+      reportCollapsedByDefault: true,
       routesChecked: routes.map(x => x[0]),
       mobileNavigation: 'PASS',
       pageErrors
