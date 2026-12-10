@@ -79,6 +79,11 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 <header><div class="br">Mechani<b>Calc</b></div><form id="nl"><input id="nlq" aria-label="Plain-language calculation" placeholder="Ask a calculation: shaft stress, ball mill critical speed, pump NPSH, dryer evaporation…"><button class="pri">Calculate</button></form></header>
 <div id="nlmsg" role="status"></div><nav id="tabs"></nav><main id="main"></main>
 <script src="./units.js"></script>
+<script src="./workbench.js"></script>
+<script src="./solver.js"></script>
+<script src="./charts.js"></script>
+<script src="./studio.js"></script>
+<script src="./ui.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -320,8 +325,8 @@ const conv=(c,v,a,b)=>c=='Temperature'?fromK[b](toK[a](v)):v*U[c][a]/U[c][b];
 let tab='calc',cur=M[0],last=0,fx={};
 const hist=()=>S.g('mc_hist',[]);
 function log(e){const h=hist();h.unshift({t:Date.now(),...e});S.s('mc_hist',h.slice(0,60))}
-const TABS=[['calc','Calculator'],['eng','Engineering'],['conv','Convert'],['fx','Formulas'],['his','History']];
-function go(t){tab=t;$('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="${k==t?'on':''}" data-t="${k}">${l}</button>`).join('');({calc:vCalc,eng:vEng,conv:vConv,fx:vFx,his:vHis})[t]()}
+const TABS=[['calc','Calculator'],['eng','Engineering'],['compare','Compare & Graph'],['solver','Equation Solver'],['studio','Engineering Studio'],['conv','Convert'],['fx','Formulas'],['his','History']];
+function go(t){tab=t;$('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="${k==t?'on':''}" data-t="${k}">${l}</button>`).join('');({calc:vCalc,eng:vEng,compare:()=>window.MCViews.vCompare(),solver:()=>window.MCViews.vSolver(),studio:()=>window.MCViews.vStudio(),conv:vConv,fx:vFx,his:vHis})[t]()}
 $('#tabs').onclick=e=>{const t=e.target.dataset.t;if(t)go(t)};
 /* ---------- calculator ---------- */
 const K={'÷':'/','×':'*','−':'-','x²':'^2','xʸ':'^','√':'sqrt(','sin':'sin(','cos':'cos(','tan':'tan(','ln':'ln(','log':'log('};
@@ -370,7 +375,7 @@ function readIn(m){const v={},miss=[];for(const i of m.in){const el=$('#f_'+i.k)
  if(i.min!=null&&x<i.min)throw Error(`${i.l} must be at least ${i.min}`);if(i.integer&&!Number.isInteger(x))throw Error(`${i.l} must be a whole number`);if(i.neg){}else if(i.z?x<0:x<=0)throw Error(`${i.l} must be ${i.z}?'0 or more':'greater than 0'}`);if(i.p&&x>100)throw Error(i.l+' cannot exceed 100 %');if(i.max&&x>i.max)throw Error(i.l+' cannot exceed '+i.max);v[i.k]=x}return{v,miss}}
 function compute(){const m=cur,box=$('#rr');if(!box)return;let r,res;try{r=readIn(m)}catch(e){box.innerHTML=`<p class="err">${e.message}</p>`;return}
  if(r.miss.length){box.innerHTML=`<p class="u">Waiting for: ${r.miss.join(', ')}</p>`;return}
- try{res=m.run(r.v)}catch(e){box.innerHTML=`<p class="err">${e.message}</p>`;return}
+ try{res=window.MCWorkbench?window.MCWorkbench.execute(m,r.v):m.run(r.v)}catch(e){box.innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
  const ref='MC-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+(Math.abs([...JSON.stringify(r.v)+m.id].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7))%46656).toString(36).toUpperCase().padStart(3,'0');
  box.innerHTML=`<div class="res">${res.out.map(o=>`<div class="rv"><small>${o[0]}</small><b>${fmt(o[1],o[3]??6)}</b> <small style="display:inline">${o[2]}</small></div>`).join('')}</div><div class="row"><button class="pri" id="lg">Save to history</button><button id="pr">Print report (Export → PDF)</button></div>
  <div id="report"><h2>${m.name}</h2><div class="u">Project <input id="proj" style="width:200px;display:inline-block" placeholder="Project name"> · ${new Date().toLocaleDateString('en-IN')} · Ref ${ref}</div>
@@ -405,7 +410,8 @@ function vFx(){const saved=S.g('mc_fx',[]);$('#main').innerHTML=`<div class="two
  $('#fl').onclick=e=>{const i=e.target.closest('[data-l]')?.dataset.l,d=e.target.dataset.d,s=S.g('mc_fx',[]);if(d!=null){s.splice(+d,1);S.s('mc_fx',s);list()}else if(i!=null){$('#fn').value=s[i].n;$('#fe').value=s[i].e;form()}};list();form()}
 /* ---------- history ---------- */
 function vHis(){const h=hist();$('#main').innerHTML=`<div class="pn"><h2>History</h2>${h.length?`<table>${h.map((e,i)=>`<tr><td><button class="li" data-i="${i}"><b>${esc(e.title)}</b><br><span class="u">${esc(e.sum)}</span></button></td><td class="u">${new Date(e.t).toLocaleString('en-IN')}</td></tr>`).join('')}</table><div class="row"><button id="hc">Clear history</button></div>`:'<p class="u">No calculations yet. Results you save appear here and reopen with one tap.</p>'}</div>`;
- $('#main').onclick=e=>{if(e.target.id=='hc'){S.s('mc_hist',[]);vHis();return}const b=e.target.closest('[data-i]');if(!b)return;const x=h[b.dataset.i];if(x.mod){fx._pre=x.vals;tab='eng';go('eng');fx._pre=null}else if(x.ex){go('calc');$('#ex').value=x.ex;$('#ex').dispatchEvent(new Event('input'))}}}
+ $('#main').onclick=e=>{if(e.target.id=='hc'){S.s('mc_hist',[]);vHis();return}const b=e.target.closest('[data-i]');if(!b)return;const x=h[b.dataset.i];if(x.mod){fx._pre=x.vals;tab='eng';go('eng');fx._pre=null}else if(x.ex){window.MCViews=MCFeatureViews.create({$: $,M:M,S:S,ev:ev,fmt:fmt,esc:esc,log:log});
+go('calc');$('#ex').value=x.ex;$('#ex').dispatchEvent(new Event('input'))}}}
 /* ---------- natural language ---------- */
 $('#nl').onsubmit=e=>{e.preventDefault();const q=$('#nlq').value.toLowerCase().replace(/(\d),(?=\d{3})/g,'$1'),msg=$('#nlmsg');if(!q.trim())return;
  let best=null,bs=0;M.forEach(m=>{const s=m.kw.filter(r=>r.test(q)).length;if(s>bs){bs=s;best=m}});
