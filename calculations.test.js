@@ -207,6 +207,9 @@ test('equation solver finds multiple roots and solves simultaneous equations', (
   assert.equal(roots.length, 2);
   assert.ok(Math.abs(roots[0] + 2) < 1e-7);
   assert.ok(Math.abs(roots[1] - 2) < 1e-7);
+  const repeated = solver.solveExpression('(x-1.234)^2', {}, 'x', 0, ev, { min: -2, max: 3, samples: 500, tolerance: 1e-8 });
+  assert.equal(repeated.length, 1);
+  assert.ok(Math.abs(repeated[0].value - 1.234) < 1e-5);
   const x = solver.solveLinearSystem([[2, 1], [1, -1]], [5, 1]);
   assert.ok(Math.abs(x[0] - 2) < 1e-12);
   assert.ok(Math.abs(x[1] - 1) < 1e-12);
