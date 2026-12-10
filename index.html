@@ -588,7 +588,7 @@ function vFx(){const saved=S.g('mc_fx',[]);$('#main').innerHTML=`<div class="two
  $('#fl').onclick=e=>{const i=e.target.closest('[data-l]')?.dataset.l,d=e.target.dataset.d,s=S.g('mc_fx',[]);if(d!=null){s.splice(+d,1);S.s('mc_fx',s);list()}else if(i!=null){$('#fn').value=s[i].n;$('#fe').value=s[i].e;form()}};list();form()}
 /* ---------- history ---------- */
 function vHis(){const h=hist();$('#main').innerHTML=`<div class="pn"><h2>History</h2>${h.length?`<table>${h.map((e,i)=>`<tr><td><button class="li" data-i="${i}"><b>${esc(e.title)}</b><br><span class="u">${esc(e.sum)}</span></button></td><td class="u">${new Date(e.t).toLocaleString('en-IN')}</td></tr>`).join('')}</table><div class="row"><button id="hc">Clear history</button></div>`:'<p class="u">No calculations yet. Results you save appear here and reopen with one tap.</p>'}</div>`;
- $('#main').onclick=e=>{if(e.target.id=='hc'){S.s('mc_hist',[]);vHis();return}const b=e.target.closest('[data-i]');if(!b)return;const x=h[b.dataset.i];if(x.mod){fx._pre=x.vals;tab='eng';go('eng');fx._pre=null}else if(x.ex){go('home');$('#ex').value=x.ex;$('#ex').dispatchEvent(new Event('input'))}}}
+ $('#main').onclick=e=>{if(e.target.id=='hc'){S.s('mc_hist',[]);vHis();return}const b=e.target.closest('[data-i]');if(!b)return;const x=h[b.dataset.i];if(x.mod){fx._pre=x.vals;tab='eng';go('eng');fx._pre=null}else if(x.ex){go('calc');$('#ex').value=x.ex;$('#ex').dispatchEvent(new Event('input'))}}}
 /* ---------- natural language ---------- */
 $('#nl').onsubmit=e=>{e.preventDefault();const q=$('#nlq').value.toLowerCase().replace(/(\d),(?=\d{3})/g,'$1'),msg=$('#nlmsg');if(!q.trim())return;
  let best=null,bs=0;M.forEach(m=>{const s=m.kw.filter(r=>r.test(q)).length;if(s>bs){bs=s;best=m}});
@@ -598,5 +598,5 @@ $('#nl').onsubmit=e=>{e.preventDefault();const q=$('#nlq').value.toLowerCase().r
  fx._pre=pre;tab='eng';cur=best;go('eng');fx._pre=null;
  msg.textContent=`Matched “${best.name}”. Read from your text: ${found.join(', ')||'nothing'}. ${need.length?'Still needed: '+need.join(', ')+'.':'Calculated below from the registry formula.'}`};
 window.MCViews=MCFeatureViews.create({$: $,M:M,S:S,ev:ev,fmt:fmt,esc:esc,log:log});
-go('calc');
+go('home');
 </script></body></html>
