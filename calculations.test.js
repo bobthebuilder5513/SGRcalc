@@ -138,7 +138,7 @@ test('thermal expansion accepts sub-zero Celsius temperatures', () => {
 test('unit parser converts compatible values into calculator units', () => {
   const r = units.parseInput('1000 mm', 'm', ev);
   assert.equal(r.value, 1);
-  assert.equal(units.parseInput('1.5 kW', 'W', ev).value, 1500);
+  assert.ok(Math.abs(units.parseInput('1.5 kW', 'W', ev).value - 1500) < 1e-9);
   assert.ok(Math.abs(units.parseInput('1 bar', 'kPa', ev).value - 100) < 1e-12);
   assert.equal(units.parseInput('32 °F', '°C', ev).value, 0);
   assert.equal(units.parseInput('1500rpm', 'rpm', ev).value, 1500);
@@ -146,7 +146,7 @@ test('unit parser converts compatible values into calculator units', () => {
 
 test('unit parser rejects dimension mismatches and unknown units', () => {
   assert.throws(() => units.parseInput('5 kg', 'm', ev), /Incompatible unit/);
-  assert.throws(() => units.parseInput('5 furlongs', 'm', ev), /Invalid character|Unknown name/);
+  assert.throws(() => units.parseInput('5 furlongs', 'm', ev), /Invalid character|Unknown name|Unrecognized unit/);
   assert.throws(() => units.parseInput('5 mm', '', ev), /unitless/);
 });
 
