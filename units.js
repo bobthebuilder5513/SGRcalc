@@ -41,6 +41,13 @@ add('W/m²·K|W/m2K','HEAT_TRANSFER'); add('W/m·K|W/mK','THERMAL_COND');
 add('kJ/kg water','SPECIFIC_ENERGY',1000); add('kWh/t','SPECIFIC_ENERGY',3600);
 add('kJ/kg·K','SPECIFIC_HEAT',1000); add('µm/m·K','EXPANSION',1e-6);
 add('kg·mm','MASS_LENGTH',.001); add('kg·m²','MASS_MOI');
+add('µm|um','L',1e-6); add('mm/s','VELOCITY',.001);
+add('N/mm','STIFFNESS',1000); add('N/mm²|N/mm2','P',1e6);
+add('kg·m','MASS_LENGTH'); add('kg/t','DIMLESS',.001);
+add('kJ/h','POWER',1000/3600); add('kWh/day','POWER',3.6e6/86400);
+add('MT/month','MASSFLOW',1e6/(30*86400)); add('bucket/min','TIME',1/60);
+add('kJ/m³ inlet|kJ/m3 inlet','SPECIFIC_ENERGY',1000); add('1','DIMLESS');
+
 const normalize=s=>String(s).trim().replace(/μ/g,'µ').replace(/\\s+/g,' ');
 const fold=s=>normalize(s).toLowerCase();
 const map=new Map(entries.map(([name,meta])=>[normalize(name),meta]));
@@ -77,7 +84,7 @@ function parseInput(raw,expectedUnit,evaluate){
  if(unknown){try{evaluate(unknown[1]);throw new Error('Unrecognized unit: '+unknown[2])}catch(e){if(String(e.message).startsWith('Unrecognized unit:'))throw e}}
  return {value:evaluate(text),enteredUnit:null,enteredValue:null,converted:false};
 }
-const api={parseInput,unitCount:map.size,hasUnit:u=>!!resolveUnit(u),sameDimension:(a,b)=>{const x=resolveUnit(a),y=resolveUnit(b);return !!x&&!!y&&sameDim(x.dim,y.dim)}};
+const api={parseInput,unitCount:map.size,hasUnit:u=>!!resolveUnit(u),unitInfo:u=>{const x=resolveUnit(u);return x?{dim:x.dim.slice(),scale:x.scale,offset:x.offset}:null},sameDimension:(a,b)=>{const x=resolveUnit(a),y=resolveUnit(b);return !!x&&!!y&&sameDim(x.dim,y.dim)},convert:(v,a,b)=>{const x=resolveUnit(a),y=resolveUnit(b);if(!x||!y)throw Error('Unknown unit in conversion');if(!sameDim(x.dim,y.dim))throw Error('Incompatible units');return(v*x.scale+x.offset-y.offset)/y.scale}};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 root.MCUnits=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
