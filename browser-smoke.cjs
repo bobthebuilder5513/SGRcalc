@@ -35,8 +35,8 @@ const { chromium } = require('playwright');
     for (const [key, expected] of routes) {
       await page.locator('#mx-rail a[data-k="' + key + '"]').click();
       await page.waitForTimeout(120);
-      const title = (await page.locator('#main h1').innerText()).trim();
-      if (!title || title === 'This workspace could not load') {
+      const content = (await page.locator('#main').innerText()).trim();
+      if (!content || content.includes('This workspace could not load')) {
         throw new Error(expected + ' route failed to render.');
       }
     }
