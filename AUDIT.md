@@ -14,7 +14,7 @@
 
 ## Test result
 
-`npm test` — **71 tests passed, 0 failed** in the current working copy.
+`npm test` — **81 tests passed, 0 failed** in the verified 0.4.0 working copy.
 
 The test suite checks software outputs against deterministic reference vectors. Those tests are not proof that every engineering model is valid for every operating condition.
 
