@@ -4,6 +4,9 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const units = require('./units.js');
+const workbench = require('./workbench.js');
+const solver = require('./solver.js');
+const studio = require('./studio.js');
 
 const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 const inlineScript = html.split('<script>')[1]?.split('</script>')[0];
@@ -161,4 +164,61 @@ test('engineering input parser accepts converted units and blocks wrong dimensio
   assert.equal(parsed.v.L, 1);
   context.setMockInputs({ L: '1000 kg', alpha: '12', T1: '20', T2: '80' });
   assert.throws(() => context.readInputs(thermal), /Incompatible unit/);
+});
+
+
+test('universal calculation engine enforces a stable finite-output contract', () => {
+  const module = M.find((item) => item.id === 'torque');
+  const result = workbench.execute(module, { P: 75, N: 1450 });
+  assert.equal(result.meta.id, 'torque');
+  assert.equal(result.out[0][0], 'Torque');
+  assert.ok(Number.isFinite(result.out[0][1]));
+  assert.ok(result.meta.engineVersion);
+});
+
+test('dimensional formula engine checks intermediate addition and multiplication', () => {
+  const result = workbench.evaluate('L+W', {
+    L: workbench.Q(1, 'm'),
+    W: workbench.Q(100, 'cm')
+  });
+  assert.ok(Math.abs(result.base - 2) < 1e-12);
+  assert.deepEqual(Array.from(result.dim), [1, 0, 0, 0, 0]);
+  assert.throws(() => workbench.evaluate('L+T', {
+    L: workbench.Q(1, 'm'),
+    T: workbench.Q(5, 's')
+  }), /different dimensions/);
+  const areaRoot = workbench.evaluate('sqrt(A)', { A: workbench.Q(4, 'm²') });
+  assert.deepEqual(Array.from(areaRoot.dim), [1, 0, 0, 0, 0]);
+  assert.ok(Math.abs(areaRoot.base - 2) < 1e-12);
+});
+
+test('dimensional unit registry converts additional engineering units', () => {
+  assert.ok(Math.abs(units.convert(1000, 'µm', 'mm') - 1) < 1e-12);
+  assert.ok(units.sameDimension('kW', 'W'));
+  assert.equal(units.sameDimension('kg', 'm'), false);
+});
+
+test('equation solver finds multiple roots and solves simultaneous equations', () => {
+  const roots = solver.solveExpression('x^2', {}, 'x', 4, ev, {
+    min: -10, max: 10, samples: 400, tolerance: 1e-9
+  }).map((item) => item.value);
+  assert.equal(roots.length, 2);
+  assert.ok(Math.abs(roots[0] + 2) < 1e-7);
+  assert.ok(Math.abs(roots[1] - 2) < 1e-7);
+  const x = solver.solveLinearSystem([[2, 1], [1, -1]], [5, 1]);
+  assert.ok(Math.abs(x[0] - 2) < 1e-12);
+  assert.ok(Math.abs(x[1] - 1) < 1e-12);
+  assert.throws(() => solver.solveLinearSystem([[1, 2], [2, 4]], [3, 6]), /singular/);
+});
+
+test('all linked engineering studio templates execute end-to-end', () => {
+  for (const name of studio.presets) {
+    const steps = studio.start(name);
+    const results = studio.run(steps, M, workbench);
+    assert.ok(results.length >= 2, name + ' should contain connected steps');
+    for (const result of results) {
+      assert.ok(result.out.length > 0, name + ' / ' + result.title + ' should return outputs');
+      for (const output of result.out) assert.ok(Number.isFinite(output[1]));
+    }
+  }
 });
