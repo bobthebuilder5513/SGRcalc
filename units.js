@@ -10,7 +10,7 @@ const D={
  ANGULAR:[0,0,-1,0,0],VELOCITY:[1,0,-1,0,0],FLOW:[3,0,-1,0,0],
  MASSFLOW:[0,1,-1,0,0],DENSITYFLOW:[-3,1,0,0,0],VISCOSITY:[-1,1,-1,0,0],
  CURRENT:[0,0,0,1,0],VOLTAGE:[2,1,-3,-1,0],TEMP:[0,0,0,0,1],
- DIMLESS:[0,0,0,0,0],ANGLE:[0,0,0,0,0],AREA_MOMENT:[4,0,0,0,0],
+ DIMLESS:[0,0,0,0,0],ANGLE:[0,0,0,0,0],AREA_MOMENT:[4,0,0,0,0],MASS_LENGTH:[1,1,0,0,0],MASS_MOI:[2,1,0,0,0],
  STIFFNESS:[0,1,-2,0,0],THERMAL_COND:[1,1,-3,0,-1],
  HEAT_TRANSFER:[0,1,-3,0,-1],SPECIFIC_ENERGY:[2,0,-2,0,0],
  SPECIFIC_HEAT:[2,0,-2,0,-1],EXPANSION:[0,0,0,0,-1]
@@ -40,7 +40,7 @@ add('N/m','STIFFNESS');
 add('W/m²·K|W/m2K','HEAT_TRANSFER'); add('W/m·K|W/mK','THERMAL_COND');
 add('kJ/kg water','SPECIFIC_ENERGY',1000); add('kWh/t','SPECIFIC_ENERGY',3600);
 add('kJ/kg·K','SPECIFIC_HEAT',1000); add('µm/m·K','EXPANSION',1e-6);
-add('kg·mm','TORQUE',.001); add('kg·m²','AREA_MOMENT');
+add('kg·mm','MASS_LENGTH',.001); add('kg·m²','MASS_MOI');
 const normalize=s=>String(s).trim().replace(/μ/g,'µ').replace(/\s+/g,' ').toLowerCase();
 const map=new Map(entries.map(([name,meta])=>[normalize(name),meta]));
 const aliases=[...map.keys()].sort((a,b)=>b.length-a.length);
@@ -55,7 +55,7 @@ function parseInput(raw,expectedUnit,evaluate){
   if(!/\s/.test(text[cut-1]||''))continue;
   const expression=text.slice(0,cut).trim();
   if(!expression)continue;
-  const entered=map.get(alias),expected=map.get(normalize(expectedUnit||''));
+  const entered=resolveUnit(tail),expected=resolveUnit(expectedUnit||'');
   if(!expectedUnit)throw new Error('This field is unitless; remove the unit suffix.');
   if(!expected)throw new Error('Unit-aware entry is not yet configured for '+expectedUnit+'. Enter the number in '+expectedUnit+'.');
   if(!sameDim(entered.dim,expected.dim))throw new Error('Incompatible unit: '+tail+' cannot be used for a field measured in '+expectedUnit+'.');
@@ -66,7 +66,7 @@ function parseInput(raw,expectedUnit,evaluate){
  }
  return {value:evaluate(text),enteredUnit:null,enteredValue:null,converted:false};
 }
-const api={parseInput,unitCount:map.size,hasUnit:u=>map.has(normalize(u)),sameDimension:(a,b)=>{const x=map.get(normalize(a)),y=map.get(normalize(b));return !!x&&!!y&&sameDim(x.dim,y.dim)}};
+const api={parseInput,unitCount:map.size,hasUnit:u=>!!resolveUnit(u),sameDimension:(a,b)=>{const x=resolveUnit(a),y=resolveUnit(b);return !!x&&!!y&&sameDim(x.dim,y.dim)}};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 root.MCUnits=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
