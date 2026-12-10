@@ -47,3 +47,20 @@ The test suite checks software outputs against deterministic reference vectors. 
 ## Engineering release policy
 
 Do not label a calculation "certified", "code compliant" or "safe" until its source edition/clause, domain limits, independent reference cases and professional review are recorded. Where required data is missing, the application should request it or report the result as unavailable—not silently use a guessed default.
+
+
+## Calculation platform upgrade (December 2026)
+
+The application now includes the following software capabilities:
+
+1. A shared execution contract in `workbench.js` used by the engineering result view, comparison view and linked workspaces. It validates declared numeric inputs and finite output values, and returns normalized result metadata.
+2. An expanded unit registry with canonical conversion metadata. `workbench.js` provides typed quantities and dimensional expression evaluation: addition/subtraction require matching dimensions; multiplication/division combine exponents; powers and square roots validate dimensional exponents.
+3. A numerical equation solver that scans a chosen interval for multiple roots, brackets sign changes, checks stationary points for repeated roots and solves square linear systems using pivoted Gaussian elimination.
+4. Three-case calculation comparison and SVG input-sweep graphs.
+5. Linked Engineering Studio templates for drive trains, air systems and pump/pipe checks.
+
+### Remaining validation boundary
+
+The dimensional quantity engine performs intermediate-operation checks when expressions are evaluated through its typed API, including the new Equation Solver. The existing 46 registered calculator functions still use their original numeric JavaScript implementations. The universal engine validates their declared input values and finite outputs, but does **not yet prove dimensional consistency of every intermediate operation inside every legacy formula**. Those modules need staged migration to typed quantities and independently checked dimensional declarations.
+
+The root solver is numerical and depends on the selected interval, sampling density and function behavior; it can miss narrow roots or roots around discontinuities. The graph view skips points where a calculation is outside its valid domain. Engineering Studio workflows are starting templates, not complete equipment design packages. No feature in this release constitutes professional engineering certification or code approval.
