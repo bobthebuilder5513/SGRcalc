@@ -43,6 +43,38 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 .kp .op{background:var(--key);color:var(--ac);font-weight:600}.kp .eq{background:var(--ac);color:var(--acf);font-weight:600}
 #report{margin-top:18px;border-top:2px solid var(--ink);padding-top:12px}
 @media print{body *{visibility:hidden}#report,#report *{visibility:visible}#report{position:absolute;left:0;top:0;width:100%;color:#000;background:#fff;padding:16px}}
+
+/* Engineering category tiles and in-tile calculator workspace */
+.eng-browser{max-width:1180px;margin:18px auto;padding:0 16px}
+.eng-toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.eng-toolbar input{flex:1}
+.eng-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.eng-category{min-width:0;background:var(--pn);border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.eng-category.expanded{grid-column:1/-1;border-color:var(--ac)}
+.eng-category-title{width:100%;min-height:66px;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border:0;border-radius:0;background:var(--pn);font-weight:600;font-size:16px}
+.eng-category-title:hover{background:var(--key)}
+.eng-count{margin-left:auto;color:var(--mut);font-size:12px;font-weight:400;white-space:nowrap}
+.eng-chevron{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--key);color:var(--ac);font-size:19px;line-height:1}
+.eng-category-body{border-top:1px solid var(--ln);padding:14px;display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);gap:14px;align-items:start}
+.eng-tools{display:grid;gap:4px;max-height:460px;overflow:auto}
+.eng-tools .li{padding:9px 10px;border:1px solid transparent}
+.eng-tools .li.on{border-color:var(--ln);box-shadow:inset 3px 0 var(--ac)}
+.eng-calculator{min-width:0}
+@media(max-width:760px){
+ .eng-browser{padding:0 10px;margin:12px auto}
+ .eng-toolbar{align-items:stretch}
+ .eng-toolbar button{white-space:nowrap;padding:8px 10px}
+ .eng-categories{grid-template-columns:1fr;gap:9px}
+ .eng-category.expanded{grid-column:auto}
+ .eng-category-title{min-height:60px;padding:12px}
+ .eng-category-body{grid-template-columns:1fr;gap:10px;padding:10px}
+ .eng-tools{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}
+ .eng-tools .li{font-size:13px;padding:9px 8px;background:var(--bg);border:1px solid var(--ln);text-align:left}
+ .eng-tools .li.on{background:var(--key);border-color:var(--ac)}
+ .eng-calculator{padding:13px}
+}
+@media(max-width:380px){.eng-tools{grid-template-columns:1fr}}
+
 </style></head><body>
 <header><div class="br">Mechani<b>Calc</b></div><form id="nl"><input id="nlq" aria-label="Plain-language calculation" placeholder="Ask a calculation: shaft stress, ball mill critical speed, pump NPSH, dryer evaporation…"><button class="pri">Calculate</button></form></header>
 <div id="nlmsg" role="status"></div><nav id="tabs"></nav><main id="main"></main>
@@ -300,9 +332,34 @@ function vCalc(){const sci=['sin','cos','tan','ln','log','√','x²','xʸ','π',
  $('.calc').onclick=c=>{const k=c.target.dataset.k;if(!k)return;
   if(k=='AC')e.value='';else if(k=='⌫')e.value=e.value.slice(0,-1);else if(k=='=')return commit();else if(k=='DEG'){DEG=!DEG;c.target.textContent=DEG?'DEG':'RAD'}else e.value+=K[k]??k;prev()}}
 /* ---------- engineering ---------- */
-function vEng(){$('#main').innerHTML=`<div class="two"><aside><input id="sq" aria-label="Search calculations" placeholder="Search calculations"><div id="ml"></div><div class="row"><button id="st">Run all self-tests</button></div></aside><section class="pn" id="mp"></section></div>`;
- const list=()=>{const q=$('#sq').value.toLowerCase(),cats={};M.filter(m=>(m.name+m.cat+m.f+(m.kw||[]).join(' ')).toLowerCase().includes(q)).forEach(m=>(cats[m.cat]=cats[m.cat]||[]).push(m));$('#ml').innerHTML=Object.entries(cats).map(([c,a])=>`<div class="cat">${c}</div>`+a.map(m=>`<button class="li ${m.id==cur.id?'on':''}" data-m="${m.id}">${m.name}</button>`).join('')).join('')||'<p class="u">No match. Try a word like pump, GST or torque.</p>'};
- $('#sq').oninput=list;$('#ml').onclick=e=>{const id=e.target.dataset.m;if(id){openMod(id);list()}};$('#st').onclick=()=>{$('#mp').innerHTML=selfTest()};list();openMod(cur.id,fx._pre)}
+function vEng(){
+ if(!window.engActiveCat)window.engActiveCat=cur.cat;
+ $('#main').innerHTML=`<section class="eng-browser"><div class="eng-toolbar"><input id="sq" aria-label="Search calculations" placeholder="Search calculations"><button id="st">Run all self-tests</button></div><div id="ml" class="eng-categories"></div></section>`;
+ const list=()=>{
+  const q=$('#sq').value.toLowerCase(),cats={};
+  M.filter(m=>(m.name+m.cat+m.f+(m.kw||[]).join(' ')).toLowerCase().includes(q)).forEach(m=>(cats[m.cat]=cats[m.cat]||[]).push(m));
+  const entries=Object.entries(cats);
+  if(entries.length&&!cats[window.engActiveCat])window.engActiveCat=entries[0][0];
+  $('#ml').innerHTML=entries.map(([c,a])=>{
+   const expanded=c===window.engActiveCat;
+   return `<section class="eng-category ${expanded?'expanded':''}">
+    <button class="eng-category-title" data-cat="${esc(c)}" aria-expanded="${expanded}">
+     <span>${esc(c)}</span><span class="eng-count">${a.length} calculators</span><span class="eng-chevron">${expanded?'−':'+'}</span>
+    </button>
+    ${expanded?`<div class="eng-category-body"><div class="eng-tools">${a.map(m=>`<button class="li ${m.id==cur.id?'on':''}" data-m="${m.id}">${esc(m.name)}</button>`).join('')}</div><section class="pn eng-calculator" id="mp"></section></div>`:''}
+   </section>`;
+  }).join('')||'<p class="u">No match. Try a word like pump, GST or torque.</p>';
+ };
+ $('#sq').oninput=()=>{list();const panel=$('#mp');if(panel)openMod(cur.id,fx._pre)};
+ $('#ml').onclick=e=>{
+  const cat=e.target.closest('[data-cat]')?.dataset.cat;
+  if(cat){window.engActiveCat=cat;const q=$('#sq').value.toLowerCase(),first=M.find(m=>m.cat===cat&&(m.name+m.cat+m.f+(m.kw||[]).join(' ')).toLowerCase().includes(q));if(first)cur=first;list();openMod(cur.id,fx._pre);return}
+  const id=e.target.closest('[data-m]')?.dataset.m;
+  if(id){cur=M.find(m=>m.id===id);window.engActiveCat=cur.cat;list();openMod(id,fx._pre)}
+ };
+ $('#st').onclick=()=>{const panel=$('#mp');if(panel)panel.innerHTML=selfTest();else $('#ml').innerHTML='<section class="pn">'+selfTest()+'</section>'};
+ list();openMod(cur.id,fx._pre);
+}
 function openMod(id,pre={}){cur=M.find(m=>m.id==id);if(tab!='eng'){go('eng');}const p=pre||{};
  $('#mp').innerHTML=`<h2>${cur.name}</h2><div class="u">${cur.cat} · ${M.length} registered calculators</div><pre>${esc(cur.f)}</pre><div class="grid">${cur.in.map(i=>i.opts?`<label>${i.l}<select id="f_${i.k}">${i.opts.map(([v,t])=>`<option value="${v}" ${(p[i.k]??i.d)==v?'selected':''}>${t}</option>`).join('')}</select></label>`:`<label>${i.l} <span class="u">${i.u}</span><input id="f_${i.k}" inputmode="decimal" autocomplete="off" value="${p[i.k]??i.d??''}"></label>`).join('')}</div><div id="rr"></div>`;
  $('#mp').oninput=compute;compute()}
