@@ -35,6 +35,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Run JavaScript syntax checks
+        run: |
+          node --check redesign.js
+          node --check units.js
+          node --check workbench.js
+          node --check solver.js
+          node --check charts.js
+          node --check studio.js
+          node --check ui.js
       - name: Run calculation tests
         run: npm test
       - name: Setup Pages
