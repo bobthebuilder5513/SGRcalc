@@ -34,5 +34,5 @@ function create(C){
  }
  return {vCompare:vCompare,vSolver:vSolver,vStudio:vStudio};
 }
-root.MCFeatureViews={create:create};
+root.MCFeatureViews={create:create};if(typeof module!=='undefined'&&module.exports)module.exports=root.MCFeatureViews;
 })(typeof globalThis!=='undefined'?globalThis:this);
