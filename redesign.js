@@ -27,8 +27,7 @@ window.readIn=m=>{const v={},miss=[];for(const i of m.in){const el=document.getE
 /* ---------- navigation ---------- */
 window.go=t=>{const h='#/'+H[t];location.hash===h?route():location.hash=h};
 window.openMod=(id,pre)=>{fx._pre=pre||null;const h='#/tool/'+id;location.hash===h?route():location.hash=h};
-const mark=(k,t)=>{$$('#mx-nav a').forEach(a=>a.dataset.k===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const [g,l]=TT[k]||[];$('#mx-crumb').innerHTML=`<span class="mx-eb">${g||'MECHANICAL'}</span><span>/</span><strong>${E(t||l||'Calculators')}</strong>`;document.title=(t||l||'Calculators')+' · MechaniCalc'};
-
+const mark=(k,t)=>{$$('#mx-nav a').forEach(a=>a.dataset.k===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const [g,l]=TT[k]||[];document.title=(t||l||'Calculators')+' · MechaniCalc'};
 function note(t,k){const m=$('#mx-msg');m.className='mx-note'+(k?' '+k:'');m.innerHTML=`<span>${E(t)}</span><button class="mx-b" data-nx aria-label="Dismiss message">×</button>`}
 function dlg(t,html,ok){okFn=ok||null;$('#mx-dt').textContent=t;$('#mx-db').innerHTML=html;const d=$('#mx-dlg');d.showModal?d.showModal():d.setAttribute('open','')}
 function fail(e){main.innerHTML=head('This workspace could not load','','ERROR')+`<div class="mx-alert" role="alert"><strong>${E(e.message||e)}</strong><p>The rest of the application is unaffected. Use the navigation to continue.</p></div>`}
