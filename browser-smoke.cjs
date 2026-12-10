@@ -19,17 +19,16 @@ const { chromium } = require('playwright');
     await page.waitForSelector('#lg .mx-list-row');
     const calculatorCount = await page.locator('#lg .mx-list-row').count();
     if (calculatorCount < 40) throw new Error('Calculator library is incomplete: ' + calculatorCount);
+    await page.locator('#lq').fill('ball mill critical speed');
+    await page.waitForSelector('#lg .mx-list-link');
     await page.locator('#lg .mx-list-link').first().click();
     await page.waitForSelector('#rr');
     const calculatorTitle = (await page.locator('#main h1').innerText()).trim();
     if (!calculatorTitle || calculatorTitle === 'This workspace could not load') {
       throw new Error('Calculator workspace did not load.');
     }
-    const inputs = page.locator('#main input[id^="f_"]');
-    for (let n = 0; n < await inputs.count(); n++) {
-      const field = inputs.nth(n);
-      if (!(await field.inputValue()).trim()) await field.fill('1');
-    }
+    await page.locator('#f_D').fill('2.6');
+    await page.locator('#f_d').fill('0.08');
     await page.waitForSelector('#rr .mx-hero', { timeout: 10000 });
     if (await page.locator('#rr .mx-c').count()) {
       throw new Error('Nested result cards are still present.');
