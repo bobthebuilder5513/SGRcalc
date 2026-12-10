@@ -46,6 +46,20 @@ jobs:
           node --check ui.js
       - name: Run calculation tests
         run: npm test
+      - name: Install Chromium browser test runtime
+        run: |
+          npm install --prefix /tmp/mc-browser playwright
+          npx --yes --prefix /tmp/mc-browser playwright install --with-deps chromium
+      - name: Run browser smoke tests
+        env:
+          NODE_PATH: /tmp/mc-browser/node_modules
+        run: |
+          python3 -m http.server 4173 > /tmp/mechanicalc-http.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node browser-smoke.cjs
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
