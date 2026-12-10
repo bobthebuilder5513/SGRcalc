@@ -58,14 +58,15 @@ function parseInput(raw,expectedUnit,evaluate){
  for(const alias of aliases){
   if(text.length<=alias.length)continue;
   const tail=text.slice(-alias.length);
-  if(normalize(tail)!==alias)continue;
+  if(normalize(tail)!==alias && fold(tail)!==fold(alias))continue;
   const cut=text.length-alias.length;
-  if(!/\s/.test(text[cut-1]||''))continue;
+  if(cut===0||/[A-Za-zµ°²³_]/.test(text[cut-1]||''))continue;
   const expression=text.slice(0,cut).trim();
   if(!expression)continue;
   const entered=resolveUnit(tail),expected=resolveUnit(expectedUnit||'');
   if(!expectedUnit)throw new Error('This field is unitless; remove the unit suffix.');
   if(!expected)throw new Error('Unit-aware entry is not yet configured for '+expectedUnit+'. Enter the number in '+expectedUnit+'.');
+  if(!entered)throw new Error('Unrecognized unit: '+tail);
   if(!sameDim(entered.dim,expected.dim))throw new Error('Incompatible unit: '+tail+' cannot be used for a field measured in '+expectedUnit+'.');
   const value=evaluate(expression),base=value*entered.scale+entered.offset;
   const converted=(base-expected.offset)/expected.scale;
