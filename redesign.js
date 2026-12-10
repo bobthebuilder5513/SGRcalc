@@ -35,7 +35,8 @@ function fail(e){main.innerHTML=head('This workspace could not load','','ERROR')
 /* ---------- shared click handling for built-in views ---------- */
 const clicks=e=>{const t=e.target,q=s=>t.closest(s);let b;
  if(b=q('[data-fav]')){const id=b.dataset.fav;setFavorite(id);const on=favorites().includes(id);$$(`[data-fav="${id}"]`).forEach(x=>{x.setAttribute('aria-pressed',on);x.classList.toggle('on',on);if(x.dataset.lbl)x.querySelector('span').textContent=on?'Favorited':'Add to favorites'});redraw&&redraw();return}
- if(q('[data-reset]')){m.in.forEach(i=>{const el=document.getElementById('f_'+i.k);if(el)el.value=i.d??(i.opts?i.opts[0]?.[0]??'':'')});calc();return}\n if(b=q('[data-hi]')){reopen(+b.dataset.hi);return}
+ if(q('[data-reset]')){m.in.forEach(i=>{const el=document.getElementById('f_'+i.k);if(el)el.value=i.d??(i.opts?i.opts[0]?.[0]??'':'')});calc();return}
+ if(b=q('[data-hi]')){reopen(+b.dataset.hi);return}
  if(b=q('[data-open]')){openMod(b.dataset.open);return}
  if(b=q('[data-gocat]')){lib.cat=b.dataset.gocat;go('eng');return}
  if(q('[data-diag]')){dlg('Regression test report',selfTest());return}
