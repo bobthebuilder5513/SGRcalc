@@ -45,8 +45,8 @@ add('µm|um','L',1e-6); add('mm/s','VELOCITY',.001);
 add('N/mm','STIFFNESS',1000); add('N/mm²|N/mm2','P',1e6);
 add('kg·m','MASS_LENGTH'); add('kg/t','DIMLESS',.001);
 add('kJ/h','POWER',1000/3600); add('kWh/day','POWER',3.6e6/86400);
-add('MT/month','MASSFLOW',1e6/(30*86400)); add('bucket/min','TIME',1/60);
-add('kJ/m³ inlet|kJ/m3 inlet','SPECIFIC_ENERGY',1000); add('1','DIMLESS');
+add('MT/month','MASSFLOW',1e6/(30*86400)); add('bucket/min','ANGULAR',1/60);
+add('kJ/m³ inlet|kJ/m3 inlet','P',1000); add('1','DIMLESS');
 
 const normalize=s=>String(s).trim().replace(/μ/g,'µ').replace(/\s+/g,' ');
 const fold=s=>normalize(s).toLowerCase();
