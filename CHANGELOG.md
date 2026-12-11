@@ -71,3 +71,15 @@ Added four deterministic business-finance calculators:
 4. Debt-to-equity and debt ratio, with the denominator definitions explicitly disclosed.
 
 Added reference cases, negative-cycle coverage and invalid-domain tests. Functional calculator count: 62. The 2,000 planned entries remain separate.
+
+
+## SGRcalc 0.10.0 — Mathematics batch 1
+
+Added four deterministic Mathematics calculators:
+
+1. Percentage change with absolute difference and increase/decrease sign.
+2. Three-value weighted average with non-negative weights and a positive total weight.
+3. Two-part ratio simplification and optional proportional allocation.
+4. Arithmetic-sequence nth term, finite sum and arithmetic mean.
+
+Added reference and boundary tests. Functional calculator count: 66. Mathematics expansion has begun; the 2,000 planned entries remain separate.
