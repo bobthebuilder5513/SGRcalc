@@ -502,13 +502,16 @@ test('Phase 4 finance batch: rate, savings and loan tools pass independent bound
 test('Phases 5–7 batch: business, mechanical and civil tools validate domains',()=>{
  const commission=M.find(x=>x.id==='sales-commission-tiered');
  assert.equal(commission.run({sales:500000,quota:1000000,base:2,accelerator:4}).out[0][1],10000);
+ assert.throws(()=>commission.run({sales:-1,quota:1000,base:2,accelerator:4}),/cannot be negative/i);
  const roas=M.find(x=>x.id==='marketing-roas-contribution');
  assert.equal(roas.run({spend:50000,revenue:250000,margin:40}).out[2][1],50000);
  assert.throws(()=>roas.run({spend:100,revenue:200,margin:101}),/cannot exceed/i);
+ assert.throws(()=>roas.run({spend:100,revenue:200,margin:-1}),/cannot exceed/i);
  const cac=M.find(x=>x.id==='customer-acquisition-cost');
  assert.throws(()=>cac.run({spend:1000,customers:0,gross:100}),/greater than zero/i);
  const funnel=M.find(x=>x.id==='sales-funnel-conversion');
  assert.throws(()=>funnel.run({leads:100,qualified:80,proposals:90,wins:10}),/non-increasing/i);
+ assert.throws(()=>funnel.run({leads:10.5,qualified:8,proposals:4,wins:2}),/whole numbers/i);
  const bearing=M.find(x=>x.id==='bearing-l10-life');
  assert.throws(()=>bearing.run({C:30,P:0,p:3,rpm:1500}),/greater than zero/i);
  const hydraulic=M.find(x=>x.id==='hydraulic-cylinder-force-speed');
