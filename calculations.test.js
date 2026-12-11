@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 141, 'the complete registry must include all 141 live calculators');
+  assert.equal(M.length, 149, 'the complete registry must include all 149 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -573,4 +573,48 @@ test('Finance operations batch calculates working capital, WDV and FX after fees
  const fx=M.find(x=>x.id==='fx-conversion-spread-fee');
  assert.ok(Math.abs(fx.run({amount:100000,rate:.012,spread:1,fee:500}).out[2][1]-1182.06)<1e-8);
  assert.throws(()=>fx.run({amount:500,rate:.012,spread:1,fee:500}),/less than the amount/);
+});
+
+
+test('Business batch 2: CLV and advertising ROAS calculations',()=>{
+ const clv=M.find(x=>x.id==='customer-lifetime-value');
+ assert.ok(Math.abs(clv.run({aov:2000,freq:4,margin:35,life:3,cac:1500}).out[0][1]-8400)<1e-9);
+ assert.ok(Math.abs(clv.run({aov:2000,freq:4,margin:35,life:3,cac:1500}).out[1][1]-5.6)<1e-9);
+ assert.throws(()=>clv.run({aov:2000,freq:4,margin:101,life:3,cac:1500}),/gross margin/);
+ const roas=M.find(x=>x.id==='break-even-roas-target');
+ assert.ok(Math.abs(roas.run({margin:40,spend:10000,profit:5000}).out[3][1]-3.75)<1e-9);
+ assert.equal(roas.run({margin:40,spend:10000,profit:0}).out[0][1],2.5);
+ assert.throws(()=>roas.run({margin:0,spend:10000,profit:5000}),/Gross margin/);
+});
+test('Business batch 2: pipeline forecast, churn and order-value metrics',()=>{
+ const pipeline=M.find(x=>x.id==='weighted-sales-pipeline');
+ assert.equal(pipeline.run({v1:100000,p1:50,v2:200000,p2:20,v3:50000,p3:80,v4:0,p4:0,v5:0,p5:0,target:100000}).out[1][1],130000);
+ assert.throws(()=>pipeline.run({v1:100000,p1:101,v2:0,p2:0,v3:0,p3:0,v4:0,p4:0,v5:0,p5:0,target:100000}),/probabilities/);
+ const churn=M.find(x=>x.id==='customer-churn-retention');
+ assert.equal(churn.run({start:1000,lost:100,new:150}).out[0][1],10);
+ assert.equal(churn.run({start:1000,lost:100,new:150}).out[3][1],5);
+ assert.throws(()=>churn.run({start:100,lost:101,new:0}),/between zero and start/);
+ const aov=M.find(x=>x.id==='average-order-value');
+ assert.equal(aov.run({revenue:500000,orders:200,units:500}).out[0][1],2500);
+ assert.equal(aov.run({revenue:500000,orders:200,units:500}).out[1][1],2.5);
+ assert.throws(()=>aov.run({revenue:500000,orders:0,units:500}),/positive whole numbers/);
+});
+test('Business batch 2: productivity, sales pacing and earned value project controls',()=>{
+ const productivity=M.find(x=>x.id==='revenue-per-employee');
+ assert.equal(productivity.run({revenue:120000000,headcount:60,payroll:24000000}).out[0][1],2000000);
+ assert.equal(productivity.run({revenue:120000000,headcount:60,payroll:24000000}).out[1][1],20);
+ assert.throws(()=>productivity.run({revenue:120000000,headcount:0,payroll:24000000}),/headcount must be positive/);
+ const pace=M.find(x=>x.id==='sales-target-run-rate');
+ assert.equal(pace.run({target:1500000,actual:900000,elapsed:15,total:25}).out[3][1],1500000);
+ assert.equal(pace.run({target:1500000,actual:900000,elapsed:15,total:25}).out[4][1],60000);
+ assert.throws(()=>pace.run({target:1500000,actual:900000,elapsed:26,total:25}),/total ≥ elapsed/);
+ const evm=M.find(x=>x.id==='earned-value-project-performance');
+ const r=evm.run({pv:400000,ev:360000,ac:450000,bac:1000000});
+ assert.equal(r.out[0][1],-40000);
+ assert.equal(r.out[1][1],-90000);
+ assert.equal(r.out[2][1],.9);
+ assert.equal(r.out[3][1],.8);
+ assert.equal(r.out[4][1],1250000);
+ assert.ok(Math.abs(r.out[7][1]-640/550)<1e-12);
+ assert.throws(()=>evm.run({pv:400000,ev:360000,ac:0,bac:1000000}),/must be positive/);
 });
