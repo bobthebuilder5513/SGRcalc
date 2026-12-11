@@ -47,3 +47,15 @@ Added four deterministic calculators to the working registry:
 Each calculator includes explicit inputs, formula steps, assumptions, limitations and reference test cases. The NPV tool is a fixed five-period model and is not an IRR solver. The loan balance tool assumes a constant nominal rate and equal monthly instalments.
 
 Functional calculator count: 54. Planned backlog remains 2,000 and is not counted as implemented.
+
+
+## SGRcalc 0.9.0 — Finance and working-capital batch
+
+Added four deterministic calculators:
+
+1. Simple payback period for a constant annual net cash inflow, with an explicit warning that it is undiscounted.
+2. Straight-line depreciation with fractional elapsed periods, salvage-value checks and book value.
+3. Inventory turnover and days inventory using same-period COGS and average inventory.
+4. Current ratio, quick ratio and working capital, with balance-consistency and domain checks.
+
+Added reference cases and invalid-domain tests. Functional calculator count: 58. The 2,000-entry planning backlog remains separate.
