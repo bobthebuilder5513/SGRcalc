@@ -104,7 +104,9 @@ const { chromium } = require('playwright');
     if (pageErrors.length) throw new Error('Browser errors: ' + pageErrors.join(' | '));
     console.log(JSON.stringify({
       result: 'PASS',
-      landingPage: landing,\n      homepageQuickCalculators: ['Basic Calculator','GST Calculator'],\n      financeHierarchy: ['GST & Indirect Tax','Loans & EMI'],
+      landingPage: landing,
+      homepageQuickCalculators: ['Basic Calculator','GST Calculator'],
+      financeHierarchy: ['GST & Indirect Tax','Loans & EMI'],
       visibleNavigation: navText,
       visibleMainCategories: visibleMainCategoryCount,
       libraryCalculators: libraryCalculatorCount,
