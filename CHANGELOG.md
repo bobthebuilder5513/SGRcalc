@@ -139,3 +139,10 @@ Added reference cases, invalid-domain checks, category mappings and browser navi
 - Reconciled planned coverage from 132 to all 133 active subcategories, with at least 15 planned entries in each.
 - Reconciled documentation to the live 101-module registry and the 12-phase master programme.
 - Corrected the catalogue coverage test description. Deployment remains pending the new GitHub Actions result.
+
+
+## SGRcalc 0.18.0 — Finance & Economics batch 1
+
+Added eight deterministic calculators for effective annual rate, inflation-adjusted real return, fixed-deposit maturity estimation, monthly savings goals, EMI-based maximum loan sizing, one-time loan prepayment impact, additional monthly loan payments and five-year discounted payback.
+
+Added embedded reference vectors, invalid-domain and boundary tests, and explicit assumptions for monthly loan amortization and generic savings/deposit estimates. Functional registry count: **109 unique calculators**. Planned catalogue remains 2,000 entries and is not counted as implemented.
