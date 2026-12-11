@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 149, 'the complete registry must include all 149 live calculators');
+  assert.equal(M.length, 157, 'the complete registry must include all 157 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -617,4 +617,46 @@ test('Business batch 2: productivity, sales pacing and earned value project cont
  assert.equal(r.out[4][1],1250000);
  assert.ok(Math.abs(r.out[7][1]-640/550)<1e-12);
  assert.throws(()=>evm.run({pv:400000,ev:360000,ac:0,bac:1000000}),/must be positive/);
+});
+
+
+test('Mechanical batch 2: exact open/crossed belt geometry and roller-chain length',()=>{
+ const open=M.find(x=>x.id==='open-belt-length-wrap');
+ assert.ok(Math.abs(open.run({D1:300,D2:150,C:1000}).out[0][1]-2712.485988237124)<1e-6);
+ assert.ok(Math.abs(open.run({D1:300,D2:150,C:1000}).out[1][1]-171.39755539065925)<1e-8);
+ assert.throws(()=>open.run({D1:300,D2:150,C:50}),/too short/);
+ const crossed=M.find(x=>x.id==='crossed-belt-length-wrap');
+ assert.ok(Math.abs(crossed.run({D1:300,D2:150,C:1000}).out[0][1]-2757.700240328545)<1e-6);
+ assert.throws(()=>crossed.run({D1:300,D2:150,C:200}),/must exceed/);
+ const chain=M.find(x=>x.id==='roller-chain-length-links');
+ assert.equal(chain.run({p:12.7,C:500,z1:17,z2:51}).out[1][1],114);
+ assert.equal(chain.run({p:12.7,C:500,z1:17,z2:51}).out[2][1],1447.8);
+ assert.throws(()=>chain.run({p:12.7,C:500,z1:5,z2:51}),/at least six/);
+});
+test('Mechanical batch 2: torsion-only shaft sizing and hydraulic pump/motor outputs',()=>{
+ const shaft=M.find(x=>x.id==='shaft-diameter-torsion-sizing');
+ assert.ok(Math.abs(shaft.run({T:1000,sf:1.5,tau:40}).out[1][1]-57.58823822969721)<1e-7);
+ assert.throws(()=>shaft.run({T:1000,sf:1.5,tau:0}),/greater than zero/);
+ const pump=M.find(x=>x.id==='hydraulic-pump-flow-power');
+ const p=pump.run({V:50,n:1500,p:180,ev:90,em:90});
+ assert.equal(p.out[0][1],67.5);
+ assert.equal(p.out[1][1],20.25);
+ assert.equal(p.out[3][1],25);
+ assert.ok(Math.abs(p.out[4][1]-159.166666666667)<1e-8);
+ assert.throws(()=>pump.run({V:50,n:1500,p:180,ev:0,em:90}),/efficiencies/);
+ const motor=M.find(x=>x.id==='hydraulic-motor-output');
+ const m=motor.run({V:80,Q:60,p:160,ev:90,em:90});
+ assert.equal(m.out[0][1],675);
+ assert.ok(Math.abs(m.out[1][1]-183.34649444186343)<1e-8);
+ assert.ok(Math.abs(m.out[2][1]-12.96)<1e-9);
+ assert.throws(()=>motor.run({V:80,Q:0,p:160,ev:90,em:90}),/must be positive/);
+});
+test('Mechanical batch 2: pneumatic receiver filling and compressor specific power',()=>{
+ const receiver=M.find(x=>x.id==='pneumatic-receiver-fill-time');
+ assert.ok(Math.abs(receiver.run({V:1,p1:6,p2:8,fad:1.5,demand:.3,atm:1.01325}).out[2][1]-1.6448721111933549)<1e-8);
+ assert.throws(()=>receiver.run({V:1,p1:6,p2:8,fad:.3,demand:.3,atm:1.01325}),/must exceed/);
+ const compressor=M.find(x=>x.id==='compressor-specific-power');
+ assert.ok(Math.abs(compressor.run({power:22,fad:3.5}).out[0][1]-22/3.5)<1e-10);
+ assert.ok(Math.abs(compressor.run({power:22,fad:3.5}).out[1][1]-22/(3.5*60))<1e-10);
+ assert.throws(()=>compressor.run({power:22,fad:0}),/greater than zero/);
 });
