@@ -187,3 +187,8 @@ Eight calculators added: gross-profit customer lifetime value and LTV:CAC; break
 ## Registry count — 0.22.0
 
 The live registry contains **149 unique module IDs**: 141 at the previous verified checkpoint plus eight Business & Management additions. The calculation harness asserts this exact count and runs each module's reference cases with finite numeric-output checks.
+
+
+## 0.22.0 release-gate verification
+
+The 0.22.0 commit passed **243/243 calculation tests**, all 149 registered module reference-output checks, JavaScript syntax, taxonomy/backlog validation, Chromium browser smoke tests with no page errors, and GitHub Pages live-site verification. The 2,000 planned catalogue records remain separate from the 149 functional modules.
