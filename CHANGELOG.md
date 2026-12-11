@@ -33,3 +33,17 @@
 - Added gross profit, gross margin and markup calculations.
 - Mapped the new interest calculators to Finance → Investments & Returns and profitability tools to Finance → Costing, Pricing & Profit.
 - Increased the functional calculator count from 46 to 50; the 2,000 planned backlog remains separate.
+
+ 
+## SGRcalc 0.8.0 — Finance and investment analysis batch
+
+Added four deterministic calculators to the working registry:
+
+1. Compound annual growth rate (CAGR), including declining-value cases.
+2. Return on investment (ROI), separating net gain from percentage return.
+3. Five-year net present value (NPV), discounting annual year-end cash flows.
+4. Outstanding loan balance after a specified number of monthly instalments, including zero-interest handling.
+
+Each calculator includes explicit inputs, formula steps, assumptions, limitations and reference test cases. The NPV tool is a fixed five-period model and is not an IRR solver. The loan balance tool assumes a constant nominal rate and equal monthly instalments.
+
+Functional calculator count: 54. Planned backlog remains 2,000 and is not counted as implemented.
