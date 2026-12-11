@@ -4,7 +4,7 @@ SGRcalc is a deterministic scientific, mechanical and industrial calculation wor
 
 ## Current calculation library
 
-The current build contains **92 registered calculators** across:
+The current build contains **101 registered calculators** across:
 
 - Motors and rotating power: torque, three-phase current, power/torque/speed, unbalance force.
 - Shafts and machine elements: torsion, combined bending/torsion, keys, bolts, springs, flywheels, power screws.
@@ -95,7 +95,7 @@ Six deterministic calculators have been added to the functional registry:
 
 Each module includes declared units, domain checks, calculation steps, assumptions, limitations and a numerical regression reference case. The category browser maps these tools into the Civil & Structural Engineering parent category. The footing tool reports applied average pressure only; it does not determine soil capacity or certify a foundation. The hydrology tools are preliminary screening calculations and require project-specific design rainfall, catchment data, roughness selection and applicable authority criteria.
 
-Current functional registry count: **92**. The 2,000-record backlog remains a separate planned catalogue and is not counted as working tools.
+Current functional registry count: **101**. The 2,000-record backlog remains a separate planned catalogue and is not counted as working tools.
 
 ### Civil Engineering phase tracker — December 2026
 
@@ -103,7 +103,7 @@ Current functional registry count: **92**. The 2,000-record backlog remains a se
 |---|---|---|
 | 1 | Civil foundations: earthwork, basic drainage/hydraulics, hydrostatics, footing pressure and concrete batch ratio | Complete — 6 calculators |
 | 2 | Concrete Technology core: mix proportioning, multi-SCM binder blends, target mean strength, batching, material costing, admixture dosage, cube tests, aggregate moisture/gradation, SCM replacement scenarios, yield, trial water adjustment and material-stage carbon | Complete — 15 calculators |
-| 3 | RCC and structural design: beams, slabs, columns, footings, retaining walls, steel members and serviceability checks | Next |
+| 3 | RCC and structural design: beams, slabs, columns, footings, retaining walls, steel members and serviceability checks | In progress — 9 calculators added |
 | 4 | Geotechnical, roads, surveying and broader water infrastructure | Planned |
 
 **Current active phase: Phase 3 — RCC & Structural Design.** Phase 2 is complete as a 15-tool core suite; advanced SCC/HPC, durability, shrinkage, creep, permeability, chloride/carbonation and trial-data-calibrated strength models remain planned follow-on work.
@@ -129,3 +129,22 @@ The registry contract lives in `src/catalog/registry.schema.json`. Calculator li
 5. Keep the implemented count separate from the planned backlog count at all times.
 
 The 2,000-calculator objective is a committed product target, not a claim that 2,000 functional tools already exist. The site must never return invented numeric results for an unimplemented entry.
+
+
+### SGRcalc 0.17.0 — RCC & Structural Design batch 1
+
+Nine preliminary structural calculators have been added:
+
+1. Rectangular singly reinforced RCC beam flexure.
+2. RCC beam vertical shear stirrup spacing.
+3. One-way slab flexural reinforcement per metre strip.
+4. Short tied column concentric axial capacity screen.
+5. Isolated footing preliminary plan sizing from service load and allowable bearing pressure.
+6. Reinforcement development length.
+7. Reinforcement area and spacing conversion.
+8. Straight lap-length arithmetic.
+9. Rectangular RCC member concrete volume.
+
+These tools are deliberately scoped. Beam/slab flexure uses a singly reinforced rectangular-section model and user-entered neutral-axis limit ratio. Beam shear requires user-entered concrete shear strength and maximum permissible shear stress. Column capacity is only the simplified short tied, concentric axial expression. Footing sizing is only a preliminary service-pressure area estimate. None of these outputs is a complete code-compliant structural design or a substitute for load-path analysis, serviceability, detailing, ductile design, geotechnical checks or qualified engineer approval.
+
+Reference vectors are embedded in the registry and are executed by the application's regression harness. Independent browser automation and independent structural-engineering review remain outstanding. Current functional registry count: **101**; planned backlog remains separate.
