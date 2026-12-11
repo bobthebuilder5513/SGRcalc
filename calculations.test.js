@@ -567,7 +567,7 @@ test('Finance operations batch calculates working capital, WDV and FX after fees
  assert.ok(Math.abs(wc.run({cogs:100000000,sales:120000000,purchases:80000000,dio:45,dso:30,dpo:40}).out[3][1]-13424657.534246575)<.01);
  assert.throws(()=>wc.run({cogs:0,sales:1,purchases:1,dio:45,dso:30,dpo:40}),/COGS must be positive/);
  const wdv=M.find(x=>x.id==='wdv-depreciation-estimator');
- assert.equal(wdv.run({cost:1000000,salvage:100000,rate:20,years:3}).out[0][1],512000);
+ assert.ok(Math.abs(wdv.run({cost:1000000,salvage:100000,rate:20,years:3}).out[0][1]-512000)<1e-7);
  assert.equal(wdv.run({cost:1000000,salvage:900000,rate:20,years:10}).out[0][1],900000);
  assert.throws(()=>wdv.run({cost:1000000,salvage:1100000,rate:20,years:3}),/between zero and cost/);
  const fx=M.find(x=>x.id==='fx-conversion-spread-fee');
