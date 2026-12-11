@@ -6912,7 +6912,7 @@
     },
     {
       "id": "civil-structural-concrete-technology-core-calculation",
-      "name": "Concrete Technology — Core calculation",
+      "name": "Self-compacting concrete (SCC) mix proportioning",
       "categoryId": "civil-structural",
       "subcategory": "Concrete Technology",
       "status": "planned",
@@ -6920,11 +6920,11 @@
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planned advanced Concrete Technology module. Not yet a functional calculator; requires documented model, material-specific inputs, independent reference cases and trial/test validation."
     },
     {
       "id": "civil-structural-concrete-technology-reverse-solve",
-      "name": "Concrete Technology — Reverse solve",
+      "name": "High-performance concrete (HPC) mix proportioning",
       "categoryId": "civil-structural",
       "subcategory": "Concrete Technology",
       "status": "planned",
@@ -6932,11 +6932,11 @@
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planned advanced Concrete Technology module. Not yet a functional calculator; requires documented model, material-specific inputs, independent reference cases and trial/test validation."
     },
     {
       "id": "civil-structural-concrete-technology-unit-conversion",
-      "name": "Concrete Technology — Unit conversion",
+      "name": "High-strength concrete trial design",
       "categoryId": "civil-structural",
       "subcategory": "Concrete Technology",
       "status": "planned",
@@ -6944,11 +6944,11 @@
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planned advanced Concrete Technology module. Not yet a functional calculator; requires documented model, material-specific inputs, independent reference cases and trial/test validation."
     },
     {
       "id": "civil-structural-concrete-technology-rate-calculation",
-      "name": "Concrete Technology — Rate calculation",
+      "name": "Pumpable concrete mix and aggregate grading checks",
       "categoryId": "civil-structural",
       "subcategory": "Concrete Technology",
       "status": "planned",
@@ -6956,11 +6956,11 @@
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planned advanced Concrete Technology module. Not yet a functional calculator; requires documented model, material-specific inputs, independent reference cases and trial/test validation."
     },
     {
       "id": "civil-structural-concrete-technology-ratio-calculation",
-      "name": "Concrete Technology — Ratio calculation",
+      "name": "Mass concrete thermal rise and heat balance",
       "categoryId": "civil-structural",
       "subcategory": "Concrete Technology",
       "status": "planned",
@@ -6968,11 +6968,11 @@
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planned advanced Concrete Technology module. Not yet a functional calculator; requires documented model, material-specific inputs, independent reference cases and trial/test validation."
     },
     {
       "id": "civil-structural-concrete-technology-percentage-calculation",
-      "name": "Concrete Technology — Percentage calculation",
+      "name": "Concrete shrinkage estimation using documented models",
       "categoryId": "civil-structural",
       "subcategory": "Concrete Technology",
       "status": "planned",
@@ -6980,11 +6980,11 @@
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planned advanced Concrete Technology module. Not yet a functional calculator; requires documented model, material-specific inputs, independent reference cases and trial/test validation."
     },
     {
       "id": "civil-structural-concrete-technology-batch-calculation",
-      "name": "Concrete Technology — Batch calculation",
+      "name": "Concrete creep estimation using documented models",
       "categoryId": "civil-structural",
       "subcategory": "Concrete Technology",
       "status": "planned",
@@ -6992,11 +6992,11 @@
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planned advanced Concrete Technology module. Not yet a functional calculator; requires documented model, material-specific inputs, independent reference cases and trial/test validation."
     },
     {
       "id": "civil-structural-concrete-technology-per-unit-calculation",
-      "name": "Concrete Technology — Per-unit calculation",
+      "name": "Concrete permeability and water penetration test analysis",
       "categoryId": "civil-structural",
       "subcategory": "Concrete Technology",
       "status": "planned",
@@ -7004,11 +7004,11 @@
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planned advanced Concrete Technology module. Not yet a functional calculator; requires documented model, material-specific inputs, independent reference cases and trial/test validation."
     },
     {
       "id": "civil-structural-concrete-technology-cost-estimation",
-      "name": "Concrete Technology — Cost estimation",
+      "name": "Chloride ingress and diffusion assessment",
       "categoryId": "civil-structural",
       "subcategory": "Concrete Technology",
       "status": "planned",
@@ -7016,11 +7016,11 @@
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planned advanced Concrete Technology module. Not yet a functional calculator; requires documented model, material-specific inputs, independent reference cases and trial/test validation."
     },
     {
       "id": "civil-structural-concrete-technology-capacity-estimation",
-      "name": "Concrete Technology — Capacity estimation",
+      "name": "Carbonation depth and service-life screening",
       "categoryId": "civil-structural",
       "subcategory": "Concrete Technology",
       "status": "planned",
@@ -7028,11 +7028,11 @@
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planned advanced Concrete Technology module. Not yet a functional calculator; requires documented model, material-specific inputs, independent reference cases and trial/test validation."
     },
     {
       "id": "civil-structural-concrete-technology-efficiency-calculation",
-      "name": "Concrete Technology — Efficiency calculation",
+      "name": "Sulphate attack exposure and material screening",
       "categoryId": "civil-structural",
       "subcategory": "Concrete Technology",
       "status": "planned",
@@ -7040,11 +7040,11 @@
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planned advanced Concrete Technology module. Not yet a functional calculator; requires documented model, material-specific inputs, independent reference cases and trial/test validation."
     },
     {
       "id": "civil-structural-concrete-technology-loss-and-wastage-calculation",
-      "name": "Concrete Technology — Loss and wastage calculation",
+      "name": "Alkali-silica reaction risk data worksheet",
       "categoryId": "civil-structural",
       "subcategory": "Concrete Technology",
       "status": "planned",
@@ -7052,11 +7052,11 @@
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planned advanced Concrete Technology module. Not yet a functional calculator; requires documented model, material-specific inputs, independent reference cases and trial/test validation."
     },
     {
       "id": "civil-structural-concrete-technology-time-based-calculation",
-      "name": "Concrete Technology — Time-based calculation",
+      "name": "Concrete maturity method using measured temperature history",
       "categoryId": "civil-structural",
       "subcategory": "Concrete Technology",
       "status": "planned",
@@ -7064,11 +7064,11 @@
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planned advanced Concrete Technology module. Not yet a functional calculator; requires documented model, material-specific inputs, independent reference cases and trial/test validation."
     },
     {
       "id": "civil-structural-concrete-technology-scenario-comparison",
-      "name": "Concrete Technology — Scenario comparison",
+      "name": "Trial-mix regression: measured strength versus water/binder ratio",
       "categoryId": "civil-structural",
       "subcategory": "Concrete Technology",
       "status": "planned",
@@ -7076,11 +7076,11 @@
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planned advanced Concrete Technology module. Not yet a functional calculator; requires documented model, material-specific inputs, independent reference cases and trial/test validation."
     },
     {
       "id": "civil-structural-concrete-technology-what-if-analysis",
-      "name": "Concrete Technology — What-if analysis",
+      "name": "Multi-objective SCM mix comparison using measured trial data",
       "categoryId": "civil-structural",
       "subcategory": "Concrete Technology",
       "status": "planned",
@@ -7088,7 +7088,7 @@
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planned advanced Concrete Technology module. Not yet a functional calculator; requires documented model, material-specific inputs, independent reference cases and trial/test validation."
     },
     {
       "id": "civil-structural-steel-design-core-calculation",
