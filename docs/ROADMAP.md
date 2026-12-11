@@ -7,7 +7,7 @@ Build SGRcalc as a deterministic, searchable calculator platform spanning engine
 - Target: **2,000 functional calculators**.
 - Taxonomy: **16 main categories and 133 subcategories**.
 - Application: static web app published through GitHub Pages.
-- Repository: `bobthebuilder5513/mechanicalc`; product-facing name remains SGRcalc.
+- Repository: `bobthebuilder5513/SGRcalc`; product and repository names are aligned. GitHub Pages: `https://bobthebuilder5513.github.io/SGRcalc/`.
 - Planned catalogue entries are not working calculators and must never be counted as implemented.
 
 ## Master 12-phase programme
