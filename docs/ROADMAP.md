@@ -54,7 +54,7 @@ Phase 7 combines Civil & Structural Engineering with Construction & Architecture
 
 ## Current verified repository baseline
 
-- Registered deterministic calculator modules in `index.html`: **109 unique IDs**.
+- Registered deterministic calculator modules in `index.html`: **121 unique IDs**.
 - Main categories: **16**.
 - Subcategories: **133**.
 - Planned backlog: **2,000 unique entries**.
@@ -62,7 +62,7 @@ Phase 7 combines Civil & Structural Engineering with Construction & Architecture
 - Current release version: **0.17.0**.
 - The last deployment attempt failed because the backlog covered 132 subcategories while the taxonomy contained 133. The backlog has now been reconciled by moving 15 planned entries into Civil & Structural Engineering → RCC & Structural Design without increasing the 2,000-entry total. The subsequent corrected run passed calculation tests, catalogue validation and browser smoke tests; the current release deployment is being rechecked after the Phase 4 additions.
 
-The 109 functional modules are spread across mechanical, civil/structural, construction, manufacturing, process, finance, business and mathematics topics. A category count is not the same as a completed phase: each phase target requires formula scope, inputs, units, assumptions, reference cases, edge tests, source records and documentation.
+The 121 functional modules are spread across mechanical, civil/structural, construction, manufacturing, process, finance, business and mathematics topics. A category count is not the same as a completed phase: each phase target requires formula scope, inputs, units, assumptions, reference cases, edge tests, source records and documentation.
 
 ## Phase status
 
@@ -70,9 +70,9 @@ The 109 functional modules are spread across mechanical, civil/structural, const
 - **Phase 2 — Catalogue and platform capabilities:** baseline complete; ongoing reconciliation and quality improvements.
 - **Phase 3 — Mathematics:** partially implemented (12 registered modules).
 - **Phase 4 — Finance & Economics:** partially implemented (20 registered modules); active workstream.
-- **Phase 5 — Business & Management:** partially implemented (8 registered modules); active workstream.
-- **Phase 6 — Mechanical Engineering:** partially implemented (23 registered modules); active workstream.
-- **Phase 7 — Civil, Structural, Construction & Architecture:** partially implemented (37 registered modules); active workstream.
+- **Phase 5 — Business & Management:** partially implemented (12 registered modules); active workstream.
+- **Phase 6 — Mechanical Engineering:** partially implemented (27 registered modules); active workstream.
+- **Phase 7 — Civil, Structural, Construction & Architecture:** partially implemented (41 registered modules); active workstream.
 - **Phases 8–12:** planned.
 
 The current combined development package is **Phases 4–7**, as requested. The earlier civil-only Phase 1–4 tracker was a separate implementation subtrack and must not replace this master roadmap. Phase 3 remains tracked as partially complete and must not be reported complete.
@@ -134,3 +134,16 @@ Eight calculators are now registered with formula metadata, inputs, assumptions,
 The new loan amortization comparisons assume a constant nominal annual rate, monthly compounding, end-of-month payments and unchanged EMI. They exclude lender fees, penalties, rate resets and contract-specific allocation rules. The FD and savings calculators are generic mathematical estimates, not bank-product quotes or tax calculations.
 
 At this checkpoint, the registry has 109 unique modules: Phase 3 Mathematics 12; Phase 4 Finance & Economics 20; Phase 5 Business & Management 8; Phase 6 Mechanical Engineering 23; Phase 7 Civil/Structural/Construction 37; other registered categories 9. These are registry counts, not a declaration that the phases are complete or professionally verified.
+
+
+## Phase 5–7 delivery record — batch 1
+
+**Phase 5 — Business & Management (4 new):** tiered sales commission; marketing ROAS and gross-profit contribution; customer acquisition cost and payback; sales funnel conversion.
+
+**Phase 6 — Mechanical Engineering (4 new):** rolling-bearing L10 life; hydraulic cylinder force and speed; pneumatic cylinder free-air consumption; power screw jack torque and handle force.
+
+**Phase 7 — Civil/Structural/Construction (4 new):** masonry block and mortar quantity; staircase geometry and concrete volume; road pavement layer quantity; Rankine active earth pressure on a retaining wall.
+
+The new business tools use clearly defined numerator/denominator and attribution bases. Mechanical and civil tools are bounded screening calculations with stated exclusions; they do not certify component selection or structural safety. The expanded browser smoke test checks that the tools appear in their intended parent/subcategory paths.
+
+Current registered module counts: Phase 5 = 12, Phase 6 = 27, Phase 7 = 41. The Phase 4–7 combined work package now has 100 registered modules against a 840-module strategic allocation (about 11.9%). These are registered tools, not all independently verified professional designs.
