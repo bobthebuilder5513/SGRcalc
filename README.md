@@ -228,3 +228,8 @@ Added nine deterministic calculators:
 Each module includes assumptions, limitations and a reference vector. Finance and Economics tools use user-entered rates, index values and fees; they do not fetch bank offers, official economic series, live FX quotes or jurisdiction-specific tax/depreciation rules. The effective borrowing-cost calculation assumes a single net disbursement and equal month-end EMIs.
 
 Functional registry count: **141 unique calculators** (11 base modules + 130 added registry modules). The 2,000-entry planned backlog remains separate.
+
+
+### Current release verification
+
+The 0.21.0 release gate passed **232 calculation tests**, validated the 16-parent/133-subcategory taxonomy and 2,000 planned backlog records, passed Chromium browser smoke tests with no page errors, and verified the live GitHub Pages deployment. The test harness currently asserts all **141 registered calculators** are loaded and their reference cases return finite numeric outputs.
