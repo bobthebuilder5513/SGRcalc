@@ -4,7 +4,7 @@ SGRcalc is a deterministic scientific, mechanical and industrial calculation wor
 
 ## Current calculation library
 
-The current build contains **157 registered calculators** across:
+The current build contains **165 registered calculators** across:
 
 - Motors and rotating power: torque, three-phase current, power/torque/speed, unbalance force.
 - Shafts and machine elements: torsion, combined bending/torsion, keys, bolts, springs, flywheels, power screws.
@@ -31,7 +31,7 @@ It also includes a universal calculation contract, a dimensional quantity-expres
 
 ### Current dimensional coverage boundary
 
-The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 157 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
+The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 165 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
 
 ## Engineering integrity
 
@@ -109,7 +109,7 @@ The master programme has 12 phases and a target of 2,000 functional calculators.
 | 4 | Finance & Economics | 220 | Partially implemented — 32 registered modules; active workstream |
 | 5 | Business & Management | 120 | Partially implemented — 20 registered modules; active workstream |
 | 6 | Mechanical Engineering | 180 | Partially implemented — 42 registered modules; active workstream |
-| 7 | Civil, Structural, Construction & Architecture | 320 | Partially implemented — 41 registered modules; active workstream |
+| 7 | Civil, Structural, Construction & Architecture | 320 | Partially implemented — 49 registered modules; active workstream |
 | 8 | Electrical, Electronics, Energy & Utilities | 250 | Partially implemented — 1 registered module |
 | 9 | Chemical, Process, Manufacturing & Industry | 270 | Partially implemented — 9 registered modules |
 | 10 | Science, Research & Computing | 230 | Planned |
@@ -127,7 +127,7 @@ The catalogue now uses a parent → subcategory hierarchy with 16 main categorie
 
 The home page opens with two quick tools: the existing Basic Calculator and the existing GST invoice calculator. The remaining parent categories are browsable and searchable. The category library lets users choose a main category, choose one of its subcategories, and search within that parent.
 
-`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently has 157 registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
+`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently has 165 registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
 
 The registry contract lives in `src/catalog/registry.schema.json`. Calculator lifecycle states are `planned`, `in-development`, `implemented`, `tested`, `verified` and `published`. Run `npm test` and `npm run catalog:check` before deployment.
 
@@ -274,3 +274,21 @@ Added eight deterministic mechanical calculators:
 The belt tools use pitch-line diameters and ideal two-pulley geometry. The shaft tool is torsion-only, not complete shaft design. Hydraulic pump/motor formulas are referenced to Parker's hydraulic catalogue. Receiver fill time assumes constant FAD/demand and isothermal gas behavior; compressor specific-power comparisons require matching pressure and test conditions.
 
 Functional registry count: **157 unique calculators**. The 2,000 planned backlog remains separate and is not counted as implemented.
+
+
+## SGRcalc 0.24.0 — Civil & Construction batch 2
+
+Added eight deterministic quantity-estimation tools:
+
+1. Rectangular beam formwork contact area (two sides and soffit).
+2. Rectangular column four-face formwork area.
+3. Slab soffit plus user-entered exposed-edge formwork area.
+4. Plaster mortar volume, cement bags and sand quantity from a user-entered mix ratio.
+5. Paint quantity and container count from product coverage and coats.
+6. Sloped-side excavation volume using a trapezoidal cross-section.
+7. Loose backfill volume from compaction reduction and wastage.
+8. Roof rainwater harvest yield and tank storage check.
+
+These are quantity estimates, not structural designs. Formwork excludes supports and complex interfaces; plaster dry-volume factor and paint coverage are user-entered assumptions; earthwork bulking/compaction must be confirmed by site testing; rainwater yield uses user-entered rainfall and runoff coefficient.
+
+Functional registry count: **165 unique calculators**. The 2,000 planned backlog remains separate.
