@@ -41,3 +41,29 @@ test('registry lifecycle and verification fields remain explicit',()=>{
  assert.deepEqual(schema.properties.status.enum,['planned','in-development','implemented','tested','verified','published']);
  for(const key of ['tests','sources','limitations','formula','inputs','outputs'])assert.ok(schema.required.includes(key));
 });
+
+test('every live calculator category is explicitly mapped to a valid parent and subcategory',()=>{
+ const app=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const shell=fs.readFileSync(path.join(root,'redesign.js'),'utf8');
+ const block=shell.match(/const LEGACY_CATEGORY_MAP=Object\.freeze\(\{([\s\S]*?)\n\}\);/);
+ assert.ok(block,'category map must exist');
+ const map=new Map();
+ for(const m of block[1].matchAll(/^\s*(?:'([^']+)'|([A-Za-z][A-Za-z0-9_$]*)):\['([^']+)','([^']+)'\],?\s*$/gm))map.set(m[1]||m[2],[m[3],m[4]]);
+ const labels=[...app.matchAll(/\bcat:'([^']+)'/g)].map(m=>m[1]);
+ const legacy=[...app.matchAll(/addM\(\s*['"][^'"]+['"]\s*,\s*['"]([^'"]+)['"]/g)].map(m=>m[1]);
+ const all=[...new Set([...labels,...legacy])];
+ for(const label of all){const target=map.get(label);assert.ok(target,'unmapped calculator category: '+label);const parent=categories.find(c=>c.id===target[0]);assert.ok(parent,'invalid parent for '+label);assert.ok(parent.subcategories.includes(target[1]),'invalid subcategory for '+label);}
+ assert.ok(!/LEGACY_CATEGORY_MAP\[m\.cat\]\s*\|\|/.test(shell),'unknown categories must not silently fall back to Mechanical Engineering');
+});
+test('Electrical three-phase current is classified under Electrical Machines',()=>{
+ const app=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const current=app.match(/\{id:'current',cat:'([^']+)'/);
+ assert.ok(current);assert.equal(current[1],'Electrical Machines');
+ const electrical=categories.find(c=>c.id==='electrical-electronics');
+ assert.ok(electrical.subcategories.includes('Electrical Machines'));
+});
+test('percentage change calculator supports forward and reverse input modes',()=>{
+ const app=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ assert.match(app,/from-original/);assert.match(app,/from-new/);assert.match(app,/from-difference/);
+ assert.match(app,/Absolute difference/);
+});
