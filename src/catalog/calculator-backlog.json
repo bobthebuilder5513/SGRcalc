@@ -11,16 +11,16 @@
   },
   "calculators": [
     {
-      "id": "mathematics-basic-calculator-core-calculation",
-      "name": "Basic Calculator — Core calculation",
-      "categoryId": "mathematics",
-      "subcategory": "Basic Calculator",
+      "id": "rcc-two-way-slab-flexure",
+      "name": "Two-way slab flexural design and reinforcement",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "mathematics-basic-calculator-reverse-solve",
@@ -203,16 +203,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "mathematics-percentages-and-ratios-core-calculation",
-      "name": "Percentages & Ratios — Core calculation",
-      "categoryId": "mathematics",
-      "subcategory": "Percentages & Ratios",
+      "id": "rcc-doubly-reinforced-beam",
+      "name": "Doubly reinforced rectangular beam design",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "mathematics-percentages-and-ratios-reverse-solve",
@@ -395,16 +395,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "mathematics-fractions-and-proportions-core-calculation",
-      "name": "Fractions & Proportions — Core calculation",
-      "categoryId": "mathematics",
-      "subcategory": "Fractions & Proportions",
+      "id": "rcc-t-beam-flexure",
+      "name": "Flanged T-beam flexural capacity",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "mathematics-fractions-and-proportions-reverse-solve",
@@ -587,16 +587,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "mathematics-algebra-core-calculation",
-      "name": "Algebra — Core calculation",
-      "categoryId": "mathematics",
-      "subcategory": "Algebra",
+      "id": "rcc-column-biaxial-interaction",
+      "name": "RCC column uniaxial and biaxial interaction check",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "mathematics-algebra-reverse-solve",
@@ -779,16 +779,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "mathematics-geometry-and-mensuration-core-calculation",
-      "name": "Geometry & Mensuration — Core calculation",
-      "categoryId": "mathematics",
-      "subcategory": "Geometry & Mensuration",
+      "id": "rcc-slender-column-magnification",
+      "name": "Slender RCC column moment magnification",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "mathematics-geometry-and-mensuration-reverse-solve",
@@ -971,16 +971,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "mathematics-trigonometry-core-calculation",
-      "name": "Trigonometry — Core calculation",
-      "categoryId": "mathematics",
-      "subcategory": "Trigonometry",
+      "id": "rcc-footing-punching-shear",
+      "name": "Isolated footing punching shear check",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "mathematics-trigonometry-reverse-solve",
@@ -1163,16 +1163,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "mathematics-calculus-core-calculation",
-      "name": "Calculus — Core calculation",
-      "categoryId": "mathematics",
-      "subcategory": "Calculus",
+      "id": "rcc-footing-one-way-shear",
+      "name": "Isolated footing one-way shear check",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "mathematics-calculus-reverse-solve",
@@ -1355,16 +1355,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "mathematics-statistics-and-probability-core-calculation",
-      "name": "Statistics & Probability — Core calculation",
-      "categoryId": "mathematics",
-      "subcategory": "Statistics & Probability",
+      "id": "rcc-footing-flexural-design",
+      "name": "Isolated footing flexural reinforcement design",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "mathematics-statistics-and-probability-reverse-solve",
@@ -1547,16 +1547,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "finance-gst-and-indirect-tax-core-calculation",
-      "name": "GST & Indirect Tax — Core calculation",
-      "categoryId": "finance",
-      "subcategory": "GST & Indirect Tax",
+      "id": "rcc-combined-footing",
+      "name": "Combined footing proportioning and pressure distribution",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "finance-gst-and-indirect-tax-reverse-solve",
@@ -1739,16 +1739,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "finance-income-tax-and-direct-tax-core-calculation",
-      "name": "Income Tax & Direct Tax — Core calculation",
-      "categoryId": "finance",
-      "subcategory": "Income Tax & Direct Tax",
+      "id": "rcc-strap-footing",
+      "name": "Strap footing sizing and strap beam actions",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "finance-income-tax-and-direct-tax-reverse-solve",
@@ -1931,16 +1931,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "finance-loans-and-emi-core-calculation",
-      "name": "Loans & EMI — Core calculation",
-      "categoryId": "finance",
-      "subcategory": "Loans & EMI",
+      "id": "rcc-retaining-wall",
+      "name": "Retaining wall stability and stem design",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "finance-loans-and-emi-reverse-solve",
@@ -2123,16 +2123,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "finance-banking-and-deposits-core-calculation",
-      "name": "Banking & Deposits — Core calculation",
-      "categoryId": "finance",
-      "subcategory": "Banking & Deposits",
+      "id": "rcc-staircase-waist-slab",
+      "name": "RCC staircase waist-slab design",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "finance-banking-and-deposits-reverse-solve",
@@ -2315,16 +2315,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "finance-accounting-and-bookkeeping-core-calculation",
-      "name": "Accounting & Bookkeeping — Core calculation",
-      "categoryId": "finance",
-      "subcategory": "Accounting & Bookkeeping",
+      "id": "rcc-shear-wall-capacity",
+      "name": "RCC shear wall axial-flexural capacity",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "finance-accounting-and-bookkeeping-reverse-solve",
@@ -2507,16 +2507,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "finance-economics-core-calculation",
-      "name": "Economics — Core calculation",
-      "categoryId": "finance",
-      "subcategory": "Economics",
+      "id": "rcc-pile-axial-capacity",
+      "name": "Pile axial capacity from soil resistance inputs",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "finance-economics-reverse-solve",
@@ -2699,16 +2699,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "finance-investments-and-returns-core-calculation",
-      "name": "Investments & Returns — Core calculation",
-      "categoryId": "finance",
-      "subcategory": "Investments & Returns",
+      "id": "rcc-pile-group",
+      "name": "Pile group efficiency and settlement screening",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "finance-investments-and-returns-reverse-solve",
