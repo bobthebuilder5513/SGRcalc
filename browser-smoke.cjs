@@ -108,11 +108,21 @@ const { chromium } = require('playwright');
     await page.locator('#lcat').selectOption('construction-architecture');
     await page.locator('#lsub').selectOption('Concrete & Reinforcement');
     if (!(await page.locator('#lg').innerText()).includes('Rectangular concrete volume') || !(await page.locator('#lg').innerText()).includes('Reinforcement bar weight')) throw new Error('Concrete and reinforcement tools are not nested under Construction & Architecture.');
+    for (const tool of ['Rectangular beam formwork contact area','Rectangular column formwork contact area','Slab soffit and exposed-edge formwork area']) {
+      if (!(await page.locator('#lg').innerText()).includes(tool)) throw new Error(tool + ' is not nested under Construction & Architecture / Concrete & Reinforcement.');
+    }
     await page.locator('#lsub').selectOption('Masonry & Walls');
     if (!(await page.locator('#lg').innerText()).includes('Masonry block quantity') || !(await page.locator('#lg').innerText()).includes('Masonry block and mortar')) throw new Error('Masonry quantity and mortar tools are not nested under Construction & Architecture.');
+    if (!(await page.locator('#lg').innerText()).includes('Plaster mortar volume, cement bags and sand quantity')) throw new Error('Plaster mortar quantity is not nested under Construction & Architecture / Masonry & Walls.');
+    await page.locator('#lsub').selectOption('Painting & Finishes');
+    if (!(await page.locator('#lg').innerText()).includes('Paint quantity, coats and container count')) throw new Error('Paint quantity is not nested under Construction & Architecture / Painting & Finishes.');
     await page.locator('#lsub').selectOption('Flooring & Tiling');
     if (!(await page.locator('#lg').innerText()).includes('Floor tile quantity')) throw new Error('Tile quantity tool is not nested under Construction & Architecture.');
     await page.locator('#lcat').selectOption('civil-structural');
+    await page.locator('#lsub').selectOption('Earthwork & Quantity Surveying');
+    if (!(await page.locator('#lg').innerText()).includes('Excavation volume with sloped side walls') || !(await page.locator('#lg').innerText()).includes('Loose backfill volume')) throw new Error('Excavation and backfill tools are not nested under Civil & Structural Engineering / Earthwork.');
+    await page.locator('#lsub').selectOption('Water & Drainage');
+    if (!(await page.locator('#lg').innerText()).includes('Roof rainwater harvesting yield and tank storage check')) throw new Error('Rainwater harvesting is not nested under Civil & Structural Engineering / Water & Drainage.');
     await page.locator('#lsub').selectOption('Roads & Pavements');
     if (!(await page.locator('#lg').innerText()).includes('Road pavement layer')) throw new Error('Road pavement quantity is not nested under Civil & Structural Engineering.');
     await page.locator('#lsub').selectOption('Foundations & Geotechnical');
