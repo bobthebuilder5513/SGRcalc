@@ -168,3 +168,8 @@ The GitHub repository was renamed to `bobthebuilder5513/SGRcalc`; the published 
 ### 0.21.0 verification result
 
 Release-gate workflow completed: JavaScript syntax passed; **232/232 calculation tests passed**; all 141 registry modules were included in the test harness; 16-parent/133-subcategory taxonomy and 2,000 planned records validated; Chromium browser smoke passed with no page errors; GitHub Pages deployment and live-site verification passed at `https://bobthebuilder5513.github.io/SGRcalc/`.
+
+
+## SGRcalc 0.22.0 — Business & Management batch 2
+
+Added eight deterministic calculators: customer lifetime value and LTV:CAC; break-even and target ROAS; weighted sales pipeline forecast; customer churn and retention; average order value; revenue per employee and payroll ratio; sales target run-rate; and earned-value project performance. Added category mappings for Operations & Productivity and Project Management, plus reference and boundary tests. Functional registry count: **149 unique calculators**; the 2,000 planned backlog remains separate.
