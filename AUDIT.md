@@ -61,7 +61,7 @@ The application now includes the following software capabilities:
 
 ### Remaining validation boundary
 
-The dimensional quantity engine performs intermediate-operation checks when expressions are evaluated through its typed API, including the new Equation Solver. The existing 46 registered calculator functions still use their original numeric JavaScript implementations. The universal engine validates their declared input values and finite outputs, but does **not yet prove dimensional consistency of every intermediate operation inside every legacy formula**. Those modules need staged migration to typed quantities and independently checked dimensional declarations.
+The dimensional quantity engine performs intermediate-operation checks when expressions are evaluated through its typed API, including the new Equation Solver. The 50 registered calculator functions still use their existing numeric JavaScript implementations. The universal engine validates their declared input values and finite outputs, but does **not yet prove dimensional consistency of every intermediate operation inside every legacy formula**. Those modules need staged migration to typed quantities and independently checked dimensional declarations.
 
 The root solver is numerical and depends on the selected interval, sampling density and function behavior; it can miss narrow roots or roots around discontinuities. The graph view skips points where a calculation is outside its valid domain. Engineering Studio workflows are starting templates, not complete equipment design packages. No feature in this release constitutes professional engineering certification or code approval.
 
@@ -74,7 +74,7 @@ The root solver is numerical and depends on the selected interval, sampling dens
 - The first page now provides direct launch cards for the existing Basic Calculator and GST invoice calculator.
 - All 50 existing calculator modules are mapped into parent and child categories. The mapping is not a formula verification.
 - Added 2,000 unique planned backlog records. These are not functional calculators and are not counted as implemented. Each must pass formula, unit, domain, source and independent-test gates before publication.
-- CI is being updated to validate the new parent/child taxonomy, the 2,000-record backlog and the browser workflows for Basic Calculator, GST and Finance subcategories.
+- CI validates the parent/child taxonomy, all 2,000 backlog entries, calculation tests and browser workflows for Basic Calculator, GST, Finance subcategories and a live simple-interest calculation.
 
 ### Current implementation truth
 
