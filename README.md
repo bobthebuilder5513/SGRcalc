@@ -251,3 +251,8 @@ Added eight deterministic business calculators:
 The tools use user-entered operating data and explicit assumptions. Pipeline forecasts are expected values, CLV is a simplified undiscounted gross-profit model, sales run-rate assumes a constant pace, and earned-value forecasts depend on a valid approved baseline and objective progress measurement. PMI's earned-value definitions are cited in the Project Management reference notes.
 
 Functional registry count: **149 unique calculators**. Planned backlog remains 2,000 and is not counted as implemented.
+
+
+### SGRcalc 0.22.0 release verification
+
+The 0.22.0 release gate passed **243 calculation tests**, validated the 16-parent/133-subcategory taxonomy and all 2,000 planned backlog records, passed Chromium browser smoke tests with no page errors, and verified the live Pages deployment. The automated calculation harness includes all **149 registered calculators**.
