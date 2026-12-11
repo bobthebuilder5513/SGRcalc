@@ -208,3 +208,14 @@ The finance modules have deterministic regression coverage; they are not legal, 
 Twelve new deterministic calculators were added: four Business & Management, four Mechanical Engineering and four Civil/Structural/Construction. The registry now contains **121 unique module IDs**. Category mappings were extended for Marketing Metrics and Roads & Pavements, and browser smoke coverage was expanded to exercise the new category paths.
 
 Reference vectors are embedded in all 12 modules. The new boundary suite checks invalid sales/marketing inputs, funnel ordering, bearing load, cylinder geometry, screw efficiency, masonry volume, road wastage and retaining-wall friction angle. The rolling-bearing life uses the basic L10 relation; hydraulic and pneumatic cylinder models omit real system losses; the screw-jack model uses an overall efficiency; masonry and staircase quantities use simplified geometric assumptions; Rankine pressure is not a retaining-wall stability design. Qualified review and project-specific data remain required where safety is involved.
+
+
+## SGRcalc 0.21.0 — Finance & Economics batch 2 audit
+
+Nine deterministic calculators were added to the live registry, bringing the total from 121 to **130 unique module IDs**. The new tools are loan amortization summary; flat-rate versus reducing-balance loan comparison; fee-inclusive effective borrowing cost; CPI inflation and purchasing-power adjustment; midpoint price elasticity; GDP deflator; operating-days working-capital requirement; written-down-value depreciation; and FX conversion after spread and fixed fees.
+
+Reference vectors and dedicated calculation tests cover the core examples, zero-interest amortization, reverse-direction midpoint elasticity, fee-free effective annual rate, residual-value floor, and invalid inputs. Economics and FX category labels now map explicitly to Finance → Economics and Finance → Foreign Exchange & Trade Finance.
+
+Model boundaries: loan effective cost assumes one net disbursement and equal month-end payments; the flat-rate comparison uses simple interest on original principal; CPI/deflator values are user-entered and not fetched from official series; elasticity is descriptive and does not establish causation; working capital uses a 365-day operating-cycle approximation; WDV is a mathematical declining-balance estimate, not a statutory tax or accounting schedule; FX output excludes live quote movement, taxes and intermediary deductions. Independent accounting, lending, economic-series and foreign-exchange review remains outstanding.
+
+The active combined Phase 4–7 work package now has **109 registered modules** (Phase 4 = 29, Phase 5 = 12, Phase 6 = 27, Phase 7 = 41). This is a registered-module count, not a phase-completion or professional-verification claim.
