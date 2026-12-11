@@ -146,3 +146,10 @@ Added reference cases, invalid-domain checks, category mappings and browser navi
 Added eight deterministic calculators for effective annual rate, inflation-adjusted real return, fixed-deposit maturity estimation, monthly savings goals, EMI-based maximum loan sizing, one-time loan prepayment impact, additional monthly loan payments and five-year discounted payback.
 
 Added embedded reference vectors, invalid-domain and boundary tests, and explicit assumptions for monthly loan amortization and generic savings/deposit estimates. Functional registry count: **109 unique calculators**. Planned catalogue remains 2,000 entries and is not counted as implemented.
+
+
+## SGRcalc 0.19.0 — Combined Phase 5–7 batch 1
+
+Added 12 calculators across Business & Management (tiered commission, ROAS, CAC/payback, funnel conversion), Mechanical Engineering (bearing L10 life, hydraulic cylinder force/speed, pneumatic free-air consumption, screw-jack torque) and Civil/Structural/Construction (masonry mortar quantities, staircase concrete, pavement layer tonnage, Rankine active earth pressure).
+
+Extended legacy category mapping and browser smoke coverage for the new parent/subcategory paths. Added reference vectors and domain/boundary tests. Functional registry count: **121 unique calculators**; planned catalogue remains 2,000.
