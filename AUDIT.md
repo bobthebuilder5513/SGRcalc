@@ -239,3 +239,12 @@ GitHub Actions completed successfully for commit `f31ed2db388e16c2c4be562cfba151
 - GitHub Pages deployment and live-site verification: passed at `https://bobthebuilder5513.github.io/SGRcalc/`.
 
 The automated checks establish implementation consistency against the included reference vectors and tested browser workflows. They do not replace independent professional review of engineering, tax, lending, accounting or other regulated calculations.
+
+
+## SGRcalc 0.22.0 — Business & Management batch 2 audit
+
+Eight calculators were added to the live registry, increasing the count from 141 to **149 unique module IDs**. The batch covers customer lifetime value and LTV:CAC; break-even and target ROAS; weighted pipeline forecast; churn/retention; average order value; revenue per employee and payroll ratio; sales target run-rate; and earned-value project performance.
+
+The new modules include deterministic reference vectors and boundary checks. Business & Management now has 20 registered modules. The active Phase 4–7 work package contains **127 registered modules**: Finance & Economics 32, Business & Management 20, Mechanical Engineering 34, Civil/Structural/Construction 41.
+
+Model boundaries: CLV is an undiscounted gross-profit approximation; break-even ROAS assumes the entered gross margin is available to cover ad spend; pipeline values are probability-weighted estimates, not booked revenue; gross retention excludes newly acquired customers; sales run-rate assumes a constant daily pace; revenue per employee requires consistent reporting periods; EVM requires an approved baseline and uses EAC = BAC/CPI under a continued-efficiency assumption. The PMI reference is recorded in the Project Management source notes. Independent business/finance review remains separate from regression testing.
