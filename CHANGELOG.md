@@ -178,3 +178,8 @@ Added eight deterministic calculators: customer lifetime value and LTV:CAC; brea
 ### 0.22.0 verification result
 
 Release-gate workflow completed successfully: JavaScript syntax passed; **243/243 calculation tests passed**; all 149 live calculators were included in the numeric-output regression check; the 16-parent/133-subcategory taxonomy and 2,000 planned records validated; Chromium browser smoke passed with no page errors; and GitHub Pages deployment/live-site verification passed at `https://bobthebuilder5513.github.io/SGRcalc/`.
+
+
+## SGRcalc 0.23.0 — Mechanical Engineering batch 2
+
+Added eight deterministic calculators: exact open-belt length/wrap; exact crossed-belt length/wrap; roller-chain even-link length; torsion-only shaft diameter sizing; hydraulic pump flow/power/torque; hydraulic motor speed/torque/power; pneumatic receiver fill time; and compressor specific power/energy. Added reference vectors, invalid-domain tests and browser coverage for Mechanical Engineering category placement. Functional registry count: **157 unique calculators**; the 2,000 planned backlog remains separate.
