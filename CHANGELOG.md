@@ -16,3 +16,12 @@
 - Mapped existing calculator disciplines into the industry taxonomy; unpopulated industries are clearly marked as catalogue areas.
 - Added the universal registry schema, taxonomy validation, catalogue tests and development roadmap.
 - Extended CI to validate the catalogue and smoke-test the new browser workflows before GitHub Pages deployment.
+
+## 0.6.0 — 2026-12-11
+
+- Renamed the product interface and metadata to SGRcalc while retaining the mechanicalc repository URL.
+- Replaced flat industry navigation with 16 parent categories and 132 nested subcategories.
+- Grouped GST, loans, economics, accounting, investment, taxation and business costing beneath the single Finance parent.
+- Added Basic Calculator and GST Calculator quick-launch cards to the first page.
+- Added a 2,000-entry uniquely identified planned calculator backlog, explicitly separate from working calculators.
+- Updated category mapping for all existing calculator groups and added taxonomy/backlog validation and browser tests.
