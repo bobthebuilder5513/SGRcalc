@@ -47,8 +47,14 @@ const { chromium } = require('playwright');
     if (await page.locator('#lg .mx-planned-row').count() !== 16) throw new Error('GST planned backlog entries are not visible.');
     await page.locator('#lsub').selectOption('Loans & EMI');
     if (!(await page.locator('#lg').innerText()).includes('Loan EMI')) throw new Error('Loan EMI is not nested under Finance.');
+    for (const tool of ['Loan amortization and interest schedule summary','Flat-rate versus reducing-balance loan comparison','Effective annual loan cost including upfront fees']) {
+      if (!(await page.locator('#lg').innerText()).includes(tool)) throw new Error(tool + ' is not nested under Finance / Loans & EMI.');
+    }
     await page.locator('#lsub').selectOption('Economics');
     if (await page.locator('#lg .mx-planned-row').count() !== 16) throw new Error('Economics planned calculators are not nested beneath Finance.');
+    for (const tool of ['Inflation and purchasing-power calculator','Price elasticity using the midpoint method','GDP deflator from nominal and real GDP']) {
+      if (!(await page.locator('#lg').innerText()).includes(tool)) throw new Error(tool + ' is not nested under Finance / Economics.');
+    }
     await page.locator('#lsub').selectOption('Investments & Returns');
     const investmentTools = await page.locator('#lg .mx-list-row').count();
     if (investmentTools < 2 || !(await page.locator('#lg').innerText()).includes('Compound interest') || !(await page.locator('#lg').innerText()).includes('Simple interest')) throw new Error('Interest calculators are not nested under Finance / Investments & Returns.');
@@ -65,8 +71,12 @@ const { chromium } = require('playwright');
 
     await page.locator('#lsub').selectOption('Business Finance & Cash Flow');
     if (!(await page.locator('#lg').innerText()).includes('Debt service coverage ratio') || !(await page.locator('#lg').innerText()).includes('Simple payback')) throw new Error('Cash-flow tools are not nested under Finance.');
+    if (!(await page.locator('#lg').innerText()).includes('Working-capital requirement from operating days')) throw new Error('Operating-days working capital tool is not nested under Finance / Business Finance & Cash Flow.');
     await page.locator('#lsub').selectOption('Accounting & Bookkeeping');
     if (!(await page.locator('#lg').innerText()).includes('Straight-line depreciation')) throw new Error('Depreciation is not nested under Finance / Accounting.');
+    if (!(await page.locator('#lg').innerText()).includes('Written-down-value depreciation estimator')) throw new Error('WDV depreciation is not nested under Finance / Accounting.');
+    await page.locator('#lsub').selectOption('Foreign Exchange & Trade Finance');
+    if (!(await page.locator('#lg').innerText()).includes('Foreign-exchange conversion after spread and fees')) throw new Error('FX conversion is not nested under Finance / Foreign Exchange & Trade Finance.');
     await page.locator('#lcat').selectOption('mathematics');
     await page.locator('#lsub').selectOption('Percentages & Ratios');
     if (!(await page.locator('#lg').innerText()).includes('Percentage change') || !(await page.locator('#lg').innerText()).includes('Simplify and scale')) throw new Error('Percentage and ratio calculators are not nested under Mathematics.');
