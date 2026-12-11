@@ -1931,16 +1931,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "rcc-retaining-wall",
-      "name": "Retaining wall stability and stem design",
-      "categoryId": "civil-structural",
-      "subcategory": "RCC & Structural Design",
+      "id": "finance-gst-and-indirect-tax-core-calculation",
+      "name": "GST & Indirect Tax — Core calculation",
+      "categoryId": "finance",
+      "subcategory": "GST & Indirect Tax",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
+      "note": "Planning entry only. Not yet a functional calculator."
     },
     {
       "id": "finance-loans-and-emi-reverse-solve",
@@ -2123,16 +2123,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "rcc-staircase-waist-slab",
-      "name": "RCC staircase waist-slab design",
-      "categoryId": "civil-structural",
-      "subcategory": "RCC & Structural Design",
+      "id": "finance-loans-and-emi-core-calculation",
+      "name": "Loans & EMI — Core calculation",
+      "categoryId": "finance",
+      "subcategory": "Loans & EMI",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
+      "note": "Planning entry only. Not yet a functional calculator."
     },
     {
       "id": "finance-banking-and-deposits-reverse-solve",
@@ -2315,16 +2315,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "rcc-shear-wall-capacity",
-      "name": "RCC shear wall axial-flexural capacity",
-      "categoryId": "civil-structural",
-      "subcategory": "RCC & Structural Design",
+      "id": "finance-economics-core-calculation",
+      "name": "Economics — Core calculation",
+      "categoryId": "finance",
+      "subcategory": "Economics",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
+      "note": "Planning entry only. Not yet a functional calculator."
     },
     {
       "id": "finance-accounting-and-bookkeeping-reverse-solve",
@@ -2507,16 +2507,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "rcc-pile-axial-capacity",
-      "name": "Pile axial capacity from soil resistance inputs",
-      "categoryId": "civil-structural",
-      "subcategory": "RCC & Structural Design",
+      "id": "finance-investments-and-returns-core-calculation",
+      "name": "Investments & Returns — Core calculation",
+      "categoryId": "finance",
+      "subcategory": "Investments & Returns",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
+      "note": "Planning entry only. Not yet a functional calculator."
     },
     {
       "id": "finance-economics-reverse-solve",
@@ -2891,16 +2891,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "finance-business-finance-and-cash-flow-core-calculation",
-      "name": "Business Finance & Cash Flow — Core calculation",
-      "categoryId": "finance",
-      "subcategory": "Business Finance & Cash Flow",
+      "id": "rcc-retaining-wall",
+      "name": "Retaining wall stability and stem design",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "finance-business-finance-and-cash-flow-reverse-solve",
@@ -3083,16 +3083,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "finance-costing-pricing-and-profit-core-calculation",
-      "name": "Costing, Pricing & Profit — Core calculation",
-      "categoryId": "finance",
-      "subcategory": "Costing, Pricing & Profit",
+      "id": "rcc-staircase-waist-slab",
+      "name": "RCC staircase waist-slab design",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "finance-costing-pricing-and-profit-reverse-solve",
@@ -3275,16 +3275,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "finance-payroll-and-compensation-core-calculation",
-      "name": "Payroll & Compensation — Core calculation",
-      "categoryId": "finance",
-      "subcategory": "Payroll & Compensation",
+      "id": "rcc-shear-wall-capacity",
+      "name": "RCC shear wall axial-flexural capacity",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "finance-payroll-and-compensation-reverse-solve",
@@ -3467,16 +3467,16 @@
       "note": "Planning entry only. Not yet a functional calculator."
     },
     {
-      "id": "finance-insurance-and-risk-core-calculation",
-      "name": "Insurance & Risk — Core calculation",
-      "categoryId": "finance",
-      "subcategory": "Insurance & Risk",
+      "id": "rcc-pile-axial-capacity",
+      "name": "Pile axial capacity from soil resistance inputs",
+      "categoryId": "civil-structural",
+      "subcategory": "RCC & Structural Design",
       "status": "planned",
       "implemented": false,
       "formula": null,
       "sources": [],
       "tests": [],
-      "note": "Planning entry only. Not yet a functional calculator."
+      "note": "Planning entry only. Not yet a functional calculator. Requires formula definition, authoritative source, independent reference cases and safety review before publication."
     },
     {
       "id": "finance-insurance-and-risk-reverse-solve",
