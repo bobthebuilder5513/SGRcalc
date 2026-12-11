@@ -33,6 +33,8 @@ const { chromium } = require('playwright');
     if (await page.locator('#lg .mx-list-row').count() < 1) throw new Error('Search within selected industry did not return gearbox tools.');
     await page.locator('#lc [data-cat=""]').click();
     await page.locator('#iq').fill('');
+    const libraryCalculatorCount = await page.locator('#lg .mx-list-row').count();
+    if (libraryCalculatorCount < 40) throw new Error('Registered calculator library is incomplete: ' + libraryCalculatorCount);
     await page.locator('#lq').fill('ball mill critical speed');
     await page.waitForSelector('#lg .mx-list-link');
     await page.locator('#lg .mx-list-link').first().click();
@@ -95,7 +97,7 @@ const { chromium } = require('playwright');
       landingPage: landing,
       visibleNavigation: navText,
       visibleIndustryCategories: visibleIndustryCount,
-      libraryCalculators: calculatorCount,
+      libraryCalculators: libraryCalculatorCount,
       calculatorWorkspace: calculatorTitle,
       liveCalculationResult: primaryResult,
       nestedResultCards: 0,
