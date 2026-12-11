@@ -204,3 +204,8 @@ Twelve calculators have been added across Business & Management, Mechanical Engi
 The new tools are registered under their parent/subcategory navigation paths and included in browser smoke coverage. Each has an embedded numerical reference case and explicit model assumptions. The bearing, cylinder, screw-jack and retaining-wall tools are screening calculations, not complete component or structural designs.
 
 Current functional registry count: **121 unique modules**. The planned 2,000-entry catalogue remains separate.
+
+
+### 0.20.0 — Taxonomy audit and guided calculations
+
+All live calculator category labels are checked against the parent/subcategory catalogue. Unknown labels no longer silently default to Mechanical Engineering. The three-phase motor-current tool is classified under Electrical & Electronics → Electrical Machines. The percentage-change tool now supports reverse calculations when only the original value and percentage, new value and percentage, or absolute difference and percentage are known. Unneeded fields are hidden to keep the form focused.
