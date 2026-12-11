@@ -383,3 +383,32 @@ test('quadratic solver handles two real, repeated and complex roots', () => {
   assert.equal(complex.out[2][1],1);
   assert.throws(()=>m.run({a:0,b:2,c:1}),/must not be zero/);
 });
+
+
+test('descriptive statistics returns mean, median and both standard deviations', () => {
+  const m=M.find(x=>x.id==='descriptive-statistics');
+  const r=m.run({x1:2,x2:4,x3:4,x4:4,x5:5});
+  assert.equal(r.out[1][1],3.8);
+  assert.equal(r.out[2][1],4);
+  assert.ok(Math.abs(r.out[6][1]-Math.sqrt(.96))<1e-10);
+  assert.ok(Math.abs(r.out[7][1]-Math.sqrt(1.2))<1e-10);
+});
+test('independent-event probability calculates intersection, union and neither', () => {
+  const m=M.find(x=>x.id==='independent-probability');
+  const r=m.run({pA:40,pB:50});
+  assert.equal(r.out[0][1],20);
+  assert.equal(r.out[1][1],70);
+  assert.equal(r.out[2][1],30);
+});
+test('permutations and combinations enforce selection domain', () => {
+  const m=M.find(x=>x.id==='permutations-combinations');
+  const r=m.run({n:5,r:2});
+  assert.equal(r.out[0][1],20);
+  assert.equal(r.out[1][1],10);
+  assert.throws(()=>m.run({n:5,r:6}),/cannot exceed/);
+});
+test('z-score standardizes an observation and rejects zero deviation', () => {
+  const m=M.find(x=>x.id==='z-score');
+  assert.equal(m.run({x:85,mean:70,sd:10}).out[0][1],1.5);
+  assert.throws(()=>m.run({x:85,mean:70,sd:0}),/greater than zero/);
+});
