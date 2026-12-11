@@ -4,7 +4,8 @@
   "private": true,
   "description": "A browser-based scientific and engineering calculator.",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "catalog:check": "node src/catalog/validate.js"
   },
   "engines": {
     "node": ">=20"
