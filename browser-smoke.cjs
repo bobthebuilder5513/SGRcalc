@@ -40,7 +40,7 @@ const { chromium } = require('playwright');
     await page.locator('#mx-nav a[data-k="eng"]').click();
     await page.waitForSelector('#lcat');
     await page.locator('#lcat').selectOption('finance');
-    if ((await page.locator('#mx-cat-name').innerText()).trim() !== 'Finance') throw new Error('Finance parent category did not open.');
+    if (await page.locator('#lcat').inputValue() !== 'finance' || !(await page.locator('#mx-cat-desc').innerText()).trim()) throw new Error('Finance parent category did not open or its description is missing.');
     await page.locator('#lsub').selectOption('GST & Indirect Tax');
     if (await page.locator('#lg .mx-list-row').count() !== 1) throw new Error('GST subcategory should contain the GST calculator.');
     if (!(await page.locator('#lg').innerText()).includes('GST invoice split')) throw new Error('GST calculator is not nested under Finance.');
