@@ -54,7 +54,7 @@ Phase 7 combines Civil & Structural Engineering with Construction & Architecture
 
 ## Current verified repository baseline
 
-- Registered deterministic calculator modules in `index.html`: **101 unique IDs**.
+- Registered deterministic calculator modules in `index.html`: **109 unique IDs**.
 - Main categories: **16**.
 - Subcategories: **133**.
 - Planned backlog: **2,000 unique entries**.
@@ -68,11 +68,11 @@ The 101 functional modules are spread across mechanical, civil/structural, const
 
 - **Phase 1 — Platform foundation:** baseline complete.
 - **Phase 2 — Catalogue and platform capabilities:** baseline complete; ongoing reconciliation and quality improvements.
-- **Phase 3 — Mathematics:** partially implemented.
-- **Phase 4 — Finance & Economics:** partially implemented; active workstream.
-- **Phase 5 — Business & Management:** partially implemented; active workstream.
-- **Phase 6 — Mechanical Engineering:** partially implemented; active workstream.
-- **Phase 7 — Civil, Structural, Construction & Architecture:** partially implemented; active workstream.
+- **Phase 3 — Mathematics:** partially implemented (12 registered modules).
+- **Phase 4 — Finance & Economics:** partially implemented (20 registered modules); active workstream.
+- **Phase 5 — Business & Management:** partially implemented (8 registered modules); active workstream.
+- **Phase 6 — Mechanical Engineering:** partially implemented (23 registered modules); active workstream.
+- **Phase 7 — Civil, Structural, Construction & Architecture:** partially implemented (37 registered modules); active workstream.
 - **Phases 8–12:** planned.
 
 The current combined development package is **Phases 4–7**, as requested. The earlier civil-only Phase 1–4 tracker was a separate implementation subtrack and must not replace this master roadmap. Phase 3 remains tracked as partially complete and must not be reported complete.
@@ -117,3 +117,20 @@ For engineering calculators, distinguish preliminary estimates from complete cod
 - Distinguish exact arithmetic from empirical estimates and simplified models.
 - Record units, assumptions, valid domains, limitations, source editions and dates.
 - Vendor-specific equipment performance requires user-supplied or traceable manufacturer data; generic equations do not replace vendor curves or site testwork.
+
+
+## Phase 4 delivery record — Finance batch 1
+
+Eight calculators are now registered with formula metadata, inputs, assumptions, limitations and reference vectors:
+- Effective annual rate (nominal-to-effective compounding).
+- Real return after inflation (exact Fisher relation).
+- Fixed-deposit maturity estimate.
+- Monthly savings required for a target amount.
+- Maximum loan principal from an EMI budget.
+- One-time principal prepayment impact.
+- Extra monthly payment loan payoff comparison.
+- Five-year discounted payback.
+
+The new loan amortization comparisons assume a constant nominal annual rate, monthly compounding, end-of-month payments and unchanged EMI. They exclude lender fees, penalties, rate resets and contract-specific allocation rules. The FD and savings calculators are generic mathematical estimates, not bank-product quotes or tax calculations.
+
+At this checkpoint, the registry has 109 unique modules: Phase 3 Mathematics 12; Phase 4 Finance & Economics 20; Phase 5 Business & Management 8; Phase 6 Mechanical Engineering 23; Phase 7 Civil/Structural/Construction 37; other registered categories 8. These are registry counts, not a declaration that the phases are complete or professionally verified.
