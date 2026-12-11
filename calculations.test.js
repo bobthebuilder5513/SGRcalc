@@ -524,6 +524,7 @@ test('Phases 5–7 batch: business, mechanical and civil tools validate domains'
  assert.throws(()=>masonry.run({area:10,wallT:100,blockL:400,blockH:200,blockT:300,joint:10,waste:5,cement:1,sand:6}),/Block volume exceeds/i);
  const stairs=M.find(x=>x.id==='staircase-concrete-volume');
  assert.equal(stairs.run({rise:3,riser:.2,tread:.3,width:1.2,waist:.15}).out[0][1],15);
+ assert.equal(stairs.run({rise:3,riser:.2,tread:.3,width:1.2,waist:.15}).out[1][1],14);
  const road=M.find(x=>x.id==='road-pavement-layer-quantity');
  assert.throws(()=>road.run({length:100,width:7,thickness:.15,density:2.4,waste:-1}),/wastage cannot be negative/i);
  const retaining=M.find(x=>x.id==='retaining-wall-active-pressure');
