@@ -295,3 +295,29 @@ test('liquidity ratios calculate current and quick ratio and reject impossible i
   assert.throws(()=>m.run({assets:100,inventory:120,liabilities:50}),/cannot exceed/);
   assert.throws(()=>m.run({assets:100,inventory:20,liabilities:0}),/greater than zero/);
 });
+
+
+test('cash conversion cycle combines inventory, receivable and payable days', () => {
+  const m=M.find(x=>x.id==='cash-conversion-cycle');
+  assert.equal(m.run({dio:45,dso:30,dpo:40}).out[0][1],35);
+  assert.equal(m.run({dio:20,dso:10,dpo:40}).out[0][1],-10);
+});
+test('receivable days uses credit sales and period length', () => {
+  const m=M.find(x=>x.id==='receivable-days');
+  assert.ok(Math.abs(m.run({ar:200000,sales:2400000,days:365}).out[0][1]-30.4166666667)<1e-8);
+  assert.throws(()=>m.run({ar:200000,sales:0,days:365}),/greater than zero/);
+});
+test('DSCR uses same-period CFADS and scheduled principal plus interest', () => {
+  const m=M.find(x=>x.id==='dscr');
+  const r=m.run({cfads:1500000,principal:900000,interest:300000});
+  assert.equal(r.out[0][1],1.25);
+  assert.equal(r.out[2][1],300000);
+  assert.throws(()=>m.run({cfads:100,principal:0,interest:0}),/greater than zero/);
+});
+test('debt-to-equity and debt ratio disclose the capital structure basis', () => {
+  const m=M.find(x=>x.id==='debt-equity');
+  const r=m.run({debt:600000,equity:400000});
+  assert.equal(r.out[0][1],1.5);
+  assert.equal(r.out[1][1],60);
+  assert.throws(()=>m.run({debt:600000,equity:0}),/greater than zero/);
+});
