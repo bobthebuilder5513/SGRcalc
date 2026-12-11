@@ -91,8 +91,18 @@ const { chromium } = require('playwright');
     if (!(await page.locator('#lg').innerText()).includes('Cash conversion cycle') || !(await page.locator('#lg').innerText()).includes('Inventory turnover')) throw new Error('Working-capital calculators are not nested under Business & Management.');
     await page.locator('#lsub').selectOption('Sales & Revenue');
     if (!(await page.locator('#lg').innerText()).includes('Sales target attainment') || !(await page.locator('#lg').innerText()).includes('Tiered sales commission')) throw new Error('Sales performance and commission are not nested under Business & Management.');
+    for (const tool of ['Weighted sales pipeline and expected revenue forecast','Average order value, units per order and revenue per unit','Sales target attainment, daily run rate and required pace']) {
+      if (!(await page.locator('#lg').innerText()).includes(tool)) throw new Error(tool + ' is not nested under Business & Management / Sales & Revenue.');
+    }
     await page.locator('#lsub').selectOption('Marketing Metrics');
     if (!(await page.locator('#lg').innerText()).includes('Marketing ROAS') || !(await page.locator('#lg').innerText()).includes('Customer acquisition cost')) throw new Error('Marketing performance calculators are not nested under Business & Management.');
+    for (const tool of ['Customer lifetime value (gross profit) and LTV:CAC','Break-even ROAS and target-profit advertising return','Customer churn, retention and net customer growth']) {
+      if (!(await page.locator('#lg').innerText()).includes(tool)) throw new Error(tool + ' is not nested under Business & Management / Marketing Metrics.');
+    }
+    await page.locator('#lsub').selectOption('Operations & Productivity');
+    if (!(await page.locator('#lg').innerText()).includes('Revenue per employee and payroll-to-revenue ratio')) throw new Error('Revenue per employee is not nested under Business & Management / Operations & Productivity.');
+    await page.locator('#lsub').selectOption('Project Management');
+    if (!(await page.locator('#lg').innerText()).includes('Earned value project performance and cost forecast')) throw new Error('Earned value management is not nested under Business & Management / Project Management.');
     await page.locator('#lsub').selectOption('Procurement & Vendor Analysis');
     if (!(await page.locator('#lg').innerText()).includes('Compare supplier quotes')) throw new Error('Supplier landed-cost comparison is not nested under Business & Management.');
     await page.locator('#lcat').selectOption('construction-architecture');
