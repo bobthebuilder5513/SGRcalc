@@ -210,3 +210,8 @@ Eight quantity tools added: beam, column and slab formwork; plaster mortar mater
 ## Registry count — 0.24.0
 
 The live registry contains **165 unique module IDs**: 157 at the 0.23.0 checkpoint plus eight Civil & Construction additions. The automated harness asserts the exact registry size and checks finite numeric outputs for all registered reference cases.
+
+
+## 0.24.0 release-gate verification
+
+The 0.24.0 checkpoint passed **265/265 calculation tests**, all 165 registered module reference-output checks, JavaScript syntax, taxonomy/backlog validation, Chromium browser smoke tests with no page errors, and GitHub Pages live-site verification. The 2,000 planned catalogue records remain separate from the 165 functional modules.
