@@ -41,7 +41,9 @@ const LEGACY_CATEGORY_MAP=Object.freeze({
  'Percentages & Ratios':['mathematics','Percentages & Ratios'],
  'Statistics & Probability':['mathematics','Statistics & Probability'],
  Algebra:['mathematics','Algebra'],
- 'Geometry & Mensuration':['mathematics','Geometry & Mensuration']
+ 'Geometry & Mensuration':['mathematics','Geometry & Mensuration'],
+ 'Sales & Revenue':['business-management','Sales & Revenue'],
+ 'Procurement & Vendor Analysis':['business-management','Procurement & Vendor Analysis']
 });
 const mainCategoryOf=m=>(LEGACY_CATEGORY_MAP[m.cat]||['mechanical-engineering','Machine Design'])[0];
 const subcategoryOf=m=>(LEGACY_CATEGORY_MAP[m.cat]||['mechanical-engineering','Machine Design'])[1];
