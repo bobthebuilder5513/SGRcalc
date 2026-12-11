@@ -279,3 +279,16 @@ Eight calculators were added, increasing the registry from 157 to **165 unique m
 All tools use user-entered geometry, mix factors, coverage rates, soil compaction reduction, rainfall and runoff coefficient. The quantities exclude project-specific construction methods, supports, irregular geometry, soil test results, paint manufacturer variation, water quality and local approvals. They are quantity estimates only, not code-compliant structural or geotechnical designs.
 
 Civil/Structural/Construction now has **49 registered modules**. The active Phase 4–7 work package contains **143 registered modules**: Finance & Economics 32, Business & Management 20, Mechanical Engineering 42, and Civil/Structural/Construction 49. Independent site and engineering validation remains required for project use.
+
+
+## 0.24.0 release-gate verification — 11 December 2026
+
+GitHub Actions completed successfully for the current 0.24.0 repository checkpoint:
+
+- JavaScript syntax checks: passed.
+- Calculation regression suite: **265 passed, 0 failed**. All 165 registered calculators were loaded and checked for finite numeric reference outputs.
+- Parent/child taxonomy and all 2,000 planned backlog records: passed.
+- Chromium browser smoke tests: passed; no page errors were reported. The new Civil & Construction calculators were verified in their intended subcategories.
+- GitHub Pages deployment and live-site verification: passed at `https://bobthebuilder5513.github.io/SGRcalc/`.
+
+Automated reference cases and browser tests are software regression controls. They do not replace site measurements, professional structural/geotechnical design, manufacturer data or local statutory review.
