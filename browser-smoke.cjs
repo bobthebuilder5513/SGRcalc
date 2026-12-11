@@ -52,7 +52,7 @@ const { chromium } = require('playwright');
     await page.locator('#mx-subcategories [data-subcat="Investments & Returns"]').click();
     const investmentTools = await page.locator('#lg .mx-list-row').count();
     if (investmentTools < 2 || !(await page.locator('#lg').innerText()).includes('Compound interest') || !(await page.locator('#lg').innerText()).includes('Simple interest')) throw new Error('Interest calculators are not nested under Finance / Investments & Returns.');
-    await page.locator('#lg a[href="#/tool/simple-interest"]').click();
+    await page.locator('#lg a.mx-list-link[href="#/tool/simple-interest"]').click();
     await page.waitForSelector('#rr');
     await page.locator('#f_P').fill('1000');
     await page.locator('#f_r').fill('10');
