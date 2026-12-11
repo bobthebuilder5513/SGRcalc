@@ -78,3 +78,11 @@ AUDIT.md                           Current audit findings and open work
 SECURITY.md                        Security notes
 .github/workflows/deploy.yml       Test and GitHub Pages deployment
 ```
+
+## Universal Calculator Ecosystem
+
+The application now includes a searchable taxonomy of **50 industries and 250 subcategories**. The home screen lets users search and open an industry; the Industries & Tools library supports three distinct filters: global calculator search, industry/subcategory search, and search within the selected industry. Existing working calculators are mapped into their relevant industries. Industries without a published calculator remain visible as catalogue areas and are not counted as implemented tools.
+
+The taxonomy lives in `src/catalog/industries.json`. The registry contract in `src/catalog/registry.schema.json` requires explicit inputs, outputs, formula assumptions, independent tests, source records and limitations. Calculator lifecycle states are `planned`, `in-development`, `implemented`, `tested`, `verified` and `published`.
+
+Run `npm test` for the existing calculation regression suite and catalogue contract tests. Run `npm run catalog:check` to validate the 50-industry taxonomy. The 2,000+ calculator target remains a development objective; it is not the current implemented count. New tools must pass the documented formula, source, edge-case and independent-reference gates before publication.
