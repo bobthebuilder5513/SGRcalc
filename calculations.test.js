@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 157, 'the complete registry must include all 157 live calculators');
+  assert.equal(M.length, 165, 'the complete registry must include all 165 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -660,4 +660,41 @@ test('Mechanical batch 2: pneumatic receiver filling and compressor specific pow
  assert.ok(Math.abs(compressor.run({power:22,fad:3.5}).out[0][1]-22/3.5)<1e-10);
  assert.ok(Math.abs(compressor.run({power:22,fad:3.5}).out[1][1]-22/(3.5*60))<1e-10);
  assert.throws(()=>compressor.run({power:22,fad:0}),/greater than zero/);
+});
+
+
+test('Civil batch 2: beam, column and slab formwork quantities',()=>{
+ const beam=M.find(x=>x.id==='beam-formwork-area');
+ assert.equal(beam.run({b:.3,h:.6,L:5}).out[2][1],7.5);
+ assert.throws(()=>beam.run({b:0,h:.6,L:5}),/must be greater than zero/);
+ const column=M.find(x=>x.id==='column-formwork-area');
+ assert.ok(Math.abs(column.run({b:.4,d:.4,H:3}).out[1][1]-4.8)<1e-10);
+ assert.throws(()=>column.run({b:.4,d:.4,H:0}),/must be greater than zero/);
+ const slab=M.find(x=>x.id==='slab-formwork-area');
+ assert.ok(Math.abs(slab.run({L:5,W:4,t:.15,edge:12}).out[2][1]-21.8)<1e-10);
+ assert.throws(()=>slab.run({L:5,W:4,t:.15,edge:-1}),/cannot be negative/);
+});
+test('Civil batch 2: plaster mortar and paint procurement estimates',()=>{
+ const plaster=M.find(x=>x.id==='plaster-mortar-materials');
+ assert.ok(Math.abs(plaster.run({area:100,t:12,c:1,s:4,dry:1.33,waste:5,density:1440,bag:50}).out[5][1]-9.652608)<1e-8);
+ assert.throws(()=>plaster.run({area:100,t:12,c:1,s:4,dry:1.33,waste:101,density:1440,bag:50}),/wastage must be/);
+ const paint=M.find(x=>x.id==='paint-quantity-coats');
+ assert.equal(paint.run({area:100,coats:2,coverage:10,waste:10,tin:20}).out[1][1],22);
+ assert.equal(paint.run({area:100,coats:2,coverage:10,waste:10,tin:20}).out[2][1],2);
+ assert.throws(()=>paint.run({area:100,coats:2,coverage:0,waste:10,tin:20}),/coverage.*positive/);
+});
+test('Civil batch 2: excavation, backfill and rainwater yield/storage',()=>{
+ const excavation=M.find(x=>x.id==='excavation-sloped-sides-volume');
+ assert.equal(excavation.run({top:1.2,bottom:.8,depth:1.5,length:20}).out[1][1],30);
+ assert.throws(()=>excavation.run({top:.7,bottom:.8,depth:1.5,length:20}),/top width/);
+ const backfill=M.find(x=>x.id==='backfill-loose-volume');
+ assert.equal(backfill.run({compacted:50,reduction:20,waste:5}).out[1][1],65.625);
+ assert.throws(()=>backfill.run({compacted:50,reduction:100,waste:5}),/less than 100%/);
+ const rain=M.find(x=>x.id==='rainwater-harvesting-yield-storage');
+ const r=rain.run({area:200,rain:800,runoff:80,tank:20,daily:500,days:30});
+ assert.equal(r.out[0][1],128);
+ assert.equal(r.out[2][1],20);
+ assert.equal(r.out[3][1],108);
+ assert.equal(r.out[4][1],0);
+ assert.throws(()=>rain.run({area:200,rain:800,runoff:101,tank:20,daily:500,days:30}),/0–100%/);
 });
