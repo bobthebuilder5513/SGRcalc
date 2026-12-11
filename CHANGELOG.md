@@ -158,3 +158,8 @@ Extended legacy category mapping and browser smoke coverage for the new parent/s
 ## SGRcalc 0.21.0 — Finance & Economics batch 2
 
 Added nine deterministic calculators: loan amortization summary; flat-rate versus reducing-balance loan comparison; fee-inclusive effective annual borrowing cost; CPI inflation and purchasing-power adjustment; midpoint price elasticity; GDP deflator; working-capital requirement from operating days; written-down-value depreciation; and FX conversion after spread and fees. Added reference vectors, boundary and invalid-input tests, and Finance taxonomy mappings for Economics and Foreign Exchange & Trade Finance. Functional registry count: **141 unique calculators**; the 2,000 planned entries remain separate. Registry reconciliation found 11 foundational modules declared directly in the initial M array that were omitted from the earlier addM-only count; the full test harness now covers all registered modules.
+
+
+### Repository URL alignment
+
+The GitHub repository was renamed to `bobthebuilder5513/SGRcalc`; the published Pages site is now `https://bobthebuilder5513.github.io/SGRcalc/`. The product name, repository name, schema reference and current documentation now use the same project identity.
