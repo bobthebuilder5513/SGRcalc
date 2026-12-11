@@ -95,3 +95,13 @@ Reference basis: standard corporate-finance and time-value-of-money methods; val
 - **Liquidity ratios:** current ratio = \`Current assets / Current liabilities\`; quick ratio = \`(Current assets − Inventory) / Current liabilities\`; working capital = \`Current assets − Current liabilities\`. The quick ratio excludes inventory only in this simplified calculation.
 
 Reference basis: OpenStax Principles of Accounting volumes 1 and 2 for depreciation, inventory and liquidity-ratio concepts; conventional corporate-finance payback definition. Tool outputs are analytical ratios, not a substitute for accounting policy or statutory reporting.
+
+
+## Cash-flow and leverage batch — SGRcalc 0.9.1
+
+- **Cash conversion cycle:** \`Days inventory outstanding + Days sales outstanding − Days payable outstanding\`. All three day metrics must be calculated on a consistent basis.
+- **Receivables collection days:** \`Average accounts receivable / Net credit sales × Days in period\`. Uses net credit sales, not total sales where cash sales are material.
+- **DSCR:** \`CFADS / (Scheduled principal repayment + Interest)\`. CFADS and debt service must cover the same period. Lender covenants may impose thresholds above 1.0.
+- **Debt-to-equity:** \`Interest-bearing debt / Shareholders equity\`. The companion debt ratio is defined here as debt / (debt + equity), not total liabilities / total assets.
+
+These are management-analysis ratios. The definition of debt, CFADS and reporting period must be aligned with the lender's loan agreement and the entity's accounting policies.
