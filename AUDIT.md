@@ -66,23 +66,6 @@ The dimensional quantity engine performs intermediate-operation checks when expr
 The root solver is numerical and depends on the selected interval, sampling density and function behavior; it can miss narrow roots or roots around discontinuities. The graph view skips points where a calculation is outside its valid domain. Engineering Studio workflows are starting templates, not complete equipment design packages. No feature in this release constitutes professional engineering certification or code approval.
 
 
-## Universal industry catalogue and category search — December 2026
-
-- Added a source-controlled taxonomy of 50 industries and 250 subcategories in `src/catalog/industries.json`.
-- Reworked the home screen into a searchable industry browser. Search covers industry names and subcategory names.
-- Added an Industries & Tools library with separate global calculator search, industry/subcategory search, and a search field scoped to the selected industry.
-- Mapped the current Motors, Gearbox, Bearings, Airflow, Pumps, GST, Finance and Costing calculator groups into their closest industry categories. Unpopulated industries remain visible as catalogue areas and are not presented as working calculators.
-- Added a registry JSON Schema, taxonomy validator, five catalogue contract tests, and a development roadmap. The Pages workflow now runs syntax checks, the existing calculation tests, catalogue validation and Playwright browser smoke tests before deployment.
-
-### Verified in CI
-
-The successful GitHub Actions run for commit `3dd08fdc543302dc34d0e8720c9c880c54269717` passed JavaScript syntax checks, the calculation test suite, the 50-industry catalogue validator, browser smoke tests, Pages deployment and deployed-site verification.
-
-### Remaining universal-platform work
-
-The taxonomy is not a 2,000-calculator implementation. The existing 46 deterministic calculators remain the current registered calculation library. The next substantial engineering work is to migrate those existing modules into the versioned universal registry, complete source/assumption/domain audits, and add genuinely implemented calculators in tested batches. The 2,000+ objective remains open; no placeholder calculator count is claimed.
-
-
 ## SGRcalc 0.6.0 — parent categories and 2,000-entry programme
 
 - Product-facing name changed to SGRcalc. The repository slug remains `mechanicalc` to preserve existing GitHub Pages and repository URLs.
