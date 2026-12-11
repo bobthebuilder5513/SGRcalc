@@ -95,7 +95,7 @@ Six deterministic calculators have been added to the functional registry:
 
 Each module includes declared units, domain checks, calculation steps, assumptions, limitations and a numerical regression reference case. The category browser maps these tools into the Civil & Structural Engineering parent category. The footing tool reports applied average pressure only; it does not determine soil capacity or certify a foundation. The hydrology tools are preliminary screening calculations and require project-specific design rainfall, catchment data, roughness selection and applicable authority criteria.
 
-Current functional registry count: **121**. The 2,000-record backlog remains a separate planned catalogue and is not counted as working tools.
+Historical release checkpoint — functional registry count: **121**. The 2,000-record backlog remains a separate planned catalogue and is not counted as working tools.
 
 ## Master 12-phase development tracker
 
@@ -158,7 +158,7 @@ Nine preliminary structural calculators have been added:
 
 These tools are deliberately scoped. Beam/slab flexure uses a singly reinforced rectangular-section model and user-entered neutral-axis limit ratio. Beam shear requires user-entered concrete shear strength and maximum permissible shear stress. Column capacity is only the simplified short tied, concentric axial expression. Footing sizing is only a preliminary service-pressure area estimate. None of these outputs is a complete code-compliant structural design or a substitute for load-path analysis, serviceability, detailing, ductile design, geotechnical checks or qualified engineer approval.
 
-Reference vectors are embedded in the registry and are executed by the application's regression harness. Browser smoke automation is included in the release gate; independent structural-engineering review remains outstanding. Current functional registry count: **121**; planned backlog remains separate.
+Reference vectors are embedded in the registry and are executed by the application's regression harness. Browser smoke automation is included in the release gate; independent structural-engineering review remains outstanding. Historical release checkpoint — functional registry count: **121**; planned backlog remains separate.
 
 
 ### SGRcalc 0.18.0 — Finance & Economics batch 1
@@ -176,7 +176,7 @@ Eight deterministic finance calculators have been added to the registry:
 
 The loan tools use a transparent fixed-rate, monthly-compounding model. Deposit and savings tools are mathematical estimates, not bank-product quotations. The discounted payback tool reports -1 when the investment is not recovered within its five-year horizon. All eight modules include embedded reference vectors; boundary and invalid-input tests cover the new finance batch.
 
-Current functional registry count: **121 unique modules**. The 2,000 planned backlog remains separate.
+Historical release checkpoint — functional registry count: **121 unique modules**. The 2,000 planned backlog remains separate.
 
 
 ### SGRcalc 0.19.0 — Combined Phase 5–7 batch 1
@@ -203,7 +203,7 @@ Twelve calculators have been added across Business & Management, Mechanical Engi
 
 The new tools are registered under their parent/subcategory navigation paths and included in browser smoke coverage. Each has an embedded numerical reference case and explicit model assumptions. The bearing, cylinder, screw-jack and retaining-wall tools are screening calculations, not complete component or structural designs.
 
-Current functional registry count: **121 unique modules**. The planned 2,000-entry catalogue remains separate.
+Historical release checkpoint — functional registry count: **121 unique modules**. The planned 2,000-entry catalogue remains separate.
 
 
 ### 0.20.0 — Taxonomy audit and guided calculations
