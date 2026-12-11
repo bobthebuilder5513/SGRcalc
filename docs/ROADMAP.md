@@ -60,9 +60,9 @@ Phase 7 combines Civil & Structural Engineering with Construction & Architecture
 - Planned backlog: **2,000 unique entries**.
 - Every subcategory must have at least 15 planned entries.
 - Current release version: **0.17.0**.
-- The last deployment attempt failed because the backlog covered 132 subcategories while the taxonomy contained 133. The backlog has now been reconciled by moving 15 planned entries into Civil & Structural Engineering → RCC & Structural Design without increasing the 2,000-entry total. The corrected test run must pass before deployment is considered successful.
+- The last deployment attempt failed because the backlog covered 132 subcategories while the taxonomy contained 133. The backlog has now been reconciled by moving 15 planned entries into Civil & Structural Engineering → RCC & Structural Design without increasing the 2,000-entry total. The subsequent corrected run passed calculation tests, catalogue validation and browser smoke tests; the current release deployment is being rechecked after the Phase 4 additions.
 
-The 101 functional modules are spread across mechanical, civil/structural, construction, manufacturing, process, finance, business and mathematics topics. A category count is not the same as a completed phase: each phase target requires formula scope, inputs, units, assumptions, reference cases, edge tests, source records and documentation.
+The 109 functional modules are spread across mechanical, civil/structural, construction, manufacturing, process, finance, business and mathematics topics. A category count is not the same as a completed phase: each phase target requires formula scope, inputs, units, assumptions, reference cases, edge tests, source records and documentation.
 
 ## Phase status
 
@@ -133,4 +133,4 @@ Eight calculators are now registered with formula metadata, inputs, assumptions,
 
 The new loan amortization comparisons assume a constant nominal annual rate, monthly compounding, end-of-month payments and unchanged EMI. They exclude lender fees, penalties, rate resets and contract-specific allocation rules. The FD and savings calculators are generic mathematical estimates, not bank-product quotes or tax calculations.
 
-At this checkpoint, the registry has 109 unique modules: Phase 3 Mathematics 12; Phase 4 Finance & Economics 20; Phase 5 Business & Management 8; Phase 6 Mechanical Engineering 23; Phase 7 Civil/Structural/Construction 37; other registered categories 8. These are registry counts, not a declaration that the phases are complete or professionally verified.
+At this checkpoint, the registry has 109 unique modules: Phase 3 Mathematics 12; Phase 4 Finance & Economics 20; Phase 5 Business & Management 8; Phase 6 Mechanical Engineering 23; Phase 7 Civil/Structural/Construction 37; other registered categories 9. These are registry counts, not a declaration that the phases are complete or professionally verified.
