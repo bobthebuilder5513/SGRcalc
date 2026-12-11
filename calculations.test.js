@@ -352,3 +352,34 @@ test('arithmetic sequence returns correct nth term and finite sum', () => {
   assert.equal(m.run({a:10,d:-2,n:5}).out[1][1],30);
   assert.throws(()=>m.run({a:1,d:1,n:0}),/positive integer/);
 });
+
+
+test('circle geometry returns circumference and area with consistent units', () => {
+  const m=M.find(x=>x.id==='circle-geometry');
+  const r=m.run({r:10});
+  assert.ok(Math.abs(r.out[1][1]-62.8318530718)<1e-9);
+  assert.ok(Math.abs(r.out[2][1]-314.159265359)<1e-9);
+  assert.throws(()=>m.run({r:0}),/greater than zero/);
+});
+test('Heron triangle area validates triangle inequality', () => {
+  const m=M.find(x=>x.id==='triangle-heron');
+  assert.equal(m.run({a:3,b:4,c:5}).out[0][1],6);
+  assert.throws(()=>m.run({a:1,b:2,c:3}),/valid triangle/);
+});
+test('Pythagorean calculator returns hypotenuse and angles', () => {
+  const m=M.find(x=>x.id==='pythagorean');
+  const r=m.run({a:3,b:4});
+  assert.equal(r.out[0][1],5);
+  assert.ok(Math.abs(r.out[2][1]-53.1301023542)<1e-8);
+});
+test('quadratic solver handles two real, repeated and complex roots', () => {
+  const m=M.find(x=>x.id==='quadratic-roots');
+  const real=m.run({a:1,b:-5,c:6});
+  assert.equal(real.out[1][1],2);
+  assert.equal(real.out[2][1],3);
+  assert.equal(m.run({a:1,b:2,c:1}).out[3][1],0);
+  const complex=m.run({a:1,b:0,c:1});
+  assert.equal(complex.out[3][1],-1);
+  assert.equal(complex.out[2][1],1);
+  assert.throws(()=>m.run({a:0,b:2,c:1}),/must not be zero/);
+});
