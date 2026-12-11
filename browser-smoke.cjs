@@ -10,27 +10,37 @@ const { chromium } = require('playwright');
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
     await page.waitForSelector('#mx-app');
     const landing = (await page.locator('#main h1').innerText()).trim();
-    if (landing !== 'Universal Calculator Ecosystem') throw new Error('Universal industry catalogue is not the landing page.');
+    if (landing !== 'SGRcalc') throw new Error('SGRcalc is not the landing page.');
     const navText = (await page.locator('#mx-nav').innerText()).replace(/\\s+/g, ' ');
-    for (const item of ['All Calculators', 'Industries & Tools', 'Calculator', 'Equation Solver', 'Compare & Graph', 'Engineering Studio', 'Unit Converter', 'Formula Builder', 'History']) {
+    for (const item of ['Home', 'Categories', 'Basic Calculator', 'Equation Solver', 'Compare & Graph', 'Engineering Studio', 'Unit Converter', 'Formula Builder', 'History']) {
       if (!navText.includes(item)) throw new Error('Navigation item is hidden: ' + item);
     }
 
+    await page.locator('[data-go-basic]').click();
+    await page.waitForSelector('#ex');
+    if (!location.hash.includes('/calc')) throw new Error('Basic Calculator shortcut did not open the calculator.');
+    await page.locator('#mx-nav a[data-k="home"]').click();
+    await page.locator('[data-go-gst]').click();
+    await page.waitForSelector('#rr');
+    if (!(await page.locator('#main').innerText()).includes('GST invoice split')) throw new Error('GST quick calculator did not open.');
+    await page.locator('#mx-nav a[data-k="home"]').click();
+
     await page.waitForSelector('#mx-industry-grid .mx-industry-card');
-    const visibleIndustryCount = await page.locator('#mx-industry-grid .mx-industry-card').count();
-    if (visibleIndustryCount !== 50) throw new Error('Industry catalogue is incomplete: ' + visibleIndustryCount);
-    await page.locator('#mx-industry-home-q').fill('civil');
-    if (await page.locator('#mx-industry-grid .mx-industry-card:not([hidden])').count() < 1) throw new Error('Home industry search did not return a category.');
+    const visibleMainCategoryCount = await page.locator('#mx-industry-grid .mx-industry-card').count();
+    if (visibleMainCategoryCount !== 16) throw new Error('Main category catalogue is incomplete: ' + visibleMainCategoryCount);
+    await page.locator('#mx-industry-home-q').fill('GST');
+    if (await page.locator('#mx-industry-grid .mx-industry-card:not([hidden])').count() !== 1) throw new Error('Home search should locate Finance from GST subcategory.');
+    if (!(await page.locator('#mx-industry-grid').innerText()).includes('Finance')) throw new Error('GST search did not resolve to Finance.');
     await page.locator('#mx-industry-home-q').fill('');
     await page.locator('#mx-nav a[data-k="eng"]').click();
-    await page.waitForSelector('#lc [data-cat="Mechanical Engineering"]');
-    await page.locator('#iq').fill('mechanical');
-    const matchingIndustries = await page.locator('#lc [data-cat]:not([data-cat=""])').count();
-    if (matchingIndustries !== 1) throw new Error('Industry search should isolate Mechanical Engineering: ' + matchingIndustries);
-    await page.locator('#lc [data-cat="Mechanical Engineering"]').click();
-    if ((await page.locator('#mx-cat-name').innerText()).trim() !== 'Mechanical Engineering') throw new Error('Selected industry context did not update.');
-    await page.locator('#lcq').fill('gearbox');
-    if (await page.locator('#lg .mx-list-row').count() < 1) throw new Error('Search within selected industry did not return gearbox tools.');
+    await page.waitForSelector('#lc [data-cat="finance"]');
+    await page.locator('#lc [data-cat="finance"]').click();
+    if ((await page.locator('#mx-cat-name').innerText()).trim() !== 'Finance') throw new Error('Finance parent category did not open.');
+    await page.locator('#mx-subcategories [data-subcat="GST & Indirect Tax"]').click();
+    if (await page.locator('#lg .mx-list-row').count() !== 1) throw new Error('GST subcategory should contain the GST calculator.');
+    if (!(await page.locator('#lg').innerText()).includes('GST invoice split')) throw new Error('GST calculator is not nested under Finance.');
+    await page.locator('#mx-subcategories [data-subcat="Loans & EMI"]').click();
+    if (!(await page.locator('#lg').innerText()).includes('Loan EMI')) throw new Error('Loan EMI is not nested under Finance.');
     await page.locator('#lc [data-cat=""]').click();
     await page.locator('#iq').fill('');
     const libraryCalculatorCount = await page.locator('#lg .mx-list-row').count();
@@ -94,9 +104,9 @@ const { chromium } = require('playwright');
     if (pageErrors.length) throw new Error('Browser errors: ' + pageErrors.join(' | '));
     console.log(JSON.stringify({
       result: 'PASS',
-      landingPage: landing,
+      landingPage: landing,\n      homepageQuickCalculators: ['Basic Calculator','GST Calculator'],\n      financeHierarchy: ['GST & Indirect Tax','Loans & EMI'],
       visibleNavigation: navText,
-      visibleIndustryCategories: visibleIndustryCount,
+      visibleMainCategories: visibleMainCategoryCount,
       libraryCalculators: libraryCalculatorCount,
       calculatorWorkspace: calculatorTitle,
       liveCalculationResult: primaryResult,
