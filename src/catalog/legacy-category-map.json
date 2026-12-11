@@ -1,0 +1,34 @@
+{
+  "Motors": [
+    "mechanical-engineering",
+    "Motors & Drives"
+  ],
+  "Gearbox": [
+    "mechanical-engineering",
+    "Gearboxes & Power Transmission"
+  ],
+  "Bearings": [
+    "mechanical-engineering",
+    "Bearings & Lubrication"
+  ],
+  "Airflow": [
+    "mechanical-engineering",
+    "HVAC & Airflow"
+  ],
+  "Pumps": [
+    "mechanical-engineering",
+    "Pumps & Hydraulics"
+  ],
+  "GST": [
+    "finance",
+    "GST & Indirect Tax"
+  ],
+  "Finance": [
+    "finance",
+    "Loans & EMI"
+  ],
+  "Costing": [
+    "finance",
+    "Costing, Pricing & Profit"
+  ]
+}
