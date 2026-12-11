@@ -270,3 +270,12 @@ Eight modules were added, increasing the live registry from 149 to **157 unique 
 The belt geometry uses pitch-line diameters and exact ideal two-pulley tangent geometry. Roller-chain length uses the standard approximate length-in-pitches relation and rounds up to an even pitch count. The shaft result is a torsion-only lower bound. Hydraulic pump and motor formulae are referenced to Parker's hydraulic catalogue. Receiver fill time assumes isothermal behavior and constant compressor FAD and demand. Compressor specific power requires matched measurement pressure and reference conditions.
 
 Mechanical Engineering now has **42 registered modules**. The active Phase 4–7 work package contains **135 registered modules**: Finance & Economics 32, Business & Management 20, Mechanical Engineering 42, Civil/Structural/Construction 41. Independent engineering review and equipment-specific manufacturer checks remain required where applicable.
+
+
+## SGRcalc 0.24.0 — Civil & Construction batch 2 audit
+
+Eight calculators were added, increasing the registry from 157 to **165 unique module IDs**. The new tools estimate beam/column/slab formwork contact area, plaster mortar materials, paint procurement quantity, sloped-side excavation, loose backfill volume and roof rainwater yield/storage.
+
+All tools use user-entered geometry, mix factors, coverage rates, soil compaction reduction, rainfall and runoff coefficient. The quantities exclude project-specific construction methods, supports, irregular geometry, soil test results, paint manufacturer variation, water quality and local approvals. They are quantity estimates only, not code-compliant structural or geotechnical designs.
+
+Civil/Structural/Construction now has **49 registered modules**. The active Phase 4–7 work package contains **143 registered modules**: Finance & Economics 32, Business & Management 20, Mechanical Engineering 42, and Civil/Structural/Construction 49. Independent site and engineering validation remains required for project use.
