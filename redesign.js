@@ -56,8 +56,8 @@ const LEGACY_CATEGORY_MAP=Object.freeze({
  'Concrete Technology':['civil-structural','Concrete Technology'],
  'RCC & Structural Design':['civil-structural','RCC & Structural Design']
 });
-const mainCategoryOf=m=>(LEGACY_CATEGORY_MAP[m.cat]||['mechanical-engineering','Machine Design'])[0];
-const subcategoryOf=m=>(LEGACY_CATEGORY_MAP[m.cat]||['mechanical-engineering','Machine Design'])[1];
+const mainCategoryOf=m=>LEGACY_CATEGORY_MAP[m.cat]?.[0]||null;
+const subcategoryOf=m=>LEGACY_CATEGORY_MAP[m.cat]?.[1]||null;
 const categoryCatalog=()=>window.MCCategories||[];
 const rel=t=>{const n=new Date(),s=new Date(n.getFullYear(),n.getMonth(),n.getDate()),d=new Date(t);return d>=s?'Today':d>=new Date(+s-864e5)?'Yesterday':d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
 const head=(t,s,e,a='')=>`<div class="mx-ph"><div>${e?`<div class="mx-eb">${e}</div>`:''}<h1>${t}</h1>${s?`<p>${s}</p>`:''}</div><div class="mx-pa">${a}</div></div>`;
@@ -85,7 +85,7 @@ function fail(e){main.innerHTML=head('This workspace could not load','','ERROR')
 /* ---------- shared click handling for built-in views ---------- */
 const clicks=e=>{const t=e.target,q=s=>t.closest(s);let b;
  if(b=q('[data-fav]')){const id=b.dataset.fav;setFavorite(id);const on=favorites().includes(id);$$(`[data-fav="${id}"]`).forEach(x=>{x.setAttribute('aria-pressed',on);x.classList.toggle('on',on);if(x.dataset.lbl)x.querySelector('span').textContent=on?'Favorited':'Add to favorites'});redraw&&redraw();return}
- if(q('[data-reset]')){m.in.forEach(i=>{const el=document.getElementById('f_'+i.k);if(el)el.value=i.d??(i.opts?i.opts[0]?.[0]??'':'')});calc();return}
+ if(q('[data-reset]')){m.in.forEach(i=>{const el=document.getElementById('f_'+i.k);if(el)el.value=i.d??(i.opts?i.opts[0]?.[0]??'':'')});const mode=document.getElementById('f_'+(m.ui?.modeKey||'__none'));if(mode)mode.dispatchEvent(new Event('input',{bubbles:true}));else calc();return}
  if(b=q('[data-hi]')){reopen(+b.dataset.hi);return}
  if(b=q('[data-open]')){openMod(b.dataset.open);return}
  if(b=q('[data-gocat]')){lib.cat=b.dataset.gocat;lib.subcat='';lib.q='';lib.catQ='';lib.industryQ='';go('eng');return}
@@ -99,7 +99,7 @@ function reopen(i){const x=hist()[i];if(!x)return;if(x.mod)openMod(x.mod,x.vals)
 /* ---------- dashboard (every figure comes from the registry, history or storage) ---------- */
 function dash(){
  const rows=categoryCatalog();
- const cards=rows.map(cat=>{const items=M.filter(m=>mainCategoryOf(m)===cat.id);const search=(cat.name+' '+cat.description+' '+cat.subcategories.join(' ')).toLowerCase();return `<button type="button" class="mx-industry-card" data-gocat="${E(cat.id)}" data-search="${E(search)}"><span class="mx-industry-status">${items.length?items.length+' ACTIVE TOOLS':'CATALOGUE · IN DEVELOPMENT'}</span><strong>${E(cat.name)}</strong><small>${E(cat.subcategories.join(' · '))}</small><span class="mx-industry-open">Explore subcategories →</span></button>`}).join('');
+ const cards=rows.map(cat=>{const items=M.filter(m=>mainCategoryOf(m)===cat.id);const search=(cat.name+' '+cat.description+' '+cat.subcategories.join(' ')).toLowerCase();return `<button type="button" class="mx-industry-card" data-gocat="${E(cat.id)}" data-search="${E(search)}"><span class="mx-industry-status">${items.length?items.length+' ACTIVE TOOLS':'CATALOGUE · IN DEVELOPMENT'}</span><strong>${E(cat.name)}</strong><small>${cat.subcategories.length} subcategories · ${items.length} working calculators</small><span class="mx-industry-open">Explore subcategories →</span></button>`}).join('');
  main.innerHTML=head('SGRcalc',`A universal calculator workspace. Start with everyday calculations or browse the main categories and their subcategories.`,'SGRCALC · UNIVERSAL CALCULATOR')+
  `<section class="mx-featured-tools" aria-label="Quick calculators">
  <button type="button" class="mx-featured-tool" data-go-basic><span class="mx-featured-icon">＋</span><span><strong>Basic Calculator</strong><small>Arithmetic, percentages, powers and scientific functions.</small></span><b>Open calculator →</b></button>
@@ -146,13 +146,13 @@ function library(){
 /* ---------- calculator workspace ---------- */
 function toolView(m,pre={}){
  const fav=favorites().includes(m.id),as=(m.in||[]);
- const fld=i=>i.opts?`<div class="mx-f"><label for="f_${i.k}">${E(i.l)}</label><select id="f_${i.k}" class="mx-in">${i.opts.map(([v,t])=>`<option value="${E(v)}"${(pre[i.k]??i.d)==v?' selected':''}>${E(t)}</option>`).join('')}</select></div>`:`<div class="mx-f"><label for="f_${i.k}">${E(i.l)}${i.u?` <span class="mx-u">${E(i.u)}</span>`:''}</label><input id="f_${i.k}" class="mx-in mono" inputmode="decimal" autocomplete="off" spellcheck="false" value="${E(pre[i.k]??i.d??'')}" aria-describedby="e_${i.k}"><small id="e_${i.k}" class="mx-err" hidden></small></div>`;
- const ordered=[...as.filter(i=>!i.opts&&!i.o&&i.d==null),...as.filter(i=>!i.opts&&!i.o&&i.d!=null),...as.filter(i=>i.opts),...as.filter(i=>!i.opts&&i.o)];
+ const fld=i=>i.opts?`<div class="mx-f" data-field="${E(i.k)}"><label for="f_${i.k}">${E(i.l)}</label><select id="f_${i.k}" class="mx-in">${i.opts.map(([v,t])=>`<option value="${E(v)}"${(pre[i.k]??i.d)==v?' selected':''}>${E(t)}</option>`).join('')}</select></div>`:`<div class="mx-f" data-field="${E(i.k)}"><label for="f_${i.k}">${E(i.l)}${i.u?` <span class="mx-u">${E(i.u)}</span>`:''}</label><input id="f_${i.k}" class="mx-in mono" inputmode="decimal" autocomplete="off" spellcheck="false" value="${E(pre[i.k]??i.d??'')}" aria-describedby="e_${i.k}"><small id="e_${i.k}" class="mx-err" hidden></small></div>`;
+ const ordered=m.ui?.modeFields?[...as.filter(i=>i.opts),...as.filter(i=>!i.opts)]:[...as.filter(i=>!i.opts&&!i.o&&i.d==null),...as.filter(i=>!i.opts&&!i.o&&i.d!=null),...as.filter(i=>i.opts),...as.filter(i=>!i.opts&&i.o)];
  const required=as.filter(i=>!i.opts&&!i.o&&i.d==null).length;
  main.innerHTML=head(E(m.name),`<code class="mx-fm">${E(m.f)}</code>`,`<a href="#/home" class="mx-back">${ic('back')}All calculators</a> · ${E(m.cat)}`,`<button class="mx-b" data-reset>Reset</button><button class="mx-b${fav?' on':''}" data-fav="${E(m.id)}" data-lbl aria-pressed="${fav}">${ic('star')}<span>${fav?'Favorited':'Favorite'}</span></button><button class="mx-b" data-copy>${ic('cp')}Copy</button><button class="mx-b" data-print>${ic('pr')}Print</button><button class="mx-b pri" data-save>${ic('sv')}Save result</button>`)+
  `<div class="mx-workbench">
   <section class="mx-input-panel" aria-label="Calculator inputs">
-   <div class="mx-panel-heading"><h2>1. Enter values</h2><p>${as.length} inputs · ${required} required · Optional values can be left blank.</p></div>
+   <div class="mx-panel-heading"><h2>1. ${m.ui?.modeFields?'Choose inputs':'Enter values'}</h2><p>${m.ui?.intro||`${as.length} inputs · ${required} required · Optional values can be left blank.`}</p></div>
    <div class="mx-fields">${ordered.map(fld).join('')}</div>
   </section>
   <section id="rr" class="mx-output-panel" aria-label="Calculation results" aria-live="polite">
@@ -160,7 +160,8 @@ function toolView(m,pre={}){
    <div class="mx-result-empty"><strong>Waiting for required values</strong><p>Enter the values on the left. Your result will appear here.</p></div>
   </section>
  </div>`;
- main.oninput=calc;main.onclick=clicks;calc()
+ const applyMode=()=>{if(!m.ui?.modeFields)return;const mode=document.getElementById('f_'+m.ui.modeKey)?.value,shown=m.ui.modeFields[mode]||[];as.forEach(i=>{const el=main.querySelector('[data-field="'+i.k+'"]');if(el)el.hidden=!shown.includes(i.k)})};
+ main.oninput=e=>{if(e.target.id==='f_'+(m.ui?.modeKey||'__none'))applyMode();calc()};main.onclick=clicks;applyMode();calc()
 }
 
 function calc(){const m=cur,box=document.getElementById('rr');if(!box)return;$$('.mx-err').forEach(x=>x.hidden=true);$$('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));lastRes=null;
