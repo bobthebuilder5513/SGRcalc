@@ -131,3 +131,11 @@ Added four deterministic construction quantity calculators:
 4. Floor tile quantity using tile module dimensions, grout joint and cutting allowance.
 
 Added reference cases, invalid-domain checks, category mappings and browser navigation tests. Functional calculator count: 82.
+
+
+## 0.17.1 — RCC catalogue coverage and master roadmap reconciliation
+
+- Added 15 planned RCC & Structural Design backlog records by reassigning planned entries from over-allocated subcategories; total planned backlog remains exactly 2,000.
+- Reconciled planned coverage from 132 to all 133 active subcategories, with at least 15 planned entries in each.
+- Reconciled documentation to the live 101-module registry and the 12-phase master programme.
+- Corrected the catalogue coverage test description. Deployment remains pending the new GitHub Actions result.
