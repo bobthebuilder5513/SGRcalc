@@ -329,8 +329,8 @@ test('percentage change supports forward and reverse inputs', () => {
   assert.equal(m.run({mode:'compare',old:100,next:80}).out[1][1],-20);
   assert.throws(()=>m.run({mode:'compare',old:0,next:10}),/greater than zero/);
   assert.equal(m.run({mode:'from-original',old:200,pct:15}).out[0][1],30);
-  assert.equal(m.run({mode:'from-new',next:230,pct:15}).out[2][1],200);
-  assert.equal(m.run({mode:'from-difference',diff:30,pct:15}).out[2][1],200);
+  assert.ok(Math.abs(m.run({mode:'from-new',next:230,pct:15}).out[2][1]-200)<1e-10);
+  assert.ok(Math.abs(m.run({mode:'from-difference',diff:30,pct:15}).out[2][1]-200)<1e-10);
   assert.equal(m.run({mode:'from-original',old:200,pct:-15}).out[3][1],170);
   assert.throws(()=>m.run({mode:'from-difference',diff:0,pct:15}),/greater than zero/);
 });
