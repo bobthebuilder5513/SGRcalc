@@ -83,3 +83,15 @@ Added four deterministic Mathematics calculators:
 4. Arithmetic-sequence nth term, finite sum and arithmetic mean.
 
 Added reference and boundary tests. Functional calculator count: 66. Mathematics expansion has begun; the 2,000 planned entries remain separate.
+
+
+## SGRcalc 0.11.0 — Mathematics batch 2
+
+Added four deterministic geometry/algebra calculators:
+
+1. Circle diameter, circumference and area from radius.
+2. Triangle area using Heron's formula, with triangle-inequality validation.
+3. Right-triangle hypotenuse, acute angles and area from perpendicular legs.
+4. Quadratic equation solver supporting two real roots, repeated roots and complex-conjugate roots.
+
+Added reference, boundary and invalid-domain tests. Functional calculator count: 70. The 2,000 planned entries remain separate.
