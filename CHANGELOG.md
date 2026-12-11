@@ -25,3 +25,11 @@
 - Added Basic Calculator and GST Calculator quick-launch cards to the first page.
 - Added a 2,000-entry uniquely identified planned calculator backlog, explicitly separate from working calculators.
 - Updated category mapping for all existing calculator groups and added taxonomy/backlog validation and browser tests.
+
+## 0.7.0 — 2026-12-11
+
+- Added simple-interest and compound-interest calculators with explicit compounding frequency.
+- Added break-even and target-profit analysis.
+- Added gross profit, gross margin and markup calculations.
+- Mapped the new interest calculators to Finance → Investments & Returns and profitability tools to Finance → Costing, Pricing & Profit.
+- Increased the functional calculator count from 46 to 50; the 2,000 planned backlog remains separate.
