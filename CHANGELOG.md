@@ -95,3 +95,15 @@ Added four deterministic geometry/algebra calculators:
 4. Quadratic equation solver supporting two real roots, repeated roots and complex-conjugate roots.
 
 Added reference, boundary and invalid-domain tests. Functional calculator count: 70. The 2,000 planned entries remain separate.
+
+
+## SGRcalc 0.12.0 — Mathematics batch 3
+
+Added four deterministic statistics/probability calculators:
+
+1. Five-observation descriptive statistics: mean, median, range and population/sample standard deviation.
+2. Independent-event intersection, union and neither-event probabilities.
+3. Permutations and combinations with n/r domain validation and a finite factorial bound.
+4. Z-score from an observation, population mean and standard deviation.
+
+Added reference and boundary tests. Functional calculator count: 74. The 2,000 planned entries remain separate.
