@@ -5,7 +5,7 @@
   "warning": "These are planned catalogue records, not implemented calculators. Do not expose as working tools until formula, validation, tests and sources are complete.",
   "coverage": {
     "mainCategories": 16,
-    "subcategories": 132,
+    "subcategories": 133,
     "minEntriesPerSubcategory": 15,
     "maxEntriesPerSubcategory": 16
   },
