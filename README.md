@@ -4,7 +4,7 @@ SGRcalc is a deterministic scientific, mechanical and industrial calculation wor
 
 ## Current calculation library
 
-The current build contains **103 registered calculators** across:
+The current build contains **92 registered calculators** across:
 
 - Motors and rotating power: torque, three-phase current, power/torque/speed, unbalance force.
 - Shafts and machine elements: torsion, combined bending/torsion, keys, bolts, springs, flywheels, power screws.
@@ -31,7 +31,7 @@ It also includes a universal calculation contract, a dimensional quantity-expres
 
 ### Current dimensional coverage boundary
 
-The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 103 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
+The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 92 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
 
 ## Engineering integrity
 
@@ -95,7 +95,7 @@ Six deterministic calculators have been added to the functional registry:
 
 Each module includes declared units, domain checks, calculation steps, assumptions, limitations and a numerical regression reference case. The category browser maps these tools into the Civil & Structural Engineering parent category. The footing tool reports applied average pressure only; it does not determine soil capacity or certify a foundation. The hydrology tools are preliminary screening calculations and require project-specific design rainfall, catchment data, roughness selection and applicable authority criteria.
 
-Current functional registry count: **103**. The 2,000-record backlog remains a separate planned catalogue and is not counted as working tools.
+Current functional registry count: **92**. The 2,000-record backlog remains a separate planned catalogue and is not counted as working tools.
 
 ### Civil Engineering phase tracker — December 2026
 
@@ -116,7 +116,7 @@ The catalogue now uses a parent → subcategory hierarchy with 16 main categorie
 
 The home page opens with two quick tools: the existing Basic Calculator and the existing GST invoice calculator. The remaining parent categories are browsable and searchable. The category library lets users choose a main category, choose one of its subcategories, and search within that parent.
 
-`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently has 103 registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
+`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently has 92 registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
 
 The registry contract lives in `src/catalog/registry.schema.json`. Calculator lifecycle states are `planned`, `in-development`, `implemented`, `tested`, `verified` and `published`. Run `npm test` and `npm run catalog:check` before deployment.
 
