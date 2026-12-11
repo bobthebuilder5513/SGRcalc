@@ -2,14 +2,27 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const here=path.dirname(fileURLToPath(import.meta.url));
-const industries=JSON.parse(fs.readFileSync(path.join(here,'industries.json'),'utf8'));
-const ids=new Set(),errors=[];
-for(const item of industries){
- if(!item.id||ids.has(item.id))errors.push('Missing or duplicate industry id: '+item.id);
- ids.add(item.id);
- if(!item.name||!Array.isArray(item.subcategories)||item.subcategories.length<3)errors.push('Incomplete taxonomy: '+item.id);
- if(new Set(item.subcategories).size!==item.subcategories.length)errors.push('Duplicate subcategory: '+item.id);
+const categories=JSON.parse(fs.readFileSync(path.join(here,'categories.json'),'utf8'));
+const backlog=JSON.parse(fs.readFileSync(path.join(here,'calculator-backlog.json'),'utf8'));
+const ids=new Set(),subIds=new Set(),errors=[];
+for(const category of categories){
+ if(!category.id||ids.has(category.id))errors.push('Missing or duplicate category id: '+category.id);
+ ids.add(category.id);
+ if(!category.name||!Array.isArray(category.subcategories)||category.subcategories.length<5)errors.push('Incomplete category: '+category.id);
+ if(new Set(category.subcategories).size!==category.subcategories.length)errors.push('Duplicate subcategory: '+category.id);
+ for(const sub of category.subcategories){const key=category.id+'::'+sub.toLowerCase();if(subIds.has(key))errors.push('Duplicate category/subcategory: '+key);subIds.add(key)}
 }
-if(industries.length!==50)errors.push('Expected 50 industries; found '+industries.length);
-if(errors.length){console.error(errors.join('\\n'));process.exit(1)}
-console.log('Taxonomy valid: '+industries.length+' industries, '+industries.reduce((n,x)=>n+x.subcategories.length,0)+' subcategories.');
+if(categories.length!==16)errors.push('Expected 16 main categories; found '+categories.length);
+const finance=categories.find(x=>x.id==='finance');
+for(const sub of ['GST & Indirect Tax','Loans & EMI','Economics','Accounting & Bookkeeping'])if(!finance?.subcategories.includes(sub))errors.push('Finance must contain '+sub);
+if(backlog.calculators.length!==2000)errors.push('Expected 2,000 backlog entries; found '+backlog.calculators.length);
+const calcIds=new Set();
+for(const c of backlog.calculators){
+ if(!c.id||calcIds.has(c.id))errors.push('Missing or duplicate calculator id: '+c.id);
+ calcIds.add(c.id);
+ const cat=categories.find(x=>x.id===c.categoryId);
+ if(!cat||!cat.subcategories.includes(c.subcategory))errors.push('Invalid parent/child mapping: '+c.id);
+ if(c.status!=='planned'||c.implemented!==false||c.formula!==null)errors.push('Planned entries must not masquerade as implemented: '+c.id);
+}
+if(errors.length){console.error(errors.join('\n'));process.exit(1)}
+console.log('SGRcalc taxonomy valid: '+categories.length+' main categories, '+subIds.size+' subcategories, '+backlog.calculators.length+' planned calculators.');
