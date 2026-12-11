@@ -172,3 +172,12 @@ The active registry contains **92 unique calculator modules** after this release
 - Phase 4 — Geotechnical, roads, surveying and broader water infrastructure: planned.
 
 The 2,000-record backlog remains separate and is not counted as functional calculators.
+
+
+## SGRcalc 0.17.0 — RCC & Structural Design batch 1
+
+Added nine registered RCC/structural calculation modules: singly reinforced beam flexure, beam shear stirrup spacing, one-way slab flexure, short tied concentric column axial capacity, preliminary isolated footing plan sizing, development length, reinforcement spacing/area, lap length and rectangular concrete volume.
+
+The RCC tools are preliminary calculators with explicit assumptions and limitations. They are not a full IS 456 design suite. In particular, the beam/slab tools do not perform full detailing or serviceability checks; the column tool excludes moment and slenderness effects; the footing tool does not check settlement, punching or flexure; and the shear tool requires code-table inputs from the engineer. A qualified structural engineer must verify the applicable code edition, loads, material properties, detailing and complete design.
+
+Registry count reconciled from 92 to **101** unique modules. Nine new modules carry in-registry reference vectors. Full browser regression and independent engineering review are not yet complete.
