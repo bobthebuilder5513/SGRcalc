@@ -145,3 +145,13 @@ Reference basis: OpenStax Introductory Statistics and standard discrete mathemat
 - **Supplier landed comparison:** \`Purchase price/unit + Freight/unit + Other direct costs/unit\`. Compares only normalized comparable quotes; tax, finance, quality, credit terms and scope differences are excluded.
 
 Reference basis: conventional operations-management inventory control and sales-management definitions. Supplier decisions require like-for-like specifications, commercial terms and risk assessment beyond the arithmetic.
+
+
+## Construction & Architecture batch 1 — SGRcalc 0.14.0
+
+- **Concrete volume:** \`Length × Width × Thickness\`; wastage is added as a user-entered percentage. Rectangular geometry only.
+- **Reinforcement weight:** \`d²/162 kg/m\` approximate Indian estimating relation; total weight = unit weight × bar length × count × (1 + wastage%).
+- **Masonry blocks:** net wall area divided by modular block face area, where modular dimensions include the mortar joint; opening area is deducted and the quantity is rounded up after wastage.
+- **Floor tiles:** floor area divided by tile module area, where tile module includes grout joint; quantity is rounded up after cutting/breakage allowance.
+
+These are quantity-estimation tools only. They do not perform structural design, reinforcement detailing, bond-pattern design or project-specific waste analysis.
