@@ -59,8 +59,8 @@ Phase 7 combines Civil & Structural Engineering with Construction & Architecture
 - Subcategories: **133**.
 - Planned backlog: **2,000 unique entries**.
 - Every subcategory must have at least 15 planned entries.
-- Current release version: **0.17.0**.
-- The last deployment attempt failed because the backlog covered 132 subcategories while the taxonomy contained 133. The backlog has now been reconciled by moving 15 planned entries into Civil & Structural Engineering → RCC & Structural Design without increasing the 2,000-entry total. The subsequent corrected run passed calculation tests, catalogue validation and browser smoke tests; the current release deployment is being rechecked after the Phase 4 additions.
+- Current release version: **0.20.0**.
+- The 2,000-entry backlog currently covers all 133 subcategories with 15–16 planned entries each. The declared coverage metadata is reconciled to the actual taxonomy. Category assignment is fail-closed: unknown calculator labels are not silently placed under Mechanical Engineering. Every live calculator category is checked against the parent/subcategory taxonomy in automated tests.
 
 The 121 functional modules are spread across mechanical, civil/structural, construction, manufacturing, process, finance, business and mathematics topics. A category count is not the same as a completed phase: each phase target requires formula scope, inputs, units, assumptions, reference cases, edge tests, source records and documentation.
 
@@ -147,3 +147,13 @@ At this checkpoint, the registry has 121 unique modules: Phase 3 Mathematics 12;
 The new business tools use clearly defined numerator/denominator and attribution bases. Mechanical and civil tools are bounded screening calculations with stated exclusions; they do not certify component selection or structural safety. The expanded browser smoke test checks that the tools appear in their intended parent/subcategory paths.
 
 Current registered module counts: Phase 5 = 12, Phase 6 = 27, Phase 7 = 41. The Phase 4–7 combined work package now has 100 registered modules against a 840-module strategic allocation (about 11.9%). These are registered tools, not all independently verified professional designs.
+
+
+## SGRcalc 0.20.0 — Taxonomy and usability correction
+
+- Audited every category label used by the live calculator registry against the 16-parent, 133-subcategory taxonomy.
+- Removed the unsafe default that silently placed unknown labels under Mechanical Engineering; unknown labels are now excluded from category counts and fail the automated taxonomy test.
+- Moved three-phase motor current to Electrical & Electronics → Electrical Machines; shaft torque remains under Mechanical Engineering → Motors & Drives.
+- Simplified home-page category cards to show subcategory and working-tool counts rather than a dense line of every subcategory.
+- Rebuilt Percentage Change & Absolute Difference with guided input modes: original + new, original + percentage, new + percentage, or absolute difference + percentage. Unneeded inputs are hidden and reverse calculations return the missing values.
+- Added reference tests for forward, reverse-increase and reverse-decrease cases.
