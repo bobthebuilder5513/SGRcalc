@@ -181,3 +181,14 @@ Added nine registered RCC/structural calculation modules: singly reinforced beam
 The RCC tools are preliminary calculators with explicit assumptions and limitations. They are not a full IS 456 design suite. In particular, the beam/slab tools do not perform full detailing or serviceability checks; the column tool excludes moment and slenderness effects; the footing tool does not check settlement, punching or flexure; and the shear tool requires code-table inputs from the engineer. A qualified structural engineer must verify the applicable code edition, loads, material properties, detailing and complete design.
 
 Registry count reconciled from 92 to **101** unique modules. Nine new modules carry in-registry reference vectors. Full browser regression and independent engineering review are not yet complete.
+
+
+## Current repository reconciliation — 11 December 2026
+
+The prior audit sections above are historical snapshots and must not be read as the current registry count. The current default-branch registry was recounted directly from `index.html`: **101 unique registered calculator IDs**. The active taxonomy contains **16 main categories and 133 subcategories**. The planned catalogue contains **2,000 records**.
+
+A release attempt at commit `9a69c64` failed in the catalogue test because the taxonomy had 133 subcategories while the planned backlog covered only 132. JavaScript syntax and all 171 calculation-reference tests passed; the single failure was the subcategory coverage assertion. Fifteen planned entries have now been reassigned to RCC & Structural Design, preserving 2,000 total planned records and giving all 133 subcategories at least 15 planned entries. The new commit must pass the full workflow before the deployment is considered successful.
+
+The nine RCC modules are implemented with reference vectors but remain preliminary calculation tools. Their limitations are listed in the README. No claim of code compliance or independent professional verification is made.
+
+Master roadmap: 12 phases, 2,000-calculator target. The active combined work package is Phases 4–7 (Finance & Economics; Business & Management; Mechanical Engineering; Civil, Structural, Construction & Architecture). Phase 3 Mathematics remains partially implemented and is tracked separately. See `docs/ROADMAP.md` for targets and release gates.
