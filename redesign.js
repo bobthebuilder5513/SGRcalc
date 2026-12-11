@@ -59,7 +59,8 @@ const LEGACY_CATEGORY_MAP=Object.freeze({
  'Economics':['finance','Economics'],
  'Foreign Exchange & Trade Finance':['finance','Foreign Exchange & Trade Finance'],
  'Operations & Productivity':['business-management','Operations & Productivity'],
- 'Project Management':['business-management','Project Management']
+ 'Project Management':['business-management','Project Management'],
+ 'Painting & Finishes':['construction-architecture','Painting & Finishes']
 });
 const mainCategoryOf=m=>LEGACY_CATEGORY_MAP[m.cat]?.[0]||null;
 const subcategoryOf=m=>LEGACY_CATEGORY_MAP[m.cat]?.[1]||null;
