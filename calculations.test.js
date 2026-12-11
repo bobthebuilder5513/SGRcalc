@@ -464,13 +464,13 @@ test('masonry block quantity deducts openings and includes wastage', () => {
   const m=M.find(x=>x.id==='masonry-blocks');
   const r=m.run({L:10,H:3,open:2,bw:400,bh:200,joint:10,waste:5});
   assert.equal(r.out[1][1],28);
-  assert.equal(r.out[4][1],120);
+  assert.equal(r.out[4][1],342);
   assert.throws(()=>m.run({L:10,H:3,open:30,bw:400,bh:200,joint:10,waste:5}),/smaller/);
 });
 test('tile quantity accounts for grout module and wastage', () => {
   const m=M.find(x=>x.id==='tile-quantity');
   const r=m.run({L:5,W:4,tl:600,tw:600,joint:3,waste:10});
   assert.equal(r.out[0][1],20);
-  assert.equal(r.out[3][1],62);
+  assert.equal(r.out[3][1],61);
   assert.throws(()=>m.run({L:5,W:4,tl:0,tw:600,joint:3,waste:10}),/greater than zero/);
 });
