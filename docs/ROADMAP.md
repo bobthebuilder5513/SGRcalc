@@ -1,51 +1,119 @@
-# SGRcalc — Universal Calculator Development Roadmap
+# SGRcalc — Master Development Roadmap
 
-## Product structure
-SGRcalc uses a parent-category → subcategory hierarchy. Finance is one parent and contains GST and indirect tax, income tax, loans and EMI, banking, accounting, economics, investments, business finance, costing and pricing, payroll, insurance, and foreign exchange. Users should not have to navigate to separate top-level categories for GST, economics or loans.
+## Product objective
 
-The active taxonomy is `src/catalog/categories.json`: 16 main categories and 132 subcategories.
+Build SGRcalc as a deterministic, searchable calculator platform spanning engineering, finance, business, science and everyday use.
 
-## Current verified baseline
-- Product-facing name: SGRcalc.
-- Existing functional deterministic calculators: 82.
-- Home page quick actions: Basic Calculator and GST Calculator.
-- Parent categories: 16.
-- Subcategories: 132.
-- Planned calculator backlog: 2,000 unique records in `src/catalog/calculator-backlog.json`.
-- Functional calculator count is 82 after three Finance batches, three Mathematics batches, the first Business & Management batch and the first Construction & Architecture batch.
+- Target: **2,000 functional calculators**.
+- Taxonomy: **16 main categories and 133 subcategories**.
+- Application: static web app published through GitHub Pages.
+- Repository: `bobthebuilder5513/mechanicalc`; product-facing name remains SGRcalc.
+- Planned catalogue entries are not working calculators and must never be counted as implemented.
 
-The 2,000 backlog rows are planning records, not 2,000 working calculators. Do not create fake buttons or return guessed results for planned tools.
+## Master 12-phase programme
 
-## Release lifecycle
-1. `planned` — scoped and assigned to a parent and subcategory.
-2. `in-development` — formula, units, assumptions and implementation being built.
-3. `implemented` — deterministic calculation logic exists.
+| Phase | Scope | Target |
+|---|---|---:|
+| 1 | Core application architecture and calculation foundation | Platform |
+| 2 | Catalogue, taxonomy, registry, search and calculation platform | Platform |
+| 3 | Mathematics | 160 |
+| 4 | Finance & Economics | 220 |
+| 5 | Business & Management | 120 |
+| 6 | Mechanical Engineering | 180 |
+| 7 | Civil, Structural, Construction & Architecture | 320 |
+| 8 | Electrical, Electronics, Energy & Utilities | 250 |
+| 9 | Chemical, Process, Manufacturing & Industry | 270 |
+| 10 | Science, Research & Computing | 230 |
+| 11 | Transport, Logistics, Agriculture & Natural Resources | 140 |
+| 12 | Health, Education & Everyday Life | 110 |
+| | **Total** | **2,000** |
+
+### Category-level allocation
+
+| Main category | Target |
+|---|---:|
+| Mathematics | 160 |
+| Finance & Economics | 220 |
+| Business & Management | 120 |
+| Mechanical Engineering | 180 |
+| Civil & Structural Engineering | 180 |
+| Electrical & Electronics | 150 |
+| Chemical & Process Engineering | 110 |
+| Construction & Architecture | 140 |
+| Manufacturing & Industry | 160 |
+| Energy & Utilities | 100 |
+| Science & Research | 130 |
+| Computing & IT | 100 |
+| Transport & Logistics | 70 |
+| Agriculture & Natural Resources | 70 |
+| Health & Medicine | 50 |
+| Education & Everyday Life | 60 |
+| **Total** | **2,000** |
+
+Phase 7 combines Civil & Structural Engineering with Construction & Architecture. Phase 8 combines Electrical & Electronics with Energy & Utilities. Phase 9 combines Chemical & Process Engineering with Manufacturing & Industry. Phase 10 combines Science & Research with Computing & IT. Phase 11 combines Transport & Logistics with Agriculture & Natural Resources. Phase 12 combines Health & Medicine with Education & Everyday Life.
+
+## Current verified repository baseline
+
+- Registered deterministic calculator modules in `index.html`: **101 unique IDs**.
+- Main categories: **16**.
+- Subcategories: **133**.
+- Planned backlog: **2,000 unique entries**.
+- Every subcategory must have at least 15 planned entries.
+- Current release version: **0.17.0**.
+- The last deployment attempt failed because the backlog covered 132 subcategories while the taxonomy contained 133. The backlog has now been reconciled by moving 15 planned entries into Civil & Structural Engineering → RCC & Structural Design without increasing the 2,000-entry total. The corrected test run must pass before deployment is considered successful.
+
+The 101 functional modules are spread across mechanical, civil/structural, construction, manufacturing, process, finance, business and mathematics topics. A category count is not the same as a completed phase: each phase target requires formula scope, inputs, units, assumptions, reference cases, edge tests, source records and documentation.
+
+## Phase status
+
+- **Phase 1 — Platform foundation:** baseline complete.
+- **Phase 2 — Catalogue and platform capabilities:** baseline complete; ongoing reconciliation and quality improvements.
+- **Phase 3 — Mathematics:** partially implemented.
+- **Phase 4 — Finance & Economics:** partially implemented; active workstream.
+- **Phase 5 — Business & Management:** partially implemented; active workstream.
+- **Phase 6 — Mechanical Engineering:** partially implemented; active workstream.
+- **Phase 7 — Civil, Structural, Construction & Architecture:** partially implemented; active workstream.
+- **Phases 8–12:** planned.
+
+The current combined development package is **Phases 4–7**, as requested. The earlier civil-only Phase 1–4 tracker was a separate implementation subtrack and must not replace this master roadmap. Phase 3 remains tracked as partially complete and must not be reported complete.
+
+## Calculator lifecycle and release gates
+
+1. `planned` — scoped and assigned to a parent category and subcategory.
+2. `in-development` — formula, units, assumptions and implementation are being built.
+3. `implemented` — deterministic calculation logic exists and is connected to the UI.
 4. `tested` — reference, boundary, invalid-input and extreme-value tests pass.
-5. `verified` — trustworthy source and independent expected-value checks are recorded.
+5. `verified` — trustworthy sources and independent expected-value checks are recorded.
 6. `published` — visible as a working tool after review.
 
-A calculator must not skip lifecycle gates. Planned records must not be counted as implemented.
+Do not skip lifecycle gates. Keep planned, implemented, tested, verified and published counts separate.
 
-## Build programme
+## Development requirements
 
-Finance batches 1 and 2 are implemented: simple and compound interest, CAGR, ROI, NPV, outstanding loan balance, break-even/target profit, gross margin/markup, simple payback, straight-line depreciation, inventory turnover, liquidity ratios, cash conversion cycle, receivable days, DSCR and debt-to-equity. Continue with GST invoice variants, loan amortization/prepayment, accounting, economics and cash-flow tools.
-1. Regression-test and migrate all 50 existing calculators into the formal universal registry.
-2. Complete formula, unit, valid-domain, assumptions, limitations, source and independent-reference audits.
-3. Build the Finance parent first, including GST, loans/EMI, accounting, economics, banking, investments and costing.
-4. Build the Mathematics and everyday calculator libraries.
-5. Expand in controlled batches through mechanical, civil/structural, electrical, chemical/process, construction, manufacturing, energy, science, IT, logistics, agriculture, healthcare and education.
-Mathematics batches 1–3 are implemented: percentage change, weighted average, ratio simplification/allocation, arithmetic-sequence sums, circle geometry, Heron triangle area, Pythagorean theorem, quadratic roots, descriptive statistics, independent-event probability, permutations/combinations and z-scores.
+Every calculator batch must include:
+- Deterministic formula implementation; no AI-generated numeric answers.
+- Named inputs, units, valid domains and input validation.
+- Outputs with explicit units.
+- Formula steps, assumptions and limitations.
+- Reference test vectors plus boundary and invalid-input tests.
+- Source records with applicable standard edition/date where relevant.
+- Category/subcategory mapping and searchable UI integration.
+- Updated documentation and release notes.
 
-Business & Management batch 1 is implemented: sales target attainment, EOQ, reorder point with safety stock and supplier landed-cost comparison.
+For engineering calculators, distinguish preliminary estimates from complete code-based design. Structural, electrical, medical, pressure-equipment and other safety-critical outputs require qualified professional review and applicable local regulatory verification.
 
-Construction & Architecture batch 1 is implemented: rectangular concrete volume, reinforcement bar weight, masonry block quantity and floor tile quantity.
+## Immediate work order
 
-6. Each batch must include functional deterministic code, UI integration, reference cases, edge tests, source records and documentation.
-7. Keep the implemented, tested, verified and planned counts separate and automatically derived from actual registry data.
+1. Keep the 2,000-entry backlog aligned with all 133 subcategories.
+2. Restore a green test and deployment pipeline after the RCC subcategory coverage correction.
+3. Continue the combined Phases 4–7 programme in controlled batches: Finance & Economics, Business & Management, Mechanical Engineering, and Civil/Structural/Construction.
+4. Reconcile each implemented module to its category allocation and lifecycle status.
+5. Update this tracker after each accepted batch; never report deployment as live until GitHub Actions and the deployed-site smoke test pass.
 
-## Accuracy and safety
-- Never fabricate formulas, material properties, tax rates, standards editions or source citations.
-- Tax and GST calculators must clearly expose assumptions, tax period/jurisdiction and exclusions; do not imply filing or legal advice.
-- Distinguish exact arithmetic from estimates and simplified models.
-- Record units, assumptions, valid domains, limitations, standards editions and source dates.
-- Medical, structural, electrical, fire-protection, pressure-equipment and other safety-critical outputs require qualified professional review and applicable local regulatory verification.
+## Accuracy boundaries
+
+- Never fabricate formulas, material properties, tax rates, standards editions or citations.
+- Tax tools must expose jurisdiction, tax period and assumptions; they are arithmetic aids, not filing or legal determinations.
+- Distinguish exact arithmetic from empirical estimates and simplified models.
+- Record units, assumptions, valid domains, limitations, source editions and dates.
+- Vendor-specific equipment performance requires user-supplied or traceable manufacturer data; generic equations do not replace vendor curves or site testwork.
