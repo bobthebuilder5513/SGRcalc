@@ -43,7 +43,10 @@ const LEGACY_CATEGORY_MAP=Object.freeze({
  Algebra:['mathematics','Algebra'],
  'Geometry & Mensuration':['mathematics','Geometry & Mensuration'],
  'Sales & Revenue':['business-management','Sales & Revenue'],
- 'Procurement & Vendor Analysis':['business-management','Procurement & Vendor Analysis']
+ 'Procurement & Vendor Analysis':['business-management','Procurement & Vendor Analysis'],
+ 'Concrete & Reinforcement':['construction-architecture','Concrete & Reinforcement'],
+ 'Masonry & Walls':['construction-architecture','Masonry & Walls'],
+ 'Flooring & Tiling':['construction-architecture','Flooring & Tiling']
 });
 const mainCategoryOf=m=>(LEGACY_CATEGORY_MAP[m.cat]||['mechanical-engineering','Machine Design'])[0];
 const subcategoryOf=m=>(LEGACY_CATEGORY_MAP[m.cat]||['mechanical-engineering','Machine Design'])[1];
