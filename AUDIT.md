@@ -185,7 +185,7 @@ Registry count reconciled from 92 to **101** unique modules. Nine new modules ca
 
 ## Current repository reconciliation — 11 December 2026
 
-The prior audit sections above are historical snapshots and must not be read as the current registry count. The current default-branch registry was recounted directly from `index.html`: **121 unique registered calculator IDs**. The active taxonomy contains **16 main categories and 133 subcategories**. The planned catalogue contains **2,000 records**.
+The prior audit sections above are historical snapshots and must not be read as the current registry count. The current default-branch registry was recounted directly from `index.html`: **141 unique registered calculator IDs**. The active taxonomy contains **16 main categories and 133 subcategories**. The planned catalogue contains **2,000 records**.
 
 A release attempt at commit `9a69c64` failed in the catalogue test because the taxonomy had 133 subcategories while the planned backlog covered only 132. JavaScript syntax and all 171 calculation-reference tests passed; the single failure was the subcategory coverage assertion. Fifteen planned entries have now been reassigned to RCC & Structural Design, preserving 2,000 total planned records and giving all 133 subcategories at least 15 planned entries. The new commit must pass the full workflow before the deployment is considered successful.
 
@@ -212,10 +212,17 @@ Reference vectors are embedded in all 12 modules. The new boundary suite checks 
 
 ## SGRcalc 0.21.0 — Finance & Economics batch 2 audit
 
-Nine deterministic calculators were added to the live registry, bringing the total from 121 to **130 unique module IDs**. The new tools are loan amortization summary; flat-rate versus reducing-balance loan comparison; fee-inclusive effective borrowing cost; CPI inflation and purchasing-power adjustment; midpoint price elasticity; GDP deflator; operating-days working-capital requirement; written-down-value depreciation; and FX conversion after spread and fixed fees.
+Nine deterministic calculators were added to the live registry, bringing the total from 132 to **141 unique module IDs**. The new tools are loan amortization summary; flat-rate versus reducing-balance loan comparison; fee-inclusive effective borrowing cost; CPI inflation and purchasing-power adjustment; midpoint price elasticity; GDP deflator; operating-days working-capital requirement; written-down-value depreciation; and FX conversion after spread and fixed fees.
 
 Reference vectors and dedicated calculation tests cover the core examples, zero-interest amortization, reverse-direction midpoint elasticity, fee-free effective annual rate, residual-value floor, and invalid inputs. Economics and FX category labels now map explicitly to Finance → Economics and Finance → Foreign Exchange & Trade Finance.
 
 Model boundaries: loan effective cost assumes one net disbursement and equal month-end payments; the flat-rate comparison uses simple interest on original principal; CPI/deflator values are user-entered and not fetched from official series; elasticity is descriptive and does not establish causation; working capital uses a 365-day operating-cycle approximation; WDV is a mathematical declining-balance estimate, not a statutory tax or accounting schedule; FX output excludes live quote movement, taxes and intermediary deductions. Independent accounting, lending, economic-series and foreign-exchange review remains outstanding.
 
-The active combined Phase 4–7 work package now has **109 registered modules** (Phase 4 = 29, Phase 5 = 12, Phase 6 = 27, Phase 7 = 41). This is a registered-module count, not a phase-completion or professional-verification claim.
+The active combined Phase 4–7 work package now has **119 registered modules** (Phase 4 = 32, Phase 5 = 12, Phase 6 = 34, Phase 7 = 41). This is a registered-module count, not a phase-completion or professional-verification claim.
+
+
+## Registry reconciliation and full calculation-core coverage — 11 December 2026
+
+A direct parse of the active JavaScript registry identified **141 unique calculator IDs**: 11 foundational objects declared in the initial `M` array, 121 earlier `addM()` modules, and nine Finance & Economics additions. The former 121 figure had counted only `addM()` calls and omitted the 11 foundational modules. The nine RCC modules and the nine new Finance batch modules have been moved into the calculation-core section evaluated by `calculations.test.js`; the test harness now loads all 141 registered modules rather than silently excluding modules declared after its former cutoff.
+
+The active Phase 4–7 work package now has 119 registered modules: Finance & Economics 32, Business & Management 12, Mechanical Engineering 34, and Civil/Structural/Construction 41. The nine new Finance tools have deterministic reference vectors and additional boundary/invalid-input coverage. This count is registration only; formula sources and independent professional verification remain separate lifecycle gates.
