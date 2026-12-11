@@ -34,7 +34,14 @@ const LEGACY_CATEGORY_MAP=Object.freeze({
  GST:['finance','GST & Indirect Tax'],
  Finance:['finance','Loans & EMI'],
  Costing:['finance','Costing, Pricing & Profit'],
- 'Interest & Investments':['finance','Investments & Returns']
+ 'Interest & Investments':['finance','Investments & Returns'],
+ 'Business Finance & Cash Flow':['finance','Business Finance & Cash Flow'],
+ 'Accounting & Bookkeeping':['finance','Accounting & Bookkeeping'],
+ 'Inventory & Working Capital':['business-management','Inventory & Working Capital'],
+ 'Percentages & Ratios':['mathematics','Percentages & Ratios'],
+ 'Statistics & Probability':['mathematics','Statistics & Probability'],
+ Algebra:['mathematics','Algebra'],
+ 'Geometry & Mensuration':['mathematics','Geometry & Mensuration']
 });
 const mainCategoryOf=m=>(LEGACY_CATEGORY_MAP[m.cat]||['mechanical-engineering','Machine Design'])[0];
 const subcategoryOf=m=>(LEGACY_CATEGORY_MAP[m.cat]||['mechanical-engineering','Machine Design'])[1];
