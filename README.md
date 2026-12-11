@@ -121,7 +121,7 @@ Phases 4–7 are being developed as the current combined work package, as reques
 
 ## SGRcalc parent categories and 2,000-calculator programme
 
-The public-facing product name is **SGRcalc**. The GitHub repository remains `mechanicalc` so existing repository and Pages links continue to work.
+The public-facing product and GitHub repository are **SGRcalc**. Repository: `bobthebuilder5513/SGRcalc`. GitHub Pages: `https://bobthebuilder5513.github.io/SGRcalc/`.
 
 The catalogue now uses a parent → subcategory hierarchy with 16 main categories and 133 subcategories. Finance is one main category and contains GST & Indirect Tax, Income Tax, Loans & EMI, Banking, Accounting, Economics, Investments, Business Finance, Costing & Pricing, Payroll, Insurance and Foreign Exchange. GST and loans are not separate top-level categories.
 
