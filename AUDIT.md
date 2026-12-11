@@ -72,13 +72,13 @@ The root solver is numerical and depends on the selected interval, sampling dens
 - Replaced the former flat industry taxonomy in the active application with 16 parent categories and 132 subcategories.
 - Finance is now a single parent containing GST, income tax, loans/EMI, banking, accounting, economics, investment, business finance, costing, payroll, insurance and foreign exchange.
 - The first page now provides direct launch cards for the existing Basic Calculator and GST invoice calculator.
-- All 46 existing calculator modules are mapped into parent and child categories. The mapping is not a formula verification.
+- All 50 existing calculator modules are mapped into parent and child categories. The mapping is not a formula verification.
 - Added 2,000 unique planned backlog records. These are not functional calculators and are not counted as implemented. Each must pass formula, unit, domain, source and independent-test gates before publication.
 - CI is being updated to validate the new parent/child taxonomy, the 2,000-record backlog and the browser workflows for Basic Calculator, GST and Finance subcategories.
 
 ### Current implementation truth
 
-- Existing functional registry: 46 calculators.
+- Existing functional registry: 50 calculators.
 - Parent categories: 16.
 - Subcategories: 132.
 - Planned backlog records: 2,000.
@@ -87,3 +87,17 @@ The root solver is numerical and depends on the selected interval, sampling dens
 ### Remaining work
 
 The next work is to migrate existing calculators into the formal registry, audit all existing formulas and implement backlog calculators in real batches. A planned record must never be displayed as a working calculator. Engineering, structural, electrical, medical and regulated outputs need domain-specific validation and qualified review where applicable.
+
+
+## SGRcalc 0.7.0 — Finance calculator batch
+
+Added four deterministic Finance calculators to the working registry:
+
+1. Simple interest and future value.
+2. Compound interest and future value with selectable compounding frequency.
+3. Break-even volume, sales and target-profit volume.
+4. Gross profit, gross margin and markup.
+
+Each new module includes explicit inputs, assumptions, a reference case and a source basis. Simple and compound interest formulas reference OpenStax Contemporary Mathematics §§6.3–6.4. Break-even and contribution-margin formulas reference OpenStax Principles of Accounting, Volume 2, Chapter 3. The formulas are simplified financial models and do not include tax, fees, jurisdiction-specific accounting treatment or investment suitability advice.
+
+Current functional calculator count: 50. Planned backlog remains 2,000 and is not included in the working count.
