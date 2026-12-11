@@ -85,3 +85,13 @@ The references above are a review roadmap, not evidence that each formula has al
 - **Loan balance:** `P(1+r)^k − EMI × [((1+r)^k − 1) / r]`; zero-rate case uses straight-line principal reduction. Assumes fixed rate and equal monthly instalments.
 
 Reference basis: standard corporate-finance and time-value-of-money methods; validate cash-flow definitions, tax treatment and financing assumptions for each real investment decision.
+
+
+## Finance and working-capital batch — SGRcalc 0.9.0
+
+- **Simple payback:** \`Initial investment / Annual net cash inflow\`. Assumes a constant positive inflow and ignores discounting and cash flows after recovery.
+- **Straight-line depreciation:** \`(Asset cost − Salvage value) / Useful life\`. Book value is cost less accumulated depreciation; tax conventions, impairment and component accounting are excluded.
+- **Inventory turnover:** \`COGS / Average inventory\`; days inventory = \`365 / turnover\`. Inputs must cover the same period and valuation basis.
+- **Liquidity ratios:** current ratio = \`Current assets / Current liabilities\`; quick ratio = \`(Current assets − Inventory) / Current liabilities\`; working capital = \`Current assets − Current liabilities\`. The quick ratio excludes inventory only in this simplified calculation.
+
+Reference basis: OpenStax Principles of Accounting volumes 1 and 2 for depreciation, inventory and liquidity-ratio concepts; conventional corporate-finance payback definition. Tool outputs are analytical ratios, not a substitute for accounting policy or statutory reporting.
