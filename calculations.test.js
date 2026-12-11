@@ -474,3 +474,26 @@ test('tile quantity accounts for grout module and wastage', () => {
   assert.equal(r.out[3][1],61);
   assert.throws(()=>m.run({L:5,W:4,tl:0,tw:600,joint:3,waste:10}),/greater than zero/);
 });
+
+
+test('Phase 4 finance batch: rate, savings and loan tools pass independent boundary checks',()=>{
+ const ear=M.find(x=>x.id==='effective-annual-rate');
+ assert.ok(Math.abs(ear.run({rate:0,periods:12}).out[0][1])<1e-12);
+ assert.throws(()=>ear.run({rate:12,periods:0}),/period|greater|at least/i);
+ const goal=M.find(x=>x.id==='savings-goal-monthly');
+ assert.equal(goal.run({target:100000,current:200000,rate:6,months:24}).out[0][1],0);
+ const maxLoan=M.find(x=>x.id==='max-loan-from-emi');
+ assert.equal(maxLoan.run({emi:10000,rate:0,months:12}).out[0][1],120000);
+ assert.throws(()=>maxLoan.run({emi:0,rate:9,months:120}),/greater than zero/i);
+ const prepay=M.find(x=>x.id==='loan-prepayment-impact');
+ assert.equal(prepay.run({P:1000000,rate:12,emi:20000,prepay:100000}).out[2][1],9);
+ assert.throws(()=>prepay.run({P:100000,rate:12,emi:10000,prepay:100001}),/cannot exceed/i);
+ assert.throws(()=>prepay.run({P:100000,rate:12,emi:500,prepay:0}),/must exceed/i);
+ const extra=M.find(x=>x.id==='loan-extra-monthly-payment');
+ assert.ok(extra.run({P:1000000,rate:12,emi:20000,extra:2000}).out[3][1]>0);
+ const payback=M.find(x=>x.id==='discounted-payback-five-year');
+ const noRecovery=payback.run({initial:100000,rate:10,cf1:1000,cf2:1000,cf3:1000,cf4:1000,cf5:1000});
+ assert.equal(noRecovery.out[0][1],-1);
+ assert.equal(noRecovery.out[1][1],0);
+ assert.ok(Math.abs(noRecovery.out[2][1]-(-100000+1000/1.1+1000/1.1**2+1000/1.1**3+1000/1.1**4+1000/1.1**5))<1e-7);
+});
