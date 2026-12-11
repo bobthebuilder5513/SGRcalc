@@ -118,20 +118,24 @@ function library(){
  const rows=categoryCatalog(),backlog=window.MCCalculatorBacklog||[];
  main.innerHTML=head('Calculator categories',`Browse one main category, choose a subcategory, and search within that area. GST, loans, economics, accounting and costing are grouped under Finance.`,'SGRCALC · CATEGORY LIBRARY')+
  `<div class="mx-library-tools"><div class="mx-f"><label for="lq">Search all working calculators</label><input id="lq" class="mx-in" type="search" autocomplete="off" placeholder="Search calculator name, formula or keyword" value="${E(lib.q)}"></div><label class="mx-chk"><input type="checkbox" id="lf"${lib.fav?' checked':''}> Favorites only</label><label class="mx-sort">Sort <select id="ls" class="mx-in"><option value="az">Name A–Z</option><option value="cat"${lib.sort==='cat'?' selected':''}>Subcategory</option></select></label></div>
- <section class="mx-industry-browser"><div class="mx-f"><label for="iq">Find a main category or subcategory</label><input id="iq" class="mx-in" type="search" autocomplete="off" placeholder="Search Finance, GST, loans, economics…" value="${E(lib.industryQ)}"></div><div class="mx-category-strip" id="lc" aria-label="Main categories"></div></section>
- <section class="mx-category-context" aria-live="polite"><div><strong id="mx-cat-name">All categories</strong><small id="mx-cat-subcats">Select a main category to see its subcategories.</small></div><div class="mx-f"><label for="lcq">Search within selected category</label><input id="lcq" class="mx-in" type="search" autocomplete="off" placeholder="Select a main category first" value="${E(lib.catQ)}" disabled></div></section>
- <div class="mx-category-strip mx-subcategory-strip" id="mx-subcategories" aria-label="Subcategories"></div>
+ <section class="mx-industry-browser mx-filter-grid" aria-label="Category filters">
+ <div class="mx-f"><label for="lcat">Main category</label><select id="lcat" class="mx-in"></select></div>
+ <div class="mx-f"><label for="lsub">Subcategory</label><select id="lsub" class="mx-in" disabled></select></div>
+ <div class="mx-f"><label for="lcq">Search within selection</label><input id="lcq" class="mx-in" type="search" autocomplete="off" placeholder="Choose a category first" value="${E(lib.catQ)}" disabled></div>
+ <p id="mx-cat-desc" class="mx-category-description">Choose a main category to narrow the calculator list. You can also search all calculators above.</p>
+ </section>
  <div class="mx-list-head"><strong id="ln" role="status"></strong><span>Only implemented calculators open. Planned entries remain in the build backlog until formulas and tests are complete.</span></div><div id="lg" class="mx-list" aria-label="Available calculators"></div>`;
- const hay=m=>(m.name+' '+m.cat+' '+m.f+' '+(m.kw||[]).map(r=>r.source).join(' ')).toLowerCase();
+ const hay=m=>(m.name+' '+m.cat+' '+(categoryCatalog().find(c=>c.id===mainCategoryOf(m))?.name||'')+' '+(subcategoryOf(m)||'')+' '+m.f+' '+(m.kw||[]).map(r=>r.source).join(' ')).toLowerCase();
  const base=()=>{const t=lib.q.toLowerCase().split(/\s+/).filter(Boolean),f=favorites();return M.filter(m=>t.every(x=>hay(m).includes(x))&&(!lib.fav||f.includes(m.id)))};
  redraw=()=>{
-  const b=base(),f=favorites(),terms=lib.industryQ.toLowerCase().split(/\s+/).filter(Boolean),localTerms=lib.catQ.toLowerCase().split(/\s+/).filter(Boolean),selected=rows.find(c=>c.id===lib.cat);
+  const b=base(),f=favorites(),localTerms=lib.catQ.toLowerCase().split(/\s+/).filter(Boolean),selected=rows.find(c=>c.id===lib.cat);
   const list=b.filter(m=>(!lib.cat||mainCategoryOf(m)===lib.cat)&&(!lib.subcat||subcategoryOf(m)===lib.subcat)&&localTerms.every(x=>hay(m).includes(x))).sort((a,c)=>lib.sort==='cat'?subcategoryOf(a).localeCompare(subcategoryOf(c))||a.name.localeCompare(c.name):a.name.localeCompare(c.name));
-  const visible=rows.filter(cat=>terms.every(t=>(cat.name+' '+cat.description+' '+cat.subcategories.join(' ')).toLowerCase().includes(t)));
-  $('#lc').innerHTML=[['','All categories',b.length],...visible.map(cat=>[cat.id,cat.name,b.filter(m=>mainCategoryOf(m)===cat.id).length])].map(([id,label,n])=>`<button type="button" class="mx-chip" data-cat="${E(id)}" aria-pressed="${lib.cat===id}"><span>${E(label)}</span><b>${n}</b></button>`).join('')||'<p class="mx-empty">No categories match that search.</p>';
-  $('#mx-cat-name').textContent=selected?selected.name:'All categories';$('#mx-cat-subcats').textContent=selected?selected.description:'Select a main category to see its subcategories.';
-  $('#lcq').disabled=!selected;$('#lcq').placeholder=selected?'Search working calculators in '+selected.name:'Select a main category first';
-  $('#mx-subcategories').innerHTML=(selected?[['','All subcategories',b.filter(m=>mainCategoryOf(m)===selected.id).length,backlog.filter(p=>p.categoryId===selected.id).length],...selected.subcategories.map(sub=>[sub,sub,b.filter(m=>mainCategoryOf(m)===selected.id&&subcategoryOf(m)===sub).length,backlog.filter(p=>p.categoryId===selected.id&&p.subcategory===sub).length])]:[]).map(([id,label,active,planned])=>`<button type="button" class="mx-chip" data-subcat="${E(id)}" aria-pressed="${lib.subcat===id}"><span>${E(label)}</span><b>${active} active · ${planned} planned</b></button>`).join('');
+  $('#lcat').innerHTML=[['','All categories'],...rows.map(cat=>[cat.id,cat.name])].map(([id,label])=>`<option value="${E(id)}">${E(label)}</option>`).join('');
+  $('#lcat').value=lib.cat;
+  $('#lsub').innerHTML=(selected?[['','All subcategories'],...selected.subcategories.map(sub=>[sub,sub])]:[['','Choose a main category']]).map(([id,label])=>`<option value="${E(id)}">${E(label)}</option>`).join('');
+  $('#lsub').disabled=!selected;$('#lsub').value=selected?lib.subcat:'';
+  $('#lcq').disabled=!selected;$('#lcq').placeholder=selected?'Search working calculators in '+selected.name:'Choose a category first';
+  $('#mx-cat-desc').textContent=selected?selected.description:'Choose a main category to narrow the calculator list. You can also search all calculators above.';
   $('#ln').textContent=`${list.length} working calculators shown · ${M.length} currently implemented`;
   const plannedList=selected&&lib.subcat?backlog.filter(p=>p.categoryId===selected.id&&p.subcategory===lib.subcat&&localTerms.every(x=>(p.name+' '+p.subcategory).toLowerCase().includes(x))):[];
   const workingHtml=list.map(m=>{const on=f.includes(m.id);return `<div class="mx-list-row"><a class="mx-list-link" href="#/tool/${E(m.id)}"><span class="mx-list-cat">${E(mainCategoryOf(m))} · ${E(subcategoryOf(m))}</span><strong>${E(m.name)}</strong><code>${E(m.f)}</code><small>${m.in.length} inputs</small></a><button class="mx-fav${on?' on':''}" data-fav="${E(m.id)}" aria-pressed="${on}" aria-label="Favorite: ${E(m.name)}">${ic('star')}</button><a class="mx-open" href="#/tool/${E(m.id)}">Open calculator →</a></div>`}).join('');
@@ -139,8 +143,9 @@ function library(){
   const emptyHtml=!list.length&&!plannedList.length?`<div class="mx-empty"><strong>${selected?(lib.subcat?'No calculators match this subcategory search.':'Choose a subcategory to inspect its planned calculator list.'):'No calculators match these filters.'}</strong><p>Planned entries are tracked separately and cannot be run until implemented and tested.</p><button class="mx-b" data-clr>Clear filters</button></div>`:'';
   $('#lg').innerHTML=workingHtml+plannedHtml+emptyHtml;
  };
- main.oninput=e=>{const t=e.target;if(t.id==='lq')lib.q=t.value;else if(t.id==='iq')lib.industryQ=t.value;else if(t.id==='lcq')lib.catQ=t.value;else if(t.id==='lf')lib.fav=t.checked;else if(t.id==='ls')lib.sort=t.value;else return;redraw()};
- main.onclick=e=>{const b=e.target.closest('[data-cat]');if(b){lib.cat=b.dataset.cat;lib.subcat='';lib.catQ='';redraw();return}const sub=e.target.closest('[data-subcat]');if(sub){lib.subcat=lib.subcat===sub.dataset.subcat?'':sub.dataset.subcat;redraw();return}if(e.target.closest('[data-clr]')){lib={q:'',cat:'',subcat:'',catQ:'',industryQ:'',fav:false,sort:'az'};library();return}clicks(e)};
+ const filterChange=e=>{const t=e.target;if(t.id==='lq')lib.q=t.value;else if(t.id==='lcat'){lib.cat=t.value;lib.subcat='';lib.catQ=''}else if(t.id==='lsub')lib.subcat=t.value;else if(t.id==='lcq')lib.catQ=t.value;else if(t.id==='lf')lib.fav=t.checked;else if(t.id==='ls')lib.sort=t.value;else return;redraw()};
+ main.oninput=filterChange;main.onchange=filterChange;
+ main.onclick=e=>{if(e.target.closest('[data-clr]')){lib={q:'',cat:'',subcat:'',catQ:'',industryQ:'',fav:false,sort:'az'};library();return}clicks(e)};
  redraw();
 }
 
