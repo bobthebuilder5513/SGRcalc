@@ -126,10 +126,10 @@ function library(){
  </section>
  <div class="mx-list-head"><strong id="ln" role="status"></strong><span>Only implemented calculators open. Planned entries remain in the build backlog until formulas and tests are complete.</span></div><div id="lg" class="mx-list" aria-label="Available calculators"></div>`;
  const hay=m=>(m.name+' '+m.cat+' '+(categoryCatalog().find(c=>c.id===mainCategoryOf(m))?.name||'')+' '+(subcategoryOf(m)||'')+' '+m.f+' '+(m.kw||[]).map(r=>r.source).join(' ')).toLowerCase();
- const base=()=>{const t=lib.q.toLowerCase().split(/\s+/).filter(Boolean),f=favorites();return M.filter(m=>t.every(x=>hay(m).includes(x))&&(!lib.fav||f.includes(m.id)))};
+ const base=()=>{const t=lib.q.toLowerCase().split(/\s+/).filter(Boolean),f=favorites();return M.filter(m=>!!mainCategoryOf(m)&&!!subcategoryOf(m)&&t.every(x=>hay(m).includes(x))&&(!lib.fav||f.includes(m.id)))};
  redraw=()=>{
   const b=base(),f=favorites(),localTerms=lib.catQ.toLowerCase().split(/\s+/).filter(Boolean),selected=rows.find(c=>c.id===lib.cat);
-  const list=b.filter(m=>(!lib.cat||mainCategoryOf(m)===lib.cat)&&(!lib.subcat||subcategoryOf(m)===lib.subcat)&&localTerms.every(x=>hay(m).includes(x))).sort((a,c)=>lib.sort==='cat'?subcategoryOf(a).localeCompare(subcategoryOf(c))||a.name.localeCompare(c.name):a.name.localeCompare(c.name));
+  const list=b.filter(m=>(!lib.cat||mainCategoryOf(m)===lib.cat)&&(!lib.subcat||subcategoryOf(m)===lib.subcat)&&localTerms.every(x=>hay(m).includes(x))).sort((a,c)=>lib.sort==='cat'?String(subcategoryOf(a)||'').localeCompare(String(subcategoryOf(c)||''))||a.name.localeCompare(c.name):a.name.localeCompare(c.name));
   $('#lcat').innerHTML=[['','All categories'],...rows.map(cat=>[cat.id,cat.name])].map(([id,label])=>`<option value="${E(id)}">${E(label)}</option>`).join('');
   $('#lcat').value=lib.cat;
   $('#lsub').innerHTML=(selected?[['','All subcategories'],...selected.subcategories.map(sub=>[sub,sub])]:[['','Choose a main category']]).map(([id,label])=>`<option value="${E(id)}">${E(label)}</option>`).join('');
