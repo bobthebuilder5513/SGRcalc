@@ -1,6 +1,6 @@
-# MechaniCalc
+# SGRcalc
 
-MechaniCalc is a deterministic scientific, mechanical and industrial calculation workbench. It is designed as an expandable engineering calculation registry: each calculation has named inputs, explicit units, a formula, calculation steps, outputs, assumptions, limitations and regression tests.
+SGRcalc is a deterministic scientific, mechanical and industrial calculation workbench. It is designed as an expandable engineering calculation registry: each calculation has named inputs, explicit units, a formula, calculation steps, outputs, assumptions, limitations and regression tests.
 
 ## Current calculation library
 
@@ -79,10 +79,24 @@ SECURITY.md                        Security notes
 .github/workflows/deploy.yml       Test and GitHub Pages deployment
 ```
 
-## Universal Calculator Ecosystem
+## SGRcalc parent categories and 2,000-calculator programme
 
-The application now includes a searchable taxonomy of **50 industries and 250 subcategories**. The home screen lets users search and open an industry; the Industries & Tools library supports three distinct filters: global calculator search, industry/subcategory search, and search within the selected industry. Existing working calculators are mapped into their relevant industries. Industries without a published calculator remain visible as catalogue areas and are not counted as implemented tools.
+The public-facing product name is **SGRcalc**. The GitHub repository remains `mechanicalc` so existing repository and Pages links continue to work.
 
-The taxonomy lives in `src/catalog/industries.json`. The registry contract in `src/catalog/registry.schema.json` requires explicit inputs, outputs, formula assumptions, independent tests, source records and limitations. Calculator lifecycle states are `planned`, `in-development`, `implemented`, `tested`, `verified` and `published`.
+The catalogue now uses a parent → subcategory hierarchy with 16 main categories and 132 subcategories. Finance is one main category and contains GST & Indirect Tax, Income Tax, Loans & EMI, Banking, Accounting, Economics, Investments, Business Finance, Costing & Pricing, Payroll, Insurance and Foreign Exchange. GST and loans are not separate top-level categories.
 
-Run `npm test` for the existing calculation regression suite and catalogue contract tests. Run `npm run catalog:check` to validate the 50-industry taxonomy. The 2,000+ calculator target remains a development objective; it is not the current implemented count. New tools must pass the documented formula, source, edge-case and independent-reference gates before publication.
+The home page opens with two quick tools: the existing Basic Calculator and the existing GST invoice calculator. The remaining parent categories are browsable and searchable. The category library lets users choose a main category, choose one of its subcategories, and search within that parent.
+
+`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently retains its 46 existing registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
+
+The registry contract lives in `src/catalog/registry.schema.json`. Calculator lifecycle states are `planned`, `in-development`, `implemented`, `tested`, `verified` and `published`. Run `npm test` and `npm run catalog:check` before deployment.
+
+## Development sequence
+
+1. Audit and map all 46 existing calculations into the new parent/child taxonomy.
+2. Finish formula, units, domain, source and independent-reference review of the existing library.
+3. Implement calculators from the 2,000-entry backlog in tested batches, starting with Finance and everyday tools, then Mathematics, engineering, construction, manufacturing, science and other domains.
+4. Release each batch only after deterministic tests, browser tests and review of assumptions and limitations.
+5. Keep the implemented count separate from the planned backlog count at all times.
+
+The 2,000-calculator objective is a committed product target, not a claim that 2,000 functional tools already exist. The site must never return invented numeric results for an unimplemented entry.
