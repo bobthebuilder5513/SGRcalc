@@ -838,6 +838,7 @@ refByCat['Finance']='Standard fixed-payment loan amortization and time-value-of-
 refByCat['Interest & Investments']='OpenStax Contemporary Mathematics, compound interest and annuities; standard time-value-of-money relations. Product-specific deposit terms and taxes are excluded.';
 const financeLoanRun=(principal,annualRate,monthlyPayment)=>{
  if(annualRate<0||!Number.isFinite(annualRate))throw Error('Annual interest rate cannot be negative or non-finite.');
+ const monthlyRate=annualRate/1200;
  if(principal<=0)return{months:0,interest:0};
  let balance=principal,interest=0,months=0;
  while(balance>1e-7&&months<1200){
