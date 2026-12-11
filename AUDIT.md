@@ -129,7 +129,7 @@ Functional registry count after this batch: **88** (82 existing + 6 added). The 
 
 ## SGRcalc 0.16.0 — Concrete Technology core phase complete (December 2026)
 
-The functional registry now contains **103 calculators**: 88 before this release plus 15 new Concrete Technology calculators.
+The active registry contains **92 unique calculator modules** after this release. The previous README count was stale; the current count was reconciled against the live registry IDs. This release added 15 Concrete Technology modules.
 
 ### Fifteen calculators added
 
