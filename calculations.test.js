@@ -321,3 +321,33 @@ test('debt-to-equity and debt ratio disclose the capital structure basis', () =>
   assert.equal(r.out[1][1],60);
   assert.throws(()=>m.run({debt:600000,equity:0}),/greater than zero/);
 });
+
+
+test('percentage change distinguishes increase from decrease', () => {
+  const m=M.find(x=>x.id==='percentage-change');
+  assert.equal(m.run({old:80,next:100}).out[1][1],25);
+  assert.equal(m.run({old:100,next:80}).out[1][1],-20);
+  assert.throws(()=>m.run({old:0,next:10}),/greater than zero/);
+});
+test('weighted average respects weights and supports negative values', () => {
+  const m=M.find(x=>x.id==='weighted-average');
+  assert.equal(m.run({v1:80,w1:20,v2:90,w2:30,v3:70,w3:50}).out[0][1],78);
+  assert.equal(m.run({v1:-10,w1:1,v2:10,w2:1,v3:0,w3:0}).out[0][1],0);
+  assert.throws(()=>m.run({v1:1,w1:0,v2:2,w2:0,v3:3,w3:0}),/weight must be greater/);
+});
+test('ratio simplifier reduces terms and allocates an optional total', () => {
+  const m=M.find(x=>x.id==='ratio-simplifier');
+  const r=m.run({A:24,B:36,total:100});
+  assert.equal(r.out[0][1], '2:3');
+  assert.ok(Math.abs(r.out[4][1]-40)<1e-10);
+  assert.ok(Math.abs(r.out[5][1]-60)<1e-10);
+  assert.throws(()=>m.run({A:0,B:5,total:100}),/greater than zero/);
+});
+test('arithmetic sequence returns correct nth term and finite sum', () => {
+  const m=M.find(x=>x.id==='arithmetic-sequence');
+  const r=m.run({a:3,d:4,n:10});
+  assert.equal(r.out[0][1],39);
+  assert.equal(r.out[1][1],210);
+  assert.equal(m.run({a:10,d:-2,n:5}).out[1][1],30);
+  assert.throws(()=>m.run({a:1,d:1,n:0}),/positive integer/);
+});
