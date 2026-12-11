@@ -235,3 +235,31 @@ test('advanced user-interface modules load and graph renderer emits SVG', () => 
   assert.match(svg, /<svg/);
   assert.match(svg, /polyline/);
 });
+
+
+test('CAGR calculator matches annualized growth reference and supports declining value', () => {
+  const m=M.find(x=>x.id==='cagr');
+  assert.ok(Math.abs(m.run({start:100000,end:180000,years:3}).out[0][1]-21.6440399115)<1e-8);
+  assert.ok(m.run({start:100,end:80,years:2}).out[0][1]<0);
+});
+test('ROI calculator distinguishes gain from return percentage', () => {
+  const m=M.find(x=>x.id==='roi');
+  const r=m.run({cost:250000,value:310000});
+  assert.equal(r.out[0][1],60000);
+  assert.equal(r.out[1][1],24);
+  assert.throws(()=>m.run({cost:0,value:100}),/positive|greater than 0/i);
+});
+test('five-year NPV calculator discounts each year-end cash flow', () => {
+  const m=M.find(x=>x.id==='npv-five-year');
+  const r=m.run({initial:100000,rate:10,cf1:30000,cf2:35000,cf3:40000,cf4:45000,cf5:50000});
+  assert.ok(Math.abs(r.out[1][1]-48032.61078788704)<1e-6);
+  const zero=m.run({initial:100,rate:0,cf1:20,cf2:20,cf3:20,cf4:20,cf5:20});
+  assert.equal(zero.out[1][1],0);
+});
+test('loan outstanding balance matches amortization and validates payment count', () => {
+  const m=M.find(x=>x.id==='loan-balance');
+  const r=m.run({P:1000000,rate:9,months:120,paid:24});
+  assert.ok(Math.abs(r.out[1][1]-864669.0519149201)<1e-5);
+  assert.equal(m.run({P:1200,rate:0,months:12,paid:6}).out[1][1],600);
+  assert.throws(()=>m.run({P:100000,rate:9,months:12,paid:13}),/cannot exceed/);
+});
