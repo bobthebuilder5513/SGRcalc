@@ -497,3 +497,32 @@ test('Phase 4 finance batch: rate, savings and loan tools pass independent bound
  assert.equal(noRecovery.out[1][1],0);
  assert.ok(Math.abs(noRecovery.out[2][1]-(-100000+1000/1.1+1000/1.1**2+1000/1.1**3+1000/1.1**4+1000/1.1**5))<1e-7);
 });
+
+
+test('Phases 5–7 batch: business, mechanical and civil tools validate domains',()=>{
+ const commission=M.find(x=>x.id==='sales-commission-tiered');
+ assert.equal(commission.run({sales:500000,quota:1000000,base:2,accelerator:4}).out[0][1],10000);
+ const roas=M.find(x=>x.id==='marketing-roas-contribution');
+ assert.equal(roas.run({spend:50000,revenue:250000,margin:40}).out[2][1],50000);
+ assert.throws(()=>roas.run({spend:100,revenue:200,margin:101}),/cannot exceed/i);
+ const cac=M.find(x=>x.id==='customer-acquisition-cost');
+ assert.throws(()=>cac.run({spend:1000,customers:0,gross:100}),/greater than zero/i);
+ const funnel=M.find(x=>x.id==='sales-funnel-conversion');
+ assert.throws(()=>funnel.run({leads:100,qualified:80,proposals:90,wins:10}),/non-increasing/i);
+ const bearing=M.find(x=>x.id==='bearing-l10-life');
+ assert.throws(()=>bearing.run({C:30,P:0,p:3,rpm:1500}),/greater than zero/i);
+ const hydraulic=M.find(x=>x.id==='hydraulic-cylinder-force-speed');
+ assert.throws(()=>hydraulic.run({bore:50,rod:50,pressure:10,flow:20}),/smaller than bore/i);
+ const pneumatic=M.find(x=>x.id==='pneumatic-cylinder-air-consumption');
+ assert.equal(pneumatic.run({bore:50,rod:20,stroke:500,pressure:6,cycles:0}).out[0][1],0);
+ const jack=M.find(x=>x.id==='screw-jack-torque');
+ assert.throws(()=>jack.run({load:20,lead:6,eff:101,radius:400}),/efficiency/i);
+ const masonry=M.find(x=>x.id==='masonry-mortar-quantity');
+ assert.throws(()=>masonry.run({area:10,wallT:100,blockL:400,blockH:200,blockT:300,joint:10,waste:5,cement:1,sand:6}),/Block volume exceeds/i);
+ const stairs=M.find(x=>x.id==='staircase-concrete-volume');
+ assert.equal(stairs.run({rise:3,riser:.2,tread:.3,width:1.2,waist:.15}).out[0][1],15);
+ const road=M.find(x=>x.id==='road-pavement-layer-quantity');
+ assert.throws(()=>road.run({length:100,width:7,thickness:.15,density:2.4,waste:-1}),/wastage cannot be negative/i);
+ const retaining=M.find(x=>x.id==='retaining-wall-active-pressure');
+ assert.throws(()=>retaining.run({H:5,gamma:18,phi:90,q:10}),/friction angle/i);
+});
