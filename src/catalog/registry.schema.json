@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/bobthebuilder5513/mechanicalc/blob/main/src/catalog/registry.schema.json",
+  "$id": "https://github.com/bobthebuilder5513/SGRcalc/blob/main/src/catalog/registry.schema.json",
   "title": "Universal Calculator Registry Entry",
   "type": "object",
   "required": [
