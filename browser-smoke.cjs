@@ -10,19 +10,30 @@ const { chromium } = require('playwright');
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
     await page.waitForSelector('#mx-app');
     const landing = (await page.locator('#main h1').innerText()).trim();
-    if (landing !== 'All engineering calculators') throw new Error('Visible calculator catalog is not the landing page.');
+    if (landing !== 'Universal Calculator Ecosystem') throw new Error('Universal industry catalogue is not the landing page.');
     const navText = (await page.locator('#mx-nav').innerText()).replace(/\\s+/g, ' ');
-    for (const item of ['All Calculators', 'Find & Filter', 'Calculator', 'Equation Solver', 'Compare & Graph', 'Engineering Studio', 'Unit Converter', 'Formula Builder', 'History']) {
+    for (const item of ['All Calculators', 'Industries & Tools', 'Calculator', 'Equation Solver', 'Compare & Graph', 'Engineering Studio', 'Unit Converter', 'Formula Builder', 'History']) {
       if (!navText.includes(item)) throw new Error('Navigation item is hidden: ' + item);
     }
 
-    await page.waitForSelector('#mx-catalog .mx-catalog-row');
-    const visibleCatalogCount = await page.locator('#mx-catalog .mx-catalog-row').count();
-    if (visibleCatalogCount < 40) throw new Error('Visible calculator catalog is incomplete: ' + visibleCatalogCount);
+    await page.waitForSelector('#mx-industry-grid .mx-industry-card');
+    const visibleIndustryCount = await page.locator('#mx-industry-grid .mx-industry-card').count();
+    if (visibleIndustryCount !== 50) throw new Error('Industry catalogue is incomplete: ' + visibleIndustryCount);
+    await page.locator('#mx-industry-home-q').fill('civil');
+    if (await page.locator('#mx-industry-grid .mx-industry-card:not([hidden])').count() < 1) throw new Error('Home industry search did not return a category.');
+    await page.locator('#mx-industry-home-q').fill('');
     await page.locator('#mx-nav a[data-k="eng"]').click();
-    await page.waitForSelector('#lg .mx-list-row');
-    const calculatorCount = await page.locator('#lg .mx-list-row').count();
-    if (calculatorCount < 40) throw new Error('Filterable calculator library is incomplete: ' + calculatorCount);
+    await page.waitForSelector('#lc [data-cat="Mechanical Engineering"]');
+    await page.locator('#iq').fill('mechanical');
+    const matchingIndustries = await page.locator('#lc [data-cat]').count();
+    if (matchingIndustries !== 1) throw new Error('Industry search should isolate Mechanical Engineering: ' + matchingIndustries);
+    await page.locator('#lc [data-cat="Mechanical Engineering"]').click();
+    if ((await page.locator('#mx-cat-name').innerText()).trim() !== 'Mechanical Engineering') throw new Error('Selected industry context did not update.');
+    await page.locator('#lcq').fill('gearbox');
+    if (await page.locator('#lg .mx-list-row').count() < 1) throw new Error('Search within selected industry did not return gearbox tools.');
+    await page.locator('#lc [data-cat=""]').click();
+    await page.locator('#iq').fill('');
+    await page.locator('#lcq').fill('');
     await page.locator('#lq').fill('ball mill critical speed');
     await page.waitForSelector('#lg .mx-list-link');
     await page.locator('#lg .mx-list-link').first().click();
@@ -84,7 +95,7 @@ const { chromium } = require('playwright');
       result: 'PASS',
       landingPage: landing,
       visibleNavigation: navText,
-      visibleCatalogCalculators: visibleCatalogCount,
+      visibleIndustryCategories: visibleIndustryCount,
       libraryCalculators: calculatorCount,
       calculatorWorkspace: calculatorTitle,
       liveCalculationResult: primaryResult,
