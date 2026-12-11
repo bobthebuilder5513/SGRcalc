@@ -1,36 +1,43 @@
-# Universal Calculator Ecosystem — Development Roadmap
+# SGRcalc — Universal Calculator Development Roadmap
 
-## Product direction
-MechaniCalc is the host application for a universal calculator ecosystem spanning the 50 industries in `src/catalog/industries.json`. The catalogue is a taxonomy and planning structure, not a claim that every listed industry already has a working calculator.
+## Product structure
+SGRcalc uses a parent-category → subcategory hierarchy. Finance is one parent and contains GST and indirect tax, income tax, loans and EMI, banking, accounting, economics, investments, business finance, costing and pricing, payroll, insurance, and foreign exchange. Users should not have to navigate to separate top-level categories for GST, economics or loans.
 
-## Current baseline
-- Existing deterministic MechaniCalc library: 46 registered calculators (per current project README).
-- Industry taxonomy: 50 industries and 250 subcategories.
-- Existing application modules and regression tests remain the source of truth for currently implemented calculators.
-- New calculators must be added to the registry only with working logic, input validation, units, outputs, assumptions, limitations, source records and independent reference tests.
+The active taxonomy is `src/catalog/categories.json`: 16 main categories and 132 subcategories.
 
-## Calculator lifecycle
-1. `planned` — scoped and assigned to an industry/subcategory; no working calculation is implied.
-2. `in-development` — formula and implementation being built.
+## Current verified baseline
+- Product-facing name: SGRcalc.
+- Existing functional deterministic calculators: 46.
+- Home page quick actions: Basic Calculator and GST Calculator.
+- Parent categories: 16.
+- Subcategories: 132.
+- Planned calculator backlog: 2,000 unique records in `src/catalog/calculator-backlog.json`.
+- Functional calculator count remains 46 until additional algorithms are implemented and tested.
+
+The 2,000 backlog rows are planning records, not 2,000 working calculators. Do not create fake buttons or return guessed results for planned tools.
+
+## Release lifecycle
+1. `planned` — scoped and assigned to a parent and subcategory.
+2. `in-development` — formula, units, assumptions and implementation being built.
 3. `implemented` — deterministic calculation logic exists.
-4. `tested` — required regression and edge-case tests pass.
+4. `tested` — reference, boundary, invalid-input and extreme-value tests pass.
 5. `verified` — trustworthy source and independent expected-value checks are recorded.
-6. `published` — visible in the production application after quality review.
+6. `published` — visible as a working tool after review.
 
-A calculator must not skip lifecycle gates. Never label a planned category as a completed calculator.
+A calculator must not skip lifecycle gates. Planned records must not be counted as implemented.
 
-## Work sequence
-1. Preserve and regression-test the existing 46 calculator library.
-2. Finish formula/source/assumption audits for existing tools; safety-critical tools receive priority review.
-3. Establish the universal registry, dimensional unit contract, validation and test harness.
-4. Add genuine calculators in batches, starting with mathematics, unit conversion and everyday tools, then civil/construction, structural, mechanical and electrical engineering.
-5. Expand into industrial, scientific, business, healthcare and other industries.
-6. Add technical reference databases, scenario analysis, batch calculations, reports, offline behavior and localization only when each feature is fully functional.
-7. Run automated tests, browser smoke tests, accessibility checks and release checks before publishing.
+## Build programme
+1. Regression-test and migrate all 46 existing calculators into the formal universal registry.
+2. Complete formula, unit, valid-domain, assumptions, limitations, source and independent-reference audits.
+3. Build the Finance parent first, including GST, loans/EMI, accounting, economics, banking, investments and costing.
+4. Build the Mathematics and everyday calculator libraries.
+5. Expand in controlled batches through mechanical, civil/structural, electrical, chemical/process, construction, manufacturing, energy, science, IT, logistics, agriculture, healthcare and education.
+6. Each batch must include functional deterministic code, UI integration, reference cases, edge tests, source records and documentation.
+7. Keep the implemented, tested, verified and planned counts separate and automatically derived from actual registry data.
 
 ## Accuracy and safety
-- Never fabricate formulas, material properties, standards editions or source citations.
+- Never fabricate formulas, material properties, tax rates, standards editions or source citations.
+- Tax and GST calculators must clearly expose assumptions, tax period/jurisdiction and exclusions; do not imply filing or legal advice.
 - Distinguish exact arithmetic from estimates and simplified models.
 - Record units, assumptions, valid domains, limitations, standards editions and source dates.
 - Medical, structural, electrical, fire-protection, pressure-equipment and other safety-critical outputs require qualified professional review and applicable local regulatory verification.
-- The 2,000+ target is a long-term catalogue objective, not the current implemented count.
