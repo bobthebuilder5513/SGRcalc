@@ -8,17 +8,23 @@ const H={home:'home',eng:'library',calc:'calc',solver:'solver',compare:'compare'
 const NAV=[['WORKSPACE',[['home','All Calculators','home'],['eng','Industries & Tools','lib'],['calc','Calculator','calc']]],['ANALYSIS',[['solver','Equation Solver','solve'],['compare','Compare & Graph','cmp'],['studio','Engineering Studio','stu']]],['TOOLS',[['conv','Unit Converter','conv'],['fx','Formula Builder','fx'],['his','History','his']]]];
 const TT={};NAV.forEach(([g,a])=>a.forEach(([k,l])=>TT[k]=[g,l]));
 const cats=()=>[...new Set(M.map(m=>m.cat))];
-const DISCIPLINE_TO_INDUSTRY=Object.freeze({
- Motors:'Electrical Engineering',Gearbox:'Mechanical Engineering',Bearings:'Mechanical Engineering',
- Airflow:'HVAC Engineering',Pumps:'Plumbing Engineering',GST:'Business & Accounting',
- Finance:'Banking & Finance',Costing:'Manufacturing'
+const LEGACY_CATEGORY_MAP=Object.freeze({
+ Motors:['mechanical-engineering','Motors & Drives'],
+ Gearbox:['mechanical-engineering','Gearboxes & Power Transmission'],
+ Bearings:['mechanical-engineering','Bearings & Lubrication'],
+ Airflow:['mechanical-engineering','HVAC & Airflow'],
+ Pumps:['mechanical-engineering','Pumps & Hydraulics'],
+ GST:['finance','GST & Indirect Tax'],
+ Finance:['finance','Loans & EMI'],
+ Costing:['finance','Costing, Pricing & Profit']
 });
-const industryOf=m=>DISCIPLINE_TO_INDUSTRY[m.cat]||m.cat;
-const industryCatalog=()=>window.MCIndustries||[];
+const mainCategoryOf=m=>(LEGACY_CATEGORY_MAP[m.cat]||['mechanical-engineering','Machine Design'])[0];
+const subcategoryOf=m=>(LEGACY_CATEGORY_MAP[m.cat]||['mechanical-engineering','Machine Design'])[1];
+const categoryCatalog=()=>window.MCCategories||[];
 const rel=t=>{const n=new Date(),s=new Date(n.getFullYear(),n.getMonth(),n.getDate()),d=new Date(t);return d>=s?'Today':d>=new Date(+s-864e5)?'Yesterday':d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
 const head=(t,s,e,a='')=>`<div class="mx-ph"><div>${e?`<div class="mx-eb">${e}</div>`:''}<h1>${t}</h1>${s?`<p>${s}</p>`:''}</div><div class="mx-pa">${a}</div></div>`;
 const val=o=>fmt(o[1],o[3]??6);
-let lib={q:'',cat:'',catQ:'',industryQ:'',fav:false,sort:'az'},hf={q:'',t:'all'},cv={c:'Length',v:'1',a:null},redraw=null,lastRes=null,okFn=null;
+let lib={q:'',cat:'',subcat:'',catQ:'',industryQ:'',fav:false,sort:'az'},hf={q:'',t:'all'},cv={c:'Length',v:'1',a:null},redraw=null,lastRes=null,okFn=null;
 /* ---------- health (real: runs every registered regression test) ---------- */
 const health=()=>{let p=0,t=0;const f=[];M.forEach(m=>(m.tests||[]).forEach(([i,k,e,x])=>{t++;try{Math.abs(m.run(i).out[k][1]-e)<=x?p++:f.push(m.name)}catch(_){f.push(m.name)}}));return{p,t,f:[...new Set(f)]}};
 let HL=health();
@@ -34,7 +40,7 @@ window.readIn=m=>{const v={},miss=[];for(const i of m.in){const el=document.getE
 /* ---------- navigation ---------- */
 window.go=t=>{const h='#/'+H[t];location.hash===h?route():location.hash=h};
 window.openMod=(id,pre)=>{fx._pre=pre||null;const h='#/tool/'+id;location.hash===h?route():location.hash=h};
-const mark=(k,t)=>{$$('#mx-nav a').forEach(a=>a.dataset.k===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const [g,l]=TT[k]||[];document.title=(t||l||'Calculators')+' · MechaniCalc'};
+const mark=(k,t)=>{$('#mx-nav a').forEach(a=>a.dataset.k===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const [g,l]=TT[k]||[];document.title=(t||l||'Calculators')+' · SGRcalc'};
 function note(t,k){const m=$('#mx-msg');m.className='mx-note'+(k?' '+k:'');m.innerHTML=`<span>${E(t)}</span><button class="mx-b" data-nx aria-label="Dismiss message">×</button>`}
 function dlg(t,html,ok){okFn=ok||null;$('#mx-dt').textContent=t;$('#mx-db').innerHTML=html;const d=$('#mx-dlg');d.showModal?d.showModal():d.setAttribute('open','')}
 function fail(e){main.innerHTML=head('This workspace could not load','','ERROR')+`<div class="mx-alert" role="alert"><strong>${E(e.message||e)}</strong><p>The rest of the application is unaffected. Use the navigation to continue.</p></div>`}
@@ -44,7 +50,7 @@ const clicks=e=>{const t=e.target,q=s=>t.closest(s);let b;
  if(q('[data-reset]')){m.in.forEach(i=>{const el=document.getElementById('f_'+i.k);if(el)el.value=i.d??(i.opts?i.opts[0]?.[0]??'':'')});calc();return}
  if(b=q('[data-hi]')){reopen(+b.dataset.hi);return}
  if(b=q('[data-open]')){openMod(b.dataset.open);return}
- if(b=q('[data-gocat]')){lib.cat=b.dataset.gocat;lib.q='';lib.catQ='';lib.industryQ='';go('eng');return}
+ if(b=q('[data-gocat]')){lib.cat=b.dataset.gocat;lib.subcat='';lib.q='';lib.catQ='';lib.industryQ='';go('eng');return}
  if(q('[data-diag]')){dlg('Regression test report',selfTest());return}
  if(q('[data-print]')){window.print();return}
  if(q('[data-copy]')&&lastRes){const tx=lastRes.m.name+'\n'+lastRes.res.out.map(o=>`${o[0]}: ${val(o)} ${o[2]}`).join('\n');(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>note('Results copied to clipboard.'),()=>note('Copy is not available in this browser context.','warn'));return}
@@ -54,70 +60,48 @@ const clicks=e=>{const t=e.target,q=s=>t.closest(s);let b;
 function reopen(i){const x=hist()[i];if(!x)return;if(x.mod)openMod(x.mod,x.vals);else if(x.ex){window._ex=x.ex;go('calc')}else go('fx')}
 /* ---------- dashboard (every figure comes from the registry, history or storage) ---------- */
 function dash(){
- const inds=industryCatalog();
- const rows=inds.length?inds:cats().map((name,i)=>({id:'legacy-'+i,name,subcategories:[]}));
- const cards=rows.map(ind=>{
-  const items=M.filter(m=>industryOf(m)===ind.name);
-  const search=(ind.name+' '+(ind.subcategories||[]).join(' ')).toLowerCase();
-  return `<button type="button" class="mx-industry-card" data-gocat="${E(ind.name)}" data-search="${E(search)}">
-   <span class="mx-industry-status">${items.length?items.length+' ACTIVE TOOLS':'INDUSTRY CATALOGUE'}</span>
-   <strong>${E(ind.name)}</strong>
-   <small>${E((ind.subcategories||[]).join(' · ')||'Subcategories being organized')}</small>
-   <span class="mx-industry-open">Explore industry →</span>
-  </button>`;
- }).join('');
- main.innerHTML=head('Universal Calculator Ecosystem',`Explore the calculator library across ${rows.length} industries. Only registered, working calculators are counted as active tools; industries without published tools are shown as catalogue areas.`,'MECHANICALC · UNIVERSAL LIBRARY')+
- `<div class="mx-industry-home-tools"><div class="mx-f"><label for="mx-industry-home-q">Search industries and subcategories</label><input id="mx-industry-home-q" class="mx-in" type="search" autocomplete="off" placeholder="Try mechanical, concrete, GST, solar, HVAC…"></div><span id="mx-industry-home-count">${rows.length} industries · ${M.length} registered calculators</span></div>
+ const rows=categoryCatalog();
+ const cards=rows.map(cat=>{const items=M.filter(m=>mainCategoryOf(m)===cat.id);const search=(cat.name+' '+cat.description+' '+cat.subcategories.join(' ')).toLowerCase();return `<button type="button" class="mx-industry-card" data-gocat="${E(cat.id)}" data-search="${E(search)}"><span class="mx-industry-status">${items.length?items.length+' ACTIVE TOOLS':'CATALOGUE · IN DEVELOPMENT'}</span><strong>${E(cat.name)}</strong><small>${E(cat.subcategories.join(' · '))}</small><span class="mx-industry-open">Explore subcategories →</span></button>`}).join('');
+ main.innerHTML=head('SGRcalc',`A universal calculator workspace. Start with everyday calculations or browse the main categories and their subcategories.`,'SGRCALC · UNIVERSAL CALCULATOR')+
+ `<section class="mx-featured-tools" aria-label="Quick calculators">
+ <button type="button" class="mx-featured-tool" data-go-basic><span class="mx-featured-icon">＋</span><span><strong>Basic Calculator</strong><small>Arithmetic, percentages, powers and scientific functions.</small></span><b>Open calculator →</b></button>
+ <button type="button" class="mx-featured-tool" data-go-gst><span class="mx-featured-icon">%</span><span><strong>GST Calculator</strong><small>Calculate taxable value, CGST, SGST, IGST and invoice total.</small></span><b>Open GST calculator →</b></button>
+ </section>
+ <div class="mx-home-count"><strong>${M.length} working calculators</strong><span>2,000 planned calculator entries · released only after implementation and testing.</span></div>
+ <div class="mx-industry-home-tools"><div class="mx-f"><label for="mx-industry-home-q">Search main categories and subcategories</label><input id="mx-industry-home-q" class="mx-in" type="search" autocomplete="off" placeholder="Try Finance, GST, Loans, Mechanical, Concrete, Solar…"></div><span id="mx-industry-home-count">${rows.length} main categories</span></div>
  <div id="mx-industry-grid" class="mx-industry-grid">${cards}</div>`;
- main.oninput=e=>{if(e.target.id!=='mx-industry-home-q')return;const q=e.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let shown=0;$$('#mx-industry-grid .mx-industry-card').forEach(card=>{const hay=card.dataset.search||'';const visible=q.every(t=>hay.includes(t));card.hidden=!visible;if(visible)shown++});$('#mx-industry-home-count').textContent=`${shown} matching industries · ${M.length} registered calculators`};
- main.onclick=clicks;
+ main.oninput=e=>{if(e.target.id!=='mx-industry-home-q')return;const q=e.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let shown=0;$$('#mx-industry-grid .mx-industry-card').forEach(card=>{const hay=card.dataset.search||'';const visible=q.every(t=>hay.includes(t));card.hidden=!visible;if(visible)shown++});$('#mx-industry-home-count').textContent=`${shown} matching main categories`};
+ main.onclick=e=>{if(e.target.closest('[data-go-basic]')){go('calc');return}if(e.target.closest('[data-go-gst]')){openMod('gst');return}clicks(e)};
 }
+
 /* ---------- library ---------- */
 function library(){
- const inds=industryCatalog();
- const rows=inds.length?inds:cats().map((name,i)=>({id:'legacy-'+i,name,subcategories:[]}));
- main.innerHTML=head('Industries & calculators',`Search the industry catalogue, select an industry, then search within that industry. The current calculator count includes working registered tools only.`,'UNIVERSAL CALCULATOR LIBRARY')+
- `<div class="mx-library-tools">
-  <div class="mx-f"><label for="lq">Search all registered calculators</label><input id="lq" class="mx-in" type="search" autocomplete="off" placeholder="Search by calculator name, formula or discipline" value="${E(lib.q)}"></div>
-  <label class="mx-chk"><input type="checkbox" id="lf"${lib.fav?' checked':''}> Favorites only</label>
-  <label class="mx-sort">Sort <select id="ls" class="mx-in"><option value="az">Name A–Z</option><option value="cat"${lib.sort==='cat'?' selected':''}>Discipline</option></select></label>
- </div>
- <section class="mx-industry-browser">
-  <div class="mx-f"><label for="iq">Search industries and subcategories</label><input id="iq" class="mx-in" type="search" autocomplete="off" placeholder="Find an industry, e.g. civil, solar, agriculture…" value="${E(lib.industryQ)}"></div>
-  <div class="mx-category-strip" id="lc" aria-label="Filter by industry"></div>
- </section>
- <section class="mx-category-context" aria-live="polite">
-  <div><strong id="mx-cat-name">All industries</strong><small id="mx-cat-subcats">Choose an industry to view its subcategories and calculators.</small></div>
-  <div class="mx-f"><label for="lcq">Search within selected industry</label><input id="lcq" class="mx-in" type="search" autocomplete="off" placeholder="Select an industry first" value="${E(lib.catQ)}" disabled></div>
- </section>
- <div class="mx-list-head"><strong id="ln" role="status"></strong><span>Open a registered calculator to enter inputs and inspect its result.</span></div>
- <div id="lg" class="mx-list" aria-label="Available calculators"></div>`;
+ const rows=categoryCatalog();
+ main.innerHTML=head('Calculator categories',`Browse one main category, choose a subcategory, and search within that area. GST, loans, economics, accounting and costing are grouped under Finance.`,'SGRCALC · CATEGORY LIBRARY')+
+ `<div class="mx-library-tools"><div class="mx-f"><label for="lq">Search all working calculators</label><input id="lq" class="mx-in" type="search" autocomplete="off" placeholder="Search calculator name, formula or keyword" value="${E(lib.q)}"></div><label class="mx-chk"><input type="checkbox" id="lf"${lib.fav?' checked':''}> Favorites only</label><label class="mx-sort">Sort <select id="ls" class="mx-in"><option value="az">Name A–Z</option><option value="cat"${lib.sort==='cat'?' selected':''}>Subcategory</option></select></label></div>
+ <section class="mx-industry-browser"><div class="mx-f"><label for="iq">Find a main category or subcategory</label><input id="iq" class="mx-in" type="search" autocomplete="off" placeholder="Search Finance, GST, loans, economics…" value="${E(lib.industryQ)}"></div><div class="mx-category-strip" id="lc" aria-label="Main categories"></div></section>
+ <section class="mx-category-context" aria-live="polite"><div><strong id="mx-cat-name">All categories</strong><small id="mx-cat-subcats">Select a main category to see its subcategories.</small></div><div class="mx-f"><label for="lcq">Search within selected category</label><input id="lcq" class="mx-in" type="search" autocomplete="off" placeholder="Select a main category first" value="${E(lib.catQ)}" disabled></div></section>
+ <div class="mx-category-strip mx-subcategory-strip" id="mx-subcategories" aria-label="Subcategories"></div>
+ <div class="mx-list-head"><strong id="ln" role="status"></strong><span>Only implemented calculators open. Planned entries remain in the build backlog until formulas and tests are complete.</span></div><div id="lg" class="mx-list" aria-label="Available calculators"></div>`;
  const hay=m=>(m.name+' '+m.cat+' '+m.f+' '+(m.kw||[]).map(r=>r.source).join(' ')).toLowerCase();
  const base=()=>{const t=lib.q.toLowerCase().split(/\s+/).filter(Boolean),f=favorites();return M.filter(m=>t.every(x=>hay(m).includes(x))&&(!lib.fav||f.includes(m.id)))};
  redraw=()=>{
-  const b=base(),f=favorites(),industryTerms=lib.industryQ.toLowerCase().split(/\s+/).filter(Boolean),localTerms=lib.catQ.toLowerCase().split(/\s+/).filter(Boolean);
-  const list=b.filter(m=>(!lib.cat||industryOf(m)===lib.cat)&&localTerms.every(x=>hay(m).includes(x))).sort((a,c)=>lib.sort==='cat'?a.cat.localeCompare(c.cat)||a.name.localeCompare(c.name):a.name.localeCompare(c.name));
-  const visibleIndustries=rows.filter(ind=>industryTerms.every(t=>(ind.name+' '+(ind.subcategories||[]).join(' ')).toLowerCase().includes(t)));
-  $('#lc').innerHTML=[['','All industries',b.length],...visibleIndustries.map(ind=>[ind.name,ind.name,b.filter(m=>industryOf(m)===ind.name).length])].map(([c,l,n])=>`<button type="button" class="mx-chip" data-cat="${E(c)}" aria-pressed="${lib.cat===c}"><span>${E(l)}</span><b>${n}</b></button>`).join('')||'<p class="mx-empty">No industries match that search.</p>';
-  const selected=rows.find(ind=>ind.name===lib.cat);
-  $('#mx-cat-name').textContent=selected?selected.name:'All industries';
-  $('#mx-cat-subcats').textContent=selected?(selected.subcategories||[]).join(' · '):'Choose an industry to view its subcategories and calculators.';
-  $('#lcq').disabled=!selected;
-  $('#lcq').placeholder=selected?'Search calculator names, formulas or keywords in '+selected.name:'Select an industry first';
-  if($('#lcq').value!==lib.catQ)$('#lcq').value=lib.catQ;
-  $('#ln').textContent=`${list.length} calculators shown · ${M.length} currently registered`;
-  if(list.length){
-   $('#lg').innerHTML=list.map(m=>{const on=f.includes(m.id);return `<div class="mx-list-row"><a class="mx-list-link" href="#/tool/${E(m.id)}"><span class="mx-list-cat">${E(m.cat)} · ${E(industryOf(m))}</span><strong>${E(m.name)}</strong><code>${E(m.f)}</code><small>${m.in.length} inputs</small></a><button class="mx-fav${on?' on':''}" data-fav="${E(m.id)}" aria-pressed="${on}" aria-label="Favorite: ${E(m.name)}">${ic('star')}</button><a class="mx-open" href="#/tool/${E(m.id)}">Open calculator →</a></div>`}).join('');
-  }else{
-   const message=lib.cat?`No published calculators in ${E(lib.cat)} match these filters.`:'No calculators match these filters.';
-   const sub=selected&&selected.subcategories?.length?`<p>Catalogue subcategories: ${E(selected.subcategories.join(' · '))}</p><p>This industry is listed for development; no unimplemented calculator is presented as functional.</p>`:'<p>Try fewer search terms or clear the current filters.</p>';
-   $('#lg').innerHTML=`<div class="mx-empty"><strong>${message}</strong>${sub}<button class="mx-b" data-clr>Clear filters</button></div>`;
-  }
+  const b=base(),f=favorites(),terms=lib.industryQ.toLowerCase().split(/\s+/).filter(Boolean),localTerms=lib.catQ.toLowerCase().split(/\s+/).filter(Boolean),selected=rows.find(c=>c.id===lib.cat);
+  const list=b.filter(m=>(!lib.cat||mainCategoryOf(m)===lib.cat)&&(!lib.subcat||subcategoryOf(m)===lib.subcat)&&localTerms.every(x=>hay(m).includes(x))).sort((a,c)=>lib.sort==='cat'?subcategoryOf(a).localeCompare(subcategoryOf(c))||a.name.localeCompare(c.name):a.name.localeCompare(c.name));
+  const visible=rows.filter(cat=>terms.every(t=>(cat.name+' '+cat.description+' '+cat.subcategories.join(' ')).toLowerCase().includes(t)));
+  $('#lc').innerHTML=[['','All categories',b.length],...visible.map(cat=>[cat.id,cat.name,b.filter(m=>mainCategoryOf(m)===cat.id).length])].map(([id,label,n])=>`<button type="button" class="mx-chip" data-cat="${E(id)}" aria-pressed="${lib.cat===id}"><span>${E(label)}</span><b>${n}</b></button>`).join('')||'<p class="mx-empty">No categories match that search.</p>';
+  $('#mx-cat-name').textContent=selected?selected.name:'All categories';$('#mx-cat-subcats').textContent=selected?selected.description:'Select a main category to see its subcategories.';
+  $('#lcq').disabled=!selected;$('#lcq').placeholder=selected?'Search working calculators in '+selected.name:'Select a main category first';
+  $('#mx-subcategories').innerHTML=(selected?[['','All subcategories',b.filter(m=>mainCategoryOf(m)===selected.id).length],...selected.subcategories.map(sub=>[sub,sub,b.filter(m=>mainCategoryOf(m)===selected.id&&subcategoryOf(m)===sub).length])]:[]).map(([id,label,n])=>`<button type="button" class="mx-chip" data-subcat="${E(id)}" aria-pressed="${lib.subcat===id}"><span>${E(label)}</span><b>${n}</b></button>`).join('');
+  $('#ln').textContent=`${list.length} working calculators shown · ${M.length} currently implemented`;
+  if(list.length)$('#lg').innerHTML=list.map(m=>{const on=f.includes(m.id);return `<div class="mx-list-row"><a class="mx-list-link" href="#/tool/${E(m.id)}"><span class="mx-list-cat">${E(mainCategoryOf(m))} · ${E(subcategoryOf(m))}</span><strong>${E(m.name)}</strong><code>${E(m.f)}</code><small>${m.in.length} inputs</small></a><button class="mx-fav${on?' on':''}" data-fav="${E(m.id)}" aria-pressed="${on}" aria-label="Favorite: ${E(m.name)}">${ic('star')}</button><a class="mx-open" href="#/tool/${E(m.id)}">Open calculator →</a></div>`}).join('');
+  else $('#lg').innerHTML=`<div class="mx-empty"><strong>${lib.cat?'No implemented calculators in '+E(selected?.name||'this category')+' match these filters.':'No calculators match these filters.'}</strong><p>Planned calculators are in the development backlog and will appear here only when implemented and tested.</p><button class="mx-b" data-clr>Clear filters</button></div>`;
  };
  main.oninput=e=>{const t=e.target;if(t.id==='lq')lib.q=t.value;else if(t.id==='iq')lib.industryQ=t.value;else if(t.id==='lcq')lib.catQ=t.value;else if(t.id==='lf')lib.fav=t.checked;else if(t.id==='ls')lib.sort=t.value;else return;redraw()};
- main.onclick=e=>{const b=e.target.closest('[data-cat]');if(b){const next=b.dataset.cat;lib.cat=lib.cat===next?'':next;lib.catQ='';redraw();return}if(e.target.closest('[data-clr]')){lib={q:'',cat:'',catQ:'',industryQ:'',fav:false,sort:'az'};library();return}clicks(e)};
+ main.onclick=e=>{const b=e.target.closest('[data-cat]');if(b){lib.cat=b.dataset.cat;lib.subcat='';lib.catQ='';redraw();return}const sub=e.target.closest('[data-subcat]');if(sub){lib.subcat=lib.subcat===sub.dataset.subcat?'':sub.dataset.subcat;redraw();return}if(e.target.closest('[data-clr]')){lib={q:'',cat:'',subcat:'',catQ:'',industryQ:'',fav:false,sort:'az'};library();return}clicks(e)};
  redraw();
 }
+
 /* ---------- calculator workspace ---------- */
 function toolView(m,pre={}){
  const fav=favorites().includes(m.id),as=(m.in||[]);
@@ -284,7 +268,7 @@ function shell(){document.body.classList.add('mx');const st=document.createEleme
  const link=([k,l,i])=>`<a href="#/${H[k]}" data-k="${k}">${ic(i)}<span>${E(l)}</span></a>`;
  const all=NAV.flatMap(g=>g[1]);
  const app=document.createElement('div');app.id='mx-app';
- app.innerHTML=`<div id="mx-col"><header id="mx-top"><a class="mx-brand" href="#/home"><span class="mx-mark">Mc</span><span>MechaniCalc</span></a><nav id="mx-nav" aria-label="Main navigation">${all.map(link).join('')}</nav><div class="mx-cmd">${ic('srch')}<input id="mx-q" role="combobox" aria-expanded="false" aria-controls="mx-dd" aria-autocomplete="list" autocomplete="off" aria-label="Search calculators or describe a calculation" placeholder="Search calculators or describe a calculation"><div id="mx-dd" role="listbox" hidden></div></div><button id="mx-th" aria-label="Change theme">${ic('th')}</button></header><div id="mx-msg" role="status" aria-live="polite"></div></div>`;
+ app.innerHTML=`<div id="mx-col"><header id="mx-top"><a class="mx-brand" href="#/home"><span class="mx-mark">SGR</span><span>SGRcalc</span></a><nav id="mx-nav" aria-label="Main navigation">${all.map(link).join('')}</nav><div class="mx-cmd">${ic('srch')}<input id="mx-q" role="combobox" aria-expanded="false" aria-controls="mx-dd" aria-autocomplete="list" autocomplete="off" aria-label="Search calculators or describe a calculation" placeholder="Search calculators or describe a calculation"><div id="mx-dd" role="listbox" hidden></div></div><button id="mx-th" aria-label="Change theme">${ic('th')}</button></header><div id="mx-msg" role="status" aria-live="polite"></div></div>`;
  document.body.prepend(app);$('#mx-col').appendChild(main);main.tabIndex=-1;
  const sk=document.createElement('a');sk.href='#';sk.className='mx-skip';sk.textContent='Skip to content';sk.onclick=e=>{e.preventDefault();main.focus()};document.body.prepend(sk);
  const d=document.createElement('dialog');d.id='mx-dlg';d.setAttribute('aria-labelledby','mx-dt');d.innerHTML='<div class="mx-dh"><h2 id="mx-dt"></h2><button class="mx-b" data-x aria-label="Close">×</button></div><div id="mx-db"></div>';document.body.appendChild(d);
@@ -295,7 +279,7 @@ function shell(){document.body.classList.add('mx');const st=document.createEleme
 }
 
 const catalogStyle=document.createElement('style');
-catalogStyle.textContent=`
+catalogStyle.textContent=`.mx-featured-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}.mx-featured-tool{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;gap:5px 13px;align-items:center;padding:20px;text-align:left;border:1px solid var(--ln);border-radius:15px;background:var(--pn);color:var(--ink)}.mx-featured-tool:hover{border-color:var(--ac);box-shadow:0 9px 24px rgba(15,42,61,.09)}.mx-featured-icon{grid-row:1/3;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:color-mix(in srgb,var(--ac) 12%,var(--pn));color:var(--ac);font:600 24px "IBM Plex Mono",monospace}.mx-featured-tool strong{display:block;font-size:16px}.mx-featured-tool small{display:block;margin-top:3px;color:var(--mut);font-size:12px}.mx-featured-tool>b{grid-column:2;color:var(--ac);font-size:12px}.mx-home-count{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:8px 0;color:var(--mut);font-size:12px}.mx-home-count strong{color:var(--ink);font-size:14px}.mx-subcategory-strip{margin:12px 0;min-height:0}.mx-chip[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 13%,var(--pn));border-color:var(--ac);color:var(--ac)}@media(max-width:650px){.mx-featured-tools{grid-template-columns:1fr}.mx-featured-tool{padding:16px}}
 .mx-industry-home-tools,.mx-industry-browser{display:grid;gap:12px;margin:18px 0;padding:16px;border:1px solid var(--ln);border-radius:14px;background:var(--pn)}
 .mx-industry-home-tools{grid-template-columns:minmax(0,1fr) auto;align-items:end}
 .mx-industry-home-tools>span{font-size:12px;color:var(--mut);padding:10px 2px}
@@ -320,5 +304,5 @@ document.head.appendChild(catalogStyle);
 shell();cmd();window.addEventListener('hashchange',route);
 location.hash?route():(location.hash='#/home');
 window.MCAppBooted=true;
-fetch('./src/catalog/industries.json').then(r=>{if(!r.ok)throw Error('Industry catalogue unavailable');return r.json()}).then(data=>{if(Array.isArray(data)&&data.length===50){window.MCIndustries=data;route()}}).catch(err=>console.warn('Universal industry catalogue was not loaded:',err.message));
+fetch('./src/catalog/categories.json').then(r=>{if(!r.ok)throw Error('Main category catalogue unavailable');return r.json()}).then(data=>{if(Array.isArray(data)&&data.length===16){window.MCCategories=data;route()}}).catch(err=>console.warn('SGRcalc category catalogue was not loaded:',err.message));
 })();
