@@ -248,3 +248,16 @@ Eight calculators were added to the live registry, increasing the count from 141
 The new modules include deterministic reference vectors and boundary checks. Business & Management now has 20 registered modules. The active Phase 4–7 work package contains **127 registered modules**: Finance & Economics 32, Business & Management 20, Mechanical Engineering 34, Civil/Structural/Construction 41.
 
 Model boundaries: CLV is an undiscounted gross-profit approximation; break-even ROAS assumes the entered gross margin is available to cover ad spend; pipeline values are probability-weighted estimates, not booked revenue; gross retention excludes newly acquired customers; sales run-rate assumes a constant daily pace; revenue per employee requires consistent reporting periods; EVM requires an approved baseline and uses EAC = BAC/CPI under a continued-efficiency assumption. The PMI reference is recorded in the Project Management source notes. Independent business/finance review remains separate from regression testing.
+
+
+## 0.22.0 release-gate verification — 11 December 2026
+
+GitHub Actions completed successfully for commit `4da91c43c727579d9c608e31c7355b3b6fda4c20`:
+
+- JavaScript syntax checks: passed.
+- Calculation regression suite: **243 passed, 0 failed**. The suite asserts and loads all 149 live calculator modules and checks finite numeric outputs for every registered reference case.
+- Parent/child taxonomy and all 2,000 planned backlog records: passed.
+- Chromium browser smoke tests: passed; no page errors were reported. The new Business & Management tools were verified in their assigned subcategories.
+- GitHub Pages deployment and live-site verification: passed at `https://bobthebuilder5513.github.io/SGRcalc/`.
+
+These automated checks establish consistency against included reference cases and tested browser workflows. They do not constitute independent professional review or statutory/tax approval.
