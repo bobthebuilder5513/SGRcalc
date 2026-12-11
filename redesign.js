@@ -9,6 +9,7 @@ const NAV=[['WORKSPACE',[['home','Home','home'],['eng','Categories','lib'],['cal
 const TT={};NAV.forEach(([g,a])=>a.forEach(([k,l])=>TT[k]=[g,l]));
 const cats=()=>[...new Set(M.map(m=>m.cat))];
 const LEGACY_CATEGORY_MAP=Object.freeze({
+ 'Electrical Machines':['electrical-electronics','Electrical Machines'],
  Motors:['mechanical-engineering','Motors & Drives'],
  Gearbox:['mechanical-engineering','Gearboxes & Power Transmission'],
  Bearings:['mechanical-engineering','Bearings & Lubrication'],
