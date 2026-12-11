@@ -115,3 +115,13 @@ These are management-analysis ratios. The definition of debt, CFADS and reportin
 - **Arithmetic sequence:** \`aₙ = a₁ + (n−1)d\`; \`Sₙ = n(a₁+aₙ)/2\`. Requires a positive integer term count.
 
 Reference basis: OpenStax Contemporary Mathematics for percentage/proportional reasoning and arithmetic sequences; OpenStax Introductory Statistics for weighted means. These calculators implement the stated mathematical definitions directly.
+
+
+## Mathematics batch 2 — SGRcalc 0.11.0
+
+- **Circle:** diameter = \`2r\`; circumference = \`2πr\`; area = \`πr²\`.
+- **Heron triangle area:** \`s=(a+b+c)/2\`; \`A=√[s(s−a)(s−b)(s−c)]\`. Strict triangle inequality is enforced.
+- **Right triangle:** \`c=√(a²+b²)\`; acute angles use inverse tangent in degrees.
+- **Quadratic roots:** \`Δ=b²−4ac\`; \`x=(−b±√Δ)/(2a)\`. Negative discriminants are represented by real part and imaginary magnitude.
+
+Reference basis: standard Euclidean geometry and algebra relations as covered in OpenStax mathematics texts. Side lengths must use consistent units; geometry assumes ideal Euclidean shapes.
