@@ -1,4 +1,4 @@
-# MechaniCalc engineering and software audit
+# SGRcalc engineering and software audit
 
 **Scope:** review of the supplied single-page prototype and the expanded calculation registry in this release. This is a software/formula implementation review, not an independent professional engineering certification, code compliance assessment, browser penetration test or validation against a complete set of manufacturer data.
 
@@ -81,3 +81,26 @@ The successful GitHub Actions run for commit `3dd08fdc543302dc34d0e8720c9c880c54
 ### Remaining universal-platform work
 
 The taxonomy is not a 2,000-calculator implementation. The existing 46 deterministic calculators remain the current registered calculation library. The next substantial engineering work is to migrate those existing modules into the versioned universal registry, complete source/assumption/domain audits, and add genuinely implemented calculators in tested batches. The 2,000+ objective remains open; no placeholder calculator count is claimed.
+
+
+## SGRcalc 0.6.0 — parent categories and 2,000-entry programme
+
+- Product-facing name changed to SGRcalc. The repository slug remains `mechanicalc` to preserve existing GitHub Pages and repository URLs.
+- Replaced the former flat industry taxonomy in the active application with 16 parent categories and 132 subcategories.
+- Finance is now a single parent containing GST, income tax, loans/EMI, banking, accounting, economics, investment, business finance, costing, payroll, insurance and foreign exchange.
+- The first page now provides direct launch cards for the existing Basic Calculator and GST invoice calculator.
+- All 46 existing calculator modules are mapped into parent and child categories. The mapping is not a formula verification.
+- Added 2,000 unique planned backlog records. These are not functional calculators and are not counted as implemented. Each must pass formula, unit, domain, source and independent-test gates before publication.
+- CI is being updated to validate the new parent/child taxonomy, the 2,000-record backlog and the browser workflows for Basic Calculator, GST and Finance subcategories.
+
+### Current implementation truth
+
+- Existing functional registry: 46 calculators.
+- Parent categories: 16.
+- Subcategories: 132.
+- Planned backlog records: 2,000.
+- Newly implemented calculator algorithms in this release: 0. The release is a navigation, taxonomy and planning correction; it does not turn backlog rows into executable calculations.
+
+### Remaining work
+
+The next work is to migrate existing calculators into the formal registry, audit all existing formulas and implement backlog calculators in real batches. A planned record must never be displayed as a working calculator. Engineering, structural, electrical, medical and regulated outputs need domain-specific validation and qualified review where applicable.
