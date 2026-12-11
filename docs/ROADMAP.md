@@ -54,12 +54,12 @@ Phase 7 combines Civil & Structural Engineering with Construction & Architecture
 
 ## Current verified repository baseline
 
-- Registered deterministic calculator modules in `index.html`: **149 unique IDs**.
+- Registered deterministic calculator modules in `index.html`: **157 unique IDs**.
 - Main categories: **16**.
 - Subcategories: **133**.
 - Planned backlog: **2,000 unique entries**.
 - Every subcategory must have at least 15 planned entries.
-- Current release version: **0.22.0**.
+- Current release version: **0.23.0**.
 - The 2,000-entry backlog currently covers all 133 subcategories with 15–16 planned entries each. The declared coverage metadata is reconciled to the actual taxonomy. Category assignment is fail-closed: unknown calculator labels are not silently placed under Mechanical Engineering. Every live calculator category is checked against the parent/subcategory taxonomy in automated tests.
 
 The 149 functional modules are spread across mechanical, civil/structural, construction, manufacturing, process, finance, business and mathematics topics. A category count is not the same as a completed phase: each phase target requires formula scope, inputs, units, assumptions, reference cases, edge tests, source records and documentation.
@@ -71,7 +71,7 @@ The 149 functional modules are spread across mechanical, civil/structural, const
 - **Phase 3 — Mathematics:** partially implemented (12 registered modules).
 - **Phase 4 — Finance & Economics:** partially implemented (32 registered modules); active workstream.
 - **Phase 5 — Business & Management:** partially implemented (20 registered modules); active workstream.
-- **Phase 6 — Mechanical Engineering:** partially implemented (34 registered modules); active workstream.
+- **Phase 6 — Mechanical Engineering:** partially implemented (42 registered modules); active workstream.
 - **Phase 7 — Civil, Structural, Construction & Architecture:** partially implemented (41 registered modules); active workstream.
 - **Phase 8 — Electrical, Electronics, Energy & Utilities:** partially implemented (1 registered module).
 - **Phase 9 — Chemical, Process, Manufacturing & Industry:** partially implemented (9 registered modules).
@@ -148,7 +148,7 @@ At the 0.21.0 checkpoint, the registry had 141 unique modules: Phase 3 Mathemati
 
 The new business tools use clearly defined numerator/denominator and attribution bases. Mechanical and civil tools are bounded screening calculations with stated exclusions; they do not certify component selection or structural safety. The expanded browser smoke test checks that the tools appear in their intended parent/subcategory paths.
 
-Current registered module counts: Phase 4 = 32, Phase 5 = 20, Phase 6 = 34, Phase 7 = 41. The Phase 4–7 combined work package has 127 registered modules against an 840-module strategic allocation (about 15.1%). These are registered tools, not all independently verified professional designs.
+Current registered module counts: Phase 4 = 32, Phase 5 = 20, Phase 6 = 42, Phase 7 = 41. The Phase 4–7 combined work package has 135 registered modules against an 840-module strategic allocation (about 15.1%). These are registered tools, not all independently verified professional designs.
 
 
 ## SGRcalc 0.20.0 — Taxonomy and usability correction
@@ -177,7 +177,7 @@ The modules use explicit user-entered rates, index values, day metrics and fees.
 
 The earlier 121-module figure counted only calls to the `addM()` registration helper and omitted the 11 foundational modules declared directly in the initial `M` array. The live registry therefore had 132 modules before the 0.21.0 batch, not 121. The nine new Finance & Economics calculators bring the actual live registry to **141 unique module IDs**. The test harness now evaluates the complete registry, including the nine RCC modules that were previously declared after the test harness's calculation-core boundary.
 
-0.21.0 checkpoint counts: Mathematics 12; Finance & Economics 32; Business & Management 12; Mechanical Engineering 34; Civil/Structural/Construction 41; Electrical & Electronics 1; Chemical/Process/Manufacturing 9. These counts summed to 141 at that checkpoint. The 0.22.0 registry now has 149 modules, with Business & Management increased to 20; the active Phase 4–7 work package contains **127 registered modules** (15.1%).
+0.21.0 checkpoint counts: Mathematics 12; Finance & Economics 32; Business & Management 12; Mechanical Engineering 34; Civil/Structural/Construction 41; Electrical & Electronics 1; Chemical/Process/Manufacturing 9. These counts summed to 141 at that checkpoint. The 0.22.0 registry now has 149 modules, with Business & Management increased to 20; the active Phase 4–7 work package contains **127 registered modules** (16.1%).
 
 
 ## Phase 5 delivery record — Business & Management batch 2 (0.22.0)
@@ -192,3 +192,12 @@ The live registry contains **149 unique module IDs**: 141 at the previous verifi
 ## 0.22.0 release-gate verification
 
 The 0.22.0 commit passed **243/243 calculation tests**, all 149 registered module reference-output checks, JavaScript syntax, taxonomy/backlog validation, Chromium browser smoke tests with no page errors, and GitHub Pages live-site verification. The 2,000 planned catalogue records remain separate from the 149 functional modules.
+
+
+## Phase 6 delivery record — Mechanical Engineering batch 2 (0.23.0)
+
+Eight modules added: exact open-belt geometry and wrap; exact crossed-belt geometry and wrap; roller-chain length/even-link selection; torsion-only shaft diameter sizing; hydraulic pump flow, power and torque; hydraulic motor speed, torque and power; compressed-air receiver fill time; and compressor specific power/energy. They are mapped under Gearboxes & Power Transmission, Machine Design, Pumps & Hydraulics and HVAC & Airflow. Hydraulic equations cite Parker's hydraulic catalogue. Mechanical Engineering now has **42 registered modules**; the combined Phase 4–7 work package has **135 registered modules** (16.1% of the 840-module allocation).
+
+## Registry count — 0.23.0
+
+The live registry contains **157 unique module IDs**: 149 at the 0.22.0 checkpoint plus eight Mechanical Engineering additions. The calculation harness asserts the exact registry size and checks finite numeric outputs for all module reference cases.
