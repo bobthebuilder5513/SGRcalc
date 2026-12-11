@@ -163,3 +163,8 @@ Added nine deterministic calculators: loan amortization summary; flat-rate versu
 ### Repository URL alignment
 
 The GitHub repository was renamed to `bobthebuilder5513/SGRcalc`; the published Pages site is now `https://bobthebuilder5513.github.io/SGRcalc/`. The product name, repository name, schema reference and current documentation now use the same project identity.
+
+
+### 0.21.0 verification result
+
+Release-gate workflow completed: JavaScript syntax passed; **232/232 calculation tests passed**; all 141 registry modules were included in the test harness; 16-parent/133-subcategory taxonomy and 2,000 planned records validated; Chromium browser smoke passed with no page errors; GitHub Pages deployment and live-site verification passed at `https://bobthebuilder5513.github.io/SGRcalc/`.
