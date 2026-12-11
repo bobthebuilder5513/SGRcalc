@@ -125,3 +125,50 @@ Each module includes named inputs and units, explicit domain checks, calculation
 - The new modules add six registry reference cases. Their inclusion in the application's regression harness is not independent third-party formula validation or professional sign-off.
 
 Functional registry count after this batch: **88** (82 existing + 6 added). The 2,000 backlog entries remain planned records and are not included in the functional count.
+
+
+## SGRcalc 0.16.0 — Concrete Technology core phase complete (December 2026)
+
+The functional registry now contains **103 calculators**: 88 before this release plus 15 new Concrete Technology calculators.
+
+### Fifteen calculators added
+
+1. Multi-SCM concrete mix proportioning by absolute volume, including primary cement (OPC/PPC/PSC), fly ash, GGBS, UGGBS, silica fume/microsilica, metakaolin, limestone powder and other SCMs.
+2. Cementitious binder blend mass split.
+3. Target mean compressive strength from user-entered fck, standard deviation and applicable margin.
+4. Per-m³ mix scaling to batch volume.
+5. Direct material cost per m³.
+6. Chemical admixture dosage, active solids and estimated water contribution.
+7. Three-specimen cube compressive strength arithmetic.
+8. Water/cement and water/binder ratio check.
+9. Fine/coarse aggregate moisture correction.
+10. Two-stockpile combined grading at a selected sieve.
+11. SCM cement-replacement mass scenario.
+12. Concrete batch yield and yield correction.
+13. Trial-mix water adjustment while maintaining selected w/b.
+14. Material-stage embodied carbon using user-entered EPD factors.
+15. Measured 1/3/7/28/56/90-day strength comparison against measured 28-day strength.
+
+### Engineering boundaries
+
+- The absolute-volume mix engine is a configurable trial-proportioning calculator. It does not automatically choose IS 10262 water content, grading-zone aggregate fractions, exposure class, durability limits, minimum/maximum cement content or final mix acceptance.
+- OPC/PPC/PSC is represented as the primary cementitious component. Blended cement internal constituents must not be double-counted.
+- GGBS, UGGBS, fly ash, silica fume and other SCMs are mass-proportioned with user-supplied specific gravities. No generic strength multiplier or guaranteed synergy is assumed.
+- Aggregate moisture correction uses oven-dry moisture and absorption definitions; stockpile test data must be current.
+- Carbon calculations require consistent, project-specific EPD factors and matching system boundaries.
+- Cube arithmetic, target mean strength and trial adjustment tools do not replace specimen acceptance criteria, material testing, trial batches, durability checks or qualified engineering review.
+
+### Verification performed
+
+- JavaScript syntax parsing passed for all inline application scripts and the redesign interface.
+- All 15 new calculator reference vectors were executed independently against their declared expected values; **15/15 passed**.
+- Full browser interaction, the entire pre-existing regression suite and independent professional mix-design validation remain outstanding.
+
+### Civil phase tracker
+
+- Phase 1 — Civil foundation tools: complete (6 calculators).
+- Phase 2 — Concrete Technology core suite: complete (15 calculators).
+- Phase 3 — RCC and Structural Design: next active phase.
+- Phase 4 — Geotechnical, roads, surveying and broader water infrastructure: planned.
+
+The 2,000-record backlog remains separate and is not counted as functional calculators.
