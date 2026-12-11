@@ -105,3 +105,13 @@ Reference basis: OpenStax Principles of Accounting volumes 1 and 2 for depreciat
 - **Debt-to-equity:** \`Interest-bearing debt / Shareholders equity\`. The companion debt ratio is defined here as debt / (debt + equity), not total liabilities / total assets.
 
 These are management-analysis ratios. The definition of debt, CFADS and reporting period must be aligned with the lender's loan agreement and the entity's accounting policies.
+
+
+## Mathematics batch 1 — SGRcalc 0.10.0
+
+- **Percentage change:** \`(New − Original) / Original × 100\`. Original value must be positive; this is not percentage-point change.
+- **Weighted average:** \`Σ(value × weight) / Σ(weight)\`. Values must share a unit; weights are non-negative with a positive sum.
+- **Ratio simplification:** divide both positive integer terms by their greatest common divisor. Optional total allocation uses each simplified part divided by total parts.
+- **Arithmetic sequence:** \`aₙ = a₁ + (n−1)d\`; \`Sₙ = n(a₁+aₙ)/2\`. Requires a positive integer term count.
+
+Reference basis: OpenStax Contemporary Mathematics for percentage/proportional reasoning and arithmetic sequences; OpenStax Introductory Statistics for weighted means. These calculators implement the stated mathematical definitions directly.
