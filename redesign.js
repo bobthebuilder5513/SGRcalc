@@ -46,7 +46,12 @@ const LEGACY_CATEGORY_MAP=Object.freeze({
  'Procurement & Vendor Analysis':['business-management','Procurement & Vendor Analysis'],
  'Concrete & Reinforcement':['construction-architecture','Concrete & Reinforcement'],
  'Masonry & Walls':['construction-architecture','Masonry & Walls'],
- 'Flooring & Tiling':['construction-architecture','Flooring & Tiling']
+ 'Flooring & Tiling':['construction-architecture','Flooring & Tiling'],
+ 'Earthwork & Quantity Surveying':['civil-structural','Earthwork & Quantity Surveying'],
+ 'Water & Drainage':['civil-structural','Water & Drainage'],
+ 'Foundations & Geotechnical':['civil-structural','Foundations & Geotechnical'],
+ 'Structural Analysis':['civil-structural','Structural Analysis'],
+ 'Concrete Technology':['civil-structural','Concrete Technology']
 });
 const mainCategoryOf=m=>(LEGACY_CATEGORY_MAP[m.cat]||['mechanical-engineering','Machine Design'])[0];
 const subcategoryOf=m=>(LEGACY_CATEGORY_MAP[m.cat]||['mechanical-engineering','Machine Design'])[1];
