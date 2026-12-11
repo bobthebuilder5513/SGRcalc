@@ -46,6 +46,8 @@ jobs:
           node --check ui.js
       - name: Run calculation tests
         run: npm test
+      - name: Validate universal industry catalogue
+        run: npm run catalog:check
       - name: Install Chromium browser test runtime
         run: |
           npm install --prefix /tmp/mc-browser playwright
