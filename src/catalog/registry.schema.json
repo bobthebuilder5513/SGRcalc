@@ -6,7 +6,7 @@
   "required": [
     "id",
     "name",
-    "industryId",
+    "categoryId",
     "subcategory",
     "status",
     "description",
@@ -26,11 +26,9 @@
       "type": "string",
       "minLength": 3
     },
-    "industryId": {
-      "type": "string"
-    },
     "subcategory": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "status": {
       "enum": [
@@ -135,6 +133,10 @@
       "items": {
         "type": "string"
       }
+    },
+    "categoryId": {
+      "type": "string",
+      "minLength": 1
     }
   }
 }
