@@ -138,10 +138,19 @@ const { chromium } = require('playwright');
     await page.locator('#lcat').selectOption('mechanical-engineering');
     await page.locator('#lsub').selectOption('Bearings & Lubrication');
     if (!(await page.locator('#lg').innerText()).includes('Rolling bearing basic L10 life')) throw new Error('Bearing life calculator is not nested under Mechanical Engineering.');
+    await page.locator('#lsub').selectOption('Gearboxes & Power Transmission');
+    for (const tool of ['Open-belt drive exact length and pulley wrap angles','Crossed-belt drive exact length and wrap angle','Roller-chain length and even-link selection']) {
+      if (!(await page.locator('#lg').innerText()).includes(tool)) throw new Error(tool + ' is not nested under Mechanical Engineering / Gearboxes & Power Transmission.');
+    }
     await page.locator('#lsub').selectOption('Pumps & Hydraulics');
     if (!(await page.locator('#lg').innerText()).includes('Hydraulic cylinder force and speed') || !(await page.locator('#lg').innerText()).includes('Pneumatic cylinder free-air consumption')) throw new Error('Hydraulic and pneumatic cylinder calculators are not nested under Mechanical Engineering.');
+    for (const tool of ['Hydraulic pump flow, shaft power and drive torque','Hydraulic motor output speed, torque and power','Compressed-air receiver fill time with continuous demand']) {
+      if (!(await page.locator('#lg').innerText()).includes(tool)) throw new Error(tool + ' is not nested under Mechanical Engineering / Pumps & Hydraulics.');
+    }
+    await page.locator('#lsub').selectOption('HVAC & Airflow');
+    if (!(await page.locator('#lg').innerText()).includes('Air-compressor specific power and specific energy')) throw new Error('Compressor specific power is not nested under Mechanical Engineering / HVAC & Airflow.');
     await page.locator('#lsub').selectOption('Machine Design');
-    if (!(await page.locator('#lg').innerText()).includes('Power screw jack torque')) throw new Error('Screw jack calculator is not nested under Mechanical Engineering / Machine Design.');
+    if (!(await page.locator('#lg').innerText()).includes('Power screw jack torque') || !(await page.locator('#lg').innerText()).includes('Solid shaft minimum diameter from torque and allowable shear')) throw new Error('Screw jack or shaft sizing calculator is not nested under Mechanical Engineering / Machine Design.');
     await page.locator('#lcat').selectOption('');
     const libraryCalculatorCount = await page.locator('#lg .mx-list-row').count();
     if (libraryCalculatorCount < 40) throw new Error('Registered calculator library is incomplete: ' + libraryCalculatorCount);
