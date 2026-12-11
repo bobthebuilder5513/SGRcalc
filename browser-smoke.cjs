@@ -18,7 +18,7 @@ const { chromium } = require('playwright');
 
     await page.locator('[data-go-basic]').click();
     await page.waitForSelector('#ex');
-    if (!location.hash.includes('/calc')) throw new Error('Basic Calculator shortcut did not open the calculator.');
+    if (!(await page.evaluate(() => location.hash)).includes('/calc')) throw new Error('Basic Calculator shortcut did not open the calculator.');
     await page.locator('#mx-nav a[data-k="home"]').click();
     await page.locator('[data-go-gst]').click();
     await page.waitForSelector('#rr');
