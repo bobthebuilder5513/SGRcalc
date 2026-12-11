@@ -4,11 +4,14 @@ const { chromium } = require('playwright');
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const pageErrors = [];
-  page.on('pageerror', error => pageErrors.push(error.message));
+  page.on('pageerror', error => pageErrors.push('pageerror: ' + error.message));
+  page.on('console', message => { if (message.type() === 'error') pageErrors.push('console: ' + message.text()); });
 
   try {
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
     await page.waitForSelector('#mx-app');
+    await page.waitForTimeout(800);
+    if (await page.locator('#main h1').count() === 0) throw new Error('Home failed to render. Title=' + await page.title() + '; errors=' + pageErrors.join(' | ') + '; body=' + (await page.locator('body').innerText()).slice(0,1200));
     const landing = (await page.locator('#main h1').innerText()).trim();
     if (landing !== 'SGRcalc') throw new Error('SGRcalc is not the landing page.');
     const navText = (await page.locator('#mx-nav').innerText()).replace(/\\s+/g, ' ');
