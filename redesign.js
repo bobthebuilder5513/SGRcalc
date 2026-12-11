@@ -5,13 +5,20 @@ const E=esc,main=document.getElementById('main'),$$=(s,r=document)=>[...r.queryS
 const IC={home:'M3 11l9-8 9 8M5 10v10h14V10',lib:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',calc:'M6 3h12v18H6zM9 7h6M9 12h2M13 12h2M9 16h2M13 16h2',solve:'M18 5H6l7 7-7 7h12',cmp:'M4 20V10M10 20V4M16 20v-8M22 20H2',stu:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',conv:'M7 7h13l-3-3M17 17H4l3 3',fx:'M9 4C6 4 6 7 6 9v6c0 2 0 5-3 5M7 12h6M15 8l5 8M20 8l-5 8',his:'M12 7v5l3 2M3 12a9 9 0 1 0 3-6.7M3 3v5h5',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',srch:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',back:'M15 6l-6 6 6 6',th:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 3v18',pr:'M7 9V3h10v6M6 17H4v-6h16v6h-2M7 14h10v7H7z',cp:'M9 9h10v11H9zM5 15V4h10',sv:'M5 4h12l2 2v14H5zM8 4v6h7V4M8 20v-6h8v6'};
 const ic=(n,c='')=>`<svg class="mx-i ${c}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[n]}"/></svg>`;
 const H={home:'home',eng:'library',calc:'calc',solver:'solver',compare:'compare',studio:'studio',conv:'convert',fx:'formulas',his:'history'},K2=Object.fromEntries(Object.entries(H).map(([k,v])=>[v,k]));
-const NAV=[['WORKSPACE',[['home','All Calculators','home'],['eng','Find & Filter','lib'],['calc','Calculator','calc']]],['ANALYSIS',[['solver','Equation Solver','solve'],['compare','Compare & Graph','cmp'],['studio','Engineering Studio','stu']]],['TOOLS',[['conv','Unit Converter','conv'],['fx','Formula Builder','fx'],['his','History','his']]]];
+const NAV=[['WORKSPACE',[['home','All Calculators','home'],['eng','Industries & Tools','lib'],['calc','Calculator','calc']]],['ANALYSIS',[['solver','Equation Solver','solve'],['compare','Compare & Graph','cmp'],['studio','Engineering Studio','stu']]],['TOOLS',[['conv','Unit Converter','conv'],['fx','Formula Builder','fx'],['his','History','his']]]];
 const TT={};NAV.forEach(([g,a])=>a.forEach(([k,l])=>TT[k]=[g,l]));
 const cats=()=>[...new Set(M.map(m=>m.cat))];
+const DISCIPLINE_TO_INDUSTRY=Object.freeze({
+ Motors:'Electrical Engineering',Gearbox:'Mechanical Engineering',Bearings:'Mechanical Engineering',
+ Airflow:'HVAC Engineering',Pumps:'Plumbing Engineering',GST:'Business & Accounting',
+ Finance:'Banking & Finance',Costing:'Manufacturing'
+});
+const industryOf=m=>DISCIPLINE_TO_INDUSTRY[m.cat]||m.cat;
+const industryCatalog=()=>window.MCIndustries||[];
 const rel=t=>{const n=new Date(),s=new Date(n.getFullYear(),n.getMonth(),n.getDate()),d=new Date(t);return d>=s?'Today':d>=new Date(+s-864e5)?'Yesterday':d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
 const head=(t,s,e,a='')=>`<div class="mx-ph"><div>${e?`<div class="mx-eb">${e}</div>`:''}<h1>${t}</h1>${s?`<p>${s}</p>`:''}</div><div class="mx-pa">${a}</div></div>`;
 const val=o=>fmt(o[1],o[3]??6);
-let lib={q:'',cat:'',fav:false,sort:'az'},hf={q:'',t:'all'},cv={c:'Length',v:'1',a:null},redraw=null,lastRes=null,okFn=null;
+let lib={q:'',cat:'',catQ:'',industryQ:'',fav:false,sort:'az'},hf={q:'',t:'all'},cv={c:'Length',v:'1',a:null},redraw=null,lastRes=null,okFn=null;
 /* ---------- health (real: runs every registered regression test) ---------- */
 const health=()=>{let p=0,t=0;const f=[];M.forEach(m=>(m.tests||[]).forEach(([i,k,e,x])=>{t++;try{Math.abs(m.run(i).out[k][1]-e)<=x?p++:f.push(m.name)}catch(_){f.push(m.name)}}));return{p,t,f:[...new Set(f)]}};
 let HL=health();
@@ -47,36 +54,70 @@ const clicks=e=>{const t=e.target,q=s=>t.closest(s);let b;
 function reopen(i){const x=hist()[i];if(!x)return;if(x.mod)openMod(x.mod,x.vals);else if(x.ex){window._ex=x.ex;go('calc')}else go('fx')}
 /* ---------- dashboard (every figure comes from the registry, history or storage) ---------- */
 function dash(){
- const cs=cats();
- const groups=cs.map(c=>{
-  const items=M.filter(m=>m.cat===c).sort((a,b)=>a.name.localeCompare(b.name));
-  return `<section class="mx-catalog-group"><div class="mx-catalog-heading"><h2>${E(c)}</h2><span>${items.length} calculators</span></div><div class="mx-catalog-rows">${items.map(m=>`<a class="mx-catalog-row" href="#/tool/${E(m.id)}"><span><strong>${E(m.name)}</strong><small>${E(m.f)}</small></span><span class="mx-catalog-open">Open →</span></a>`).join('')}</div></section>`;
+ const inds=industryCatalog();
+ const rows=inds.length?inds:cats().map((name,i)=>({id:'legacy-'+i,name,subcategories:[]}));
+ const cards=rows.map(ind=>{
+  const items=M.filter(m=>industryOf(m)===ind.name);
+  const search=(ind.name+' '+(ind.subcategories||[]).join(' ')).toLowerCase();
+  return `<button type="button" class="mx-industry-card" data-gocat="${E(ind.name)}" data-search="${E(search)}">
+   <span class="mx-industry-status">${items.length?items.length+' ACTIVE TOOLS':'INDUSTRY CATALOGUE'}</span>
+   <strong>${E(ind.name)}</strong>
+   <small>${E((ind.subcategories||[]).join(' · ')||'Subcategories being organized')}</small>
+   <span class="mx-industry-open">Explore industry →</span>
+  </button>`;
  }).join('');
- main.innerHTML=head('All engineering calculators',`Every calculator is listed below by discipline. Open any calculator directly, or use the search bar above to find one by name.`,'MECHANICALC · COMPLETE TOOL LIST')+
- `<div class="mx-catalog-summary"><strong>${M.length} calculators</strong><span>${cs.length} disciplines · All tools visible · No hidden categories</span></div><div id="mx-catalog" class="mx-catalog">${groups}</div>`;
- main.onclick=clicks
+ main.innerHTML=head('Universal Calculator Ecosystem',`Explore the calculator library across ${rows.length} industries. Only registered, working calculators are counted as active tools; industries without published tools are shown as catalogue areas.`,'MECHANICALC · UNIVERSAL LIBRARY')+
+ `<div class="mx-industry-home-tools"><div class="mx-f"><label for="mx-industry-home-q">Search industries and subcategories</label><input id="mx-industry-home-q" class="mx-in" type="search" autocomplete="off" placeholder="Try mechanical, concrete, GST, solar, HVAC…"></div><span id="mx-industry-home-count">${rows.length} industries · ${M.length} registered calculators</span></div>
+ <div id="mx-industry-grid" class="mx-industry-grid">${cards}</div>`;
+ main.oninput=e=>{if(e.target.id!=='mx-industry-home-q')return;const q=e.target.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);let shown=0;$$('#mx-industry-grid .mx-industry-card').forEach(card=>{const hay=card.dataset.search||'';const visible=q.every(t=>hay.includes(t));card.hidden=!visible;if(visible)shown++});$('#mx-industry-home-count').textContent=`${shown} matching industries · ${M.length} registered calculators`};
+ main.onclick=clicks;
 }
 /* ---------- library ---------- */
-function library(){const cs=cats();
- main.innerHTML=head('Calculators',`Browse all ${M.length} engineering and utility calculators across ${cs.length} disciplines.`,'CALCULATOR LIBRARY')+`
- <div class="mx-library-tools">
-  <div class="mx-f"><label for="lq">Find a calculator</label><input id="lq" class="mx-in" type="search" autocomplete="off" placeholder="Search by name, discipline or formula" value="${E(lib.q)}"></div>
+function library(){
+ const inds=industryCatalog();
+ const rows=inds.length?inds:cats().map((name,i)=>({id:'legacy-'+i,name,subcategories:[]}));
+ main.innerHTML=head('Industries & calculators',`Search the industry catalogue, select an industry, then search within that industry. The current calculator count includes working registered tools only.`,'UNIVERSAL CALCULATOR LIBRARY')+
+ `<div class="mx-library-tools">
+  <div class="mx-f"><label for="lq">Search all registered calculators</label><input id="lq" class="mx-in" type="search" autocomplete="off" placeholder="Search by calculator name, formula or discipline" value="${E(lib.q)}"></div>
   <label class="mx-chk"><input type="checkbox" id="lf"${lib.fav?' checked':''}> Favorites only</label>
   <label class="mx-sort">Sort <select id="ls" class="mx-in"><option value="az">Name A–Z</option><option value="cat"${lib.sort==='cat'?' selected':''}>Discipline</option></select></label>
  </div>
- <div class="mx-category-strip" id="lc" aria-label="Filter by discipline"></div>
- <div class="mx-list-head"><strong id="ln" role="status"></strong><span>Choose a calculator to open its inputs and results.</span></div>
+ <section class="mx-industry-browser">
+  <div class="mx-f"><label for="iq">Search industries and subcategories</label><input id="iq" class="mx-in" type="search" autocomplete="off" placeholder="Find an industry, e.g. civil, solar, agriculture…" value="${E(lib.industryQ)}"></div>
+  <div class="mx-category-strip" id="lc" aria-label="Filter by industry"></div>
+ </section>
+ <section class="mx-category-context" aria-live="polite">
+  <div><strong id="mx-cat-name">All industries</strong><small id="mx-cat-subcats">Choose an industry to view its subcategories and calculators.</small></div>
+  <div class="mx-f"><label for="lcq">Search within selected industry</label><input id="lcq" class="mx-in" type="search" autocomplete="off" placeholder="Select an industry first" value="${E(lib.catQ)}" disabled></div>
+ </section>
+ <div class="mx-list-head"><strong id="ln" role="status"></strong><span>Open a registered calculator to enter inputs and inspect its result.</span></div>
  <div id="lg" class="mx-list" aria-label="Available calculators"></div>`;
  const hay=m=>(m.name+' '+m.cat+' '+m.f+' '+(m.kw||[]).map(r=>r.source).join(' ')).toLowerCase();
  const base=()=>{const t=lib.q.toLowerCase().split(/\\s+/).filter(Boolean),f=favorites();return M.filter(m=>t.every(x=>hay(m).includes(x))&&(!lib.fav||f.includes(m.id)))};
- redraw=()=>{const b=base(),f=favorites(),list=b.filter(m=>!lib.cat||m.cat===lib.cat).sort((a,c)=>lib.sort==='cat'?a.cat.localeCompare(c.cat)||a.name.localeCompare(c.name):a.name.localeCompare(c.name));
-  $('#lc').innerHTML=[['','All disciplines',b.length],...cs.map(c=>[c,c,b.filter(m=>m.cat===c).length])].filter(([c,,n])=>c===''||n>0||c===lib.cat).map(([c,l,n])=>`<button class="mx-chip" data-cat="${E(c)}" aria-pressed="${lib.cat===c}"><span>${E(l)}</span><b>${n}</b></button>`).join('');
-  $('#ln').textContent=`${list.length} of ${M.length} calculators`;
-  $('#lg').innerHTML=list.length?list.map(m=>{const on=f.includes(m.id);return `<div class="mx-list-row"><a class="mx-list-link" href="#/tool/${E(m.id)}"><span class="mx-list-cat">${E(m.cat)}</span><strong>${E(m.name)}</strong><code>${E(m.f)}</code><small>${m.in.length} inputs</small></a><button class="mx-fav${on?' on':''}" data-fav="${E(m.id)}" aria-pressed="${on}" aria-label="Favorite: ${E(m.name)}">${ic('star')}</button><a class="mx-open" href="#/tool/${E(m.id)}">Open calculator →</a></div>`}).join(''):`<div class="mx-empty"><strong>No calculators match these filters</strong><p>Try fewer words or choose All disciplines.</p><button class="mx-b" data-clr>Clear filters</button></div>`};
- main.oninput=e=>{const t=e.target;if(t.id==='lq')lib.q=t.value;else if(t.id==='lf')lib.fav=t.checked;else if(t.id==='ls')lib.sort=t.value;else return;redraw()};
- main.onclick=e=>{const b=e.target.closest('[data-cat]');if(b){lib.cat=b.dataset.cat;redraw();return}if(e.target.closest('[data-clr]')){lib={q:'',cat:'',fav:false,sort:'az'};library();return}clicks(e)};
- redraw()}
-
+ redraw=()=>{
+  const b=base(),f=favorites(),industryTerms=lib.industryQ.toLowerCase().split(/\\s+/).filter(Boolean),localTerms=lib.catQ.toLowerCase().split(/\\s+/).filter(Boolean);
+  const list=b.filter(m=>(!lib.cat||industryOf(m)===lib.cat)&&localTerms.every(x=>hay(m).includes(x))).sort((a,c)=>lib.sort==='cat'?a.cat.localeCompare(c.cat)||a.name.localeCompare(c.name):a.name.localeCompare(c.name));
+  const visibleIndustries=rows.filter(ind=>industryTerms.every(t=>(ind.name+' '+(ind.subcategories||[]).join(' ')).toLowerCase().includes(t)));
+  $('#lc').innerHTML=[['','All industries',b.length],...visibleIndustries.map(ind=>[ind.name,ind.name,b.filter(m=>industryOf(m)===ind.name).length])].map(([c,l,n])=>`<button type="button" class="mx-chip" data-cat="${E(c)}" aria-pressed="${lib.cat===c}"><span>${E(l)}</span><b>${n}</b></button>`).join('')||'<p class="mx-empty">No industries match that search.</p>';
+  const selected=rows.find(ind=>ind.name===lib.cat);
+  $('#mx-cat-name').textContent=selected?selected.name:'All industries';
+  $('#mx-cat-subcats').textContent=selected?(selected.subcategories||[]).join(' · '):'Choose an industry to view its subcategories and calculators.';
+  $('#lcq').disabled=!selected;
+  $('#lcq').placeholder=selected?'Search calculator names, formulas or keywords in '+selected.name:'Select an industry first';
+  if($('#lcq').value!==lib.catQ)$('#lcq').value=lib.catQ;
+  $('#ln').textContent=`${list.length} calculators shown · ${M.length} currently registered`;
+  if(list.length){
+   $('#lg').innerHTML=list.map(m=>{const on=f.includes(m.id);return `<div class="mx-list-row"><a class="mx-list-link" href="#/tool/${E(m.id)}"><span class="mx-list-cat">${E(m.cat)} · ${E(industryOf(m))}</span><strong>${E(m.name)}</strong><code>${E(m.f)}</code><small>${m.in.length} inputs</small></a><button class="mx-fav${on?' on':''}" data-fav="${E(m.id)}" aria-pressed="${on}" aria-label="Favorite: ${E(m.name)}">${ic('star')}</button><a class="mx-open" href="#/tool/${E(m.id)}">Open calculator →</a></div>`}).join('');
+  }else{
+   const message=lib.cat?`No published calculators in ${E(lib.cat)} match these filters.`:'No calculators match these filters.';
+   const sub=selected&&selected.subcategories?.length?`<p>Catalogue subcategories: ${E(selected.subcategories.join(' · '))}</p><p>This industry is listed for development; no unimplemented calculator is presented as functional.</p>`:'<p>Try fewer search terms or clear the current filters.</p>';
+   $('#lg').innerHTML=`<div class="mx-empty"><strong>${message}</strong>${sub}<button class="mx-b" data-clr>Clear filters</button></div>`;
+  }
+ };
+ main.oninput=e=>{const t=e.target;if(t.id==='lq')lib.q=t.value;else if(t.id==='iq')lib.industryQ=t.value;else if(t.id==='lcq')lib.catQ=t.value;else if(t.id==='lf')lib.fav=t.checked;else if(t.id==='ls')lib.sort=t.value;else return;redraw()};
+ main.onclick=e=>{const b=e.target.closest('[data-cat]');if(b){const next=b.dataset.cat;lib.cat=lib.cat===next?'':next;lib.catQ='';redraw();return}if(e.target.closest('[data-clr]')){lib={q:'',cat:'',catQ:'',industryQ:'',fav:false,sort:'az'};library();return}clicks(e)};
+ redraw();
+}
 /* ---------- calculator workspace ---------- */
 function toolView(m,pre={}){
  const fav=favorites().includes(m.id),as=(m.in||[]);
@@ -253,6 +294,31 @@ function shell(){document.body.classList.add('mx');const st=document.createEleme
  $('#mx-th').onclick=()=>{th=TH[(TH.indexOf(th)+1)%3];S.s('mx_th',th);ap()};
 }
 
+const catalogStyle=document.createElement('style');
+catalogStyle.textContent=`
+.mx-industry-home-tools,.mx-industry-browser{display:grid;gap:12px;margin:18px 0;padding:16px;border:1px solid var(--ln);border-radius:14px;background:var(--pn)}
+.mx-industry-home-tools{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.mx-industry-home-tools>span{font-size:12px;color:var(--mut);padding:10px 2px}
+.mx-industry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.mx-industry-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;min-height:175px;padding:17px;text-align:left;border:1px solid var(--ln);border-radius:13px;background:var(--pn);color:var(--ink)}
+.mx-industry-card:hover{border-color:var(--ac);box-shadow:0 8px 24px rgba(15,42,61,.08)}
+.mx-industry-card[hidden]{display:none}
+.mx-industry-status{font:600 9px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--ac)}
+.mx-industry-card strong{font-size:16px;line-height:1.25}
+.mx-industry-card small{color:var(--mut);font-size:11px;line-height:1.45}
+.mx-industry-open{margin-top:auto;color:var(--ac);font-size:12px;font-weight:600}
+.mx-industry-browser{margin:18px 0 12px}
+.mx-category-strip{display:flex;flex-wrap:wrap;gap:7px;max-height:260px;overflow:auto;padding:2px}
+.mx-category-context{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);gap:16px;align-items:center;margin:12px 0;padding:16px;border:1px solid var(--ln);border-radius:13px;background:var(--pn)}
+.mx-category-context strong{display:block;font-size:16px}
+.mx-category-context small{display:block;margin-top:5px;color:var(--mut);font-size:11px;line-height:1.5}
+.mx-category-context input:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:900px){.mx-industry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.mx-industry-home-tools,.mx-category-context{grid-template-columns:1fr}.mx-industry-grid{grid-template-columns:1fr}.mx-industry-card{min-height:140px}.mx-industry-home-tools>span{padding:0}}
+`;
+document.head.appendChild(catalogStyle);
 shell();cmd();window.addEventListener('hashchange',route);
 location.hash?route():(location.hash='#/home');
+window.MCAppBooted=true;
+fetch('./src/catalog/industries.json').then(r=>{if(!r.ok)throw Error('Industry catalogue unavailable');return r.json()}).then(data=>{if(Array.isArray(data)&&data.length===50){window.MCIndustries=data;route()}}).catch(err=>console.warn('Universal industry catalogue was not loaded:',err.message));
 })();
