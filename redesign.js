@@ -207,7 +207,7 @@ function history(){const all=hist(),kind=x=>x.mod?'tool':x.ex?'calc':'formula',q
  main.oninput=e=>{if(e.target.id==='hq')hf.q=e.target.value;else if(e.target.id==='ht')hf.t=e.target.value;else return;const p=e.target.selectionStart,id=e.target.id;history();const n=document.getElementById(id);n.focus();if(p!=null&&n.setSelectionRange)try{n.setSelectionRange(p,p)}catch(_){}};main.onclick=clicks}
 /* ---------- unchanged feature views, now inside the new shell ---------- */
 function legacy(k){const v=window.MCViews,f={calc:()=>vCalc(),fx:()=>vFx(),compare:()=>v.vCompare(),solver:()=>v.vSolver(),studio:()=>v.vStudio()}[k];if(!f||(!v&&!/^(calc|fx)$/.test(k)))throw Error('Feature scripts are not loaded (units.js, workbench.js, solver.js, charts.js, studio.js, ui.js).');f()}
-function route(){main.onclick=main.oninput=null;redraw=null;
+function route(){main.onclick=main.oninput=main.onchange=null;redraw=null;
  const p=location.hash.replace(/^#\/?/,'').split('?')[0].split('/'),k=p[0]||'library';let key=K2[k]||'home',m=null;
  if(k==='tool'){m=M.find(x=>x.id===decodeURIComponent(p[1]||''));if(!m)key='eng'}
  tab=m?'eng':key;mark(m?'eng':key,m?m.name:null);
