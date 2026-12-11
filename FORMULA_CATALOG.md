@@ -125,3 +125,13 @@ Reference basis: OpenStax Contemporary Mathematics for percentage/proportional r
 - **Quadratic roots:** \`Δ=b²−4ac\`; \`x=(−b±√Δ)/(2a)\`. Negative discriminants are represented by real part and imaginary magnitude.
 
 Reference basis: standard Euclidean geometry and algebra relations as covered in OpenStax mathematics texts. Side lengths must use consistent units; geometry assumes ideal Euclidean shapes.
+
+
+## Mathematics batch 3 — SGRcalc 0.12.0
+
+- **Descriptive statistics:** mean = \`Σx/n\`; population SD = \`√[Σ(x−μ)²/n]\`; sample SD = \`√[Σ(x−x̄)²/(n−1)]\`. This implementation accepts five observations.
+- **Independent events:** intersection = \`P(A)P(B)\`; union = \`P(A)+P(B)−P(A)P(B)\`. Independence is an explicit assumption.
+- **Permutations and combinations:** \`nPr=n!/(n−r)!\`; \`nCr=n!/[r!(n−r)!]\`. n and r are integers, 0≤r≤n; n≤170 to keep factorials finite.
+- **Z-score:** \`z=(x−μ)/σ\`; σ must be positive. No normal-distribution percentile is inferred.
+
+Reference basis: OpenStax Introductory Statistics and standard discrete mathematics definitions. Probability formulas are conditional on the independence assumption stated in the tool.
