@@ -29,7 +29,7 @@ The test suite checks software outputs against deterministic reference vectors. 
 | High | Natural-language parser is still a limited keyword/regex router. | Add a typed intent schema, confidence and ambiguity handling. Never infer absent design inputs. Keep numeric calculation deterministic. |
 | High | Unit entry is calculator-specific and not yet dimensionally typed end-to-end. | Introduce a unit-aware quantity system and convert all inputs to canonical SI values before calculation. |
 | Medium | Static site stores history/formulas only in browser local storage. | Add export/import first; cloud sync requires a separately designed secure backend and authentication. |
-| Medium | No browser automation, accessibility or cross-device test suite. | Add Playwright tests, responsive-device checks and accessibility review. |
+| Medium | Browser smoke coverage now exists, but full accessibility, performance and broad device testing remain incomplete. | Expand Playwright coverage, add accessibility checks and test a wider device/browser matrix. |
 | Medium | No versioned formula schema or per-formula lifecycle status in UI. | Add formula IDs, revision numbers, source editions, reviewer, validation state and deprecation handling. |
 
 ## Known model boundaries
@@ -64,3 +64,20 @@ The application now includes the following software capabilities:
 The dimensional quantity engine performs intermediate-operation checks when expressions are evaluated through its typed API, including the new Equation Solver. The existing 46 registered calculator functions still use their original numeric JavaScript implementations. The universal engine validates their declared input values and finite outputs, but does **not yet prove dimensional consistency of every intermediate operation inside every legacy formula**. Those modules need staged migration to typed quantities and independently checked dimensional declarations.
 
 The root solver is numerical and depends on the selected interval, sampling density and function behavior; it can miss narrow roots or roots around discontinuities. The graph view skips points where a calculation is outside its valid domain. Engineering Studio workflows are starting templates, not complete equipment design packages. No feature in this release constitutes professional engineering certification or code approval.
+
+
+## Universal industry catalogue and category search — December 2026
+
+- Added a source-controlled taxonomy of 50 industries and 250 subcategories in `src/catalog/industries.json`.
+- Reworked the home screen into a searchable industry browser. Search covers industry names and subcategory names.
+- Added an Industries & Tools library with separate global calculator search, industry/subcategory search, and a search field scoped to the selected industry.
+- Mapped the current Motors, Gearbox, Bearings, Airflow, Pumps, GST, Finance and Costing calculator groups into their closest industry categories. Unpopulated industries remain visible as catalogue areas and are not presented as working calculators.
+- Added a registry JSON Schema, taxonomy validator, five catalogue contract tests, and a development roadmap. The Pages workflow now runs syntax checks, the existing calculation tests, catalogue validation and Playwright browser smoke tests before deployment.
+
+### Verified in CI
+
+The successful GitHub Actions run for commit `3dd08fdc543302dc34d0e8720c9c880c54269717` passed JavaScript syntax checks, the calculation test suite, the 50-industry catalogue validator, browser smoke tests, Pages deployment and deployed-site verification.
+
+### Remaining universal-platform work
+
+The taxonomy is not a 2,000-calculator implementation. The existing 46 deterministic calculators remain the current registered calculation library. The next substantial engineering work is to migrate those existing modules into the versioned universal registry, complete source/assumption/domain audits, and add genuinely implemented calculators in tested batches. The 2,000+ objective remains open; no placeholder calculator count is claimed.
