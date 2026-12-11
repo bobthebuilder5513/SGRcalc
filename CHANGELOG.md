@@ -107,3 +107,15 @@ Added four deterministic statistics/probability calculators:
 4. Z-score from an observation, population mean and standard deviation.
 
 Added reference and boundary tests. Functional calculator count: 74. The 2,000 planned entries remain separate.
+
+
+## SGRcalc 0.13.0 — Business & Management batch 1
+
+Added four deterministic business-management calculators:
+
+1. Sales target attainment, variance and comparable-period growth.
+2. Economic order quantity (EOQ), including order cycle and relevant annual costs.
+3. Reorder point from average daily demand, lead time and explicit safety stock.
+4. Two-supplier landed unit-cost comparison with order-level savings.
+
+Added formula assumptions, reference and invalid-domain tests. Category mapping and browser navigation checks now cover Sales & Revenue and Procurement & Vendor Analysis. Functional calculator count: 78.
