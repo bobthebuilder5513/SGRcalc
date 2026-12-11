@@ -75,3 +75,13 @@ This catalogue describes the calculations currently exposed in the application. 
 - ISO 6336 / AGMA gear-rating methods, ISO 281 bearing-life methods, ISO 21940 balancing and ASME BPVC: use the applicable current edition and all required design clauses for code-based work.
 
 The references above are a review roadmap, not evidence that each formula has already been checked against a specific edition or clause. The pressure-vessel calculator is explicitly a simplified thin-wall estimate and must never be represented as ASME code design.
+
+ 
+## Finance batch — SGRcalc 0.8.0
+
+- **CAGR:** `[(Ending / Beginning)^(1 / years) − 1] × 100`. Assumes positive comparable beginning and ending values; smooths intermediate volatility.
+- **ROI:** `(Ending value − Initial investment) / Initial investment × 100`. No time-value adjustment; use a cash-flow method when timing matters.
+- **Five-year NPV:** `−Initial investment + Σ(CFₜ / (1 + r)^t)`, with five annual year-end cash flows and constant annual discount rate. Not an IRR calculation.
+- **Loan balance:** `P(1+r)^k − EMI × [((1+r)^k − 1) / r]`; zero-rate case uses straight-line principal reduction. Assumes fixed rate and equal monthly instalments.
+
+Reference basis: standard corporate-finance and time-value-of-money methods; validate cash-flow definitions, tax treatment and financing assumptions for each real investment decision.
