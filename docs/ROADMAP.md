@@ -7,12 +7,12 @@ The active taxonomy is `src/catalog/categories.json`: 16 main categories and 132
 
 ## Current verified baseline
 - Product-facing name: SGRcalc.
-- Existing functional deterministic calculators: 70.
+- Existing functional deterministic calculators: 74.
 - Home page quick actions: Basic Calculator and GST Calculator.
 - Parent categories: 16.
 - Subcategories: 132.
 - Planned calculator backlog: 2,000 unique records in `src/catalog/calculator-backlog.json`.
-- Functional calculator count is 70 after three Finance batches and two Mathematics batches.
+- Functional calculator count is 74 after three Finance batches and three Mathematics batches.
 
 The 2,000 backlog rows are planning records, not 2,000 working calculators. Do not create fake buttons or return guessed results for planned tools.
 
@@ -34,7 +34,7 @@ Finance batches 1 and 2 are implemented: simple and compound interest, CAGR, ROI
 3. Build the Finance parent first, including GST, loans/EMI, accounting, economics, banking, investments and costing.
 4. Build the Mathematics and everyday calculator libraries.
 5. Expand in controlled batches through mechanical, civil/structural, electrical, chemical/process, construction, manufacturing, energy, science, IT, logistics, agriculture, healthcare and education.
-Mathematics batches 1 and 2 are implemented: percentage change, weighted average, ratio simplification/allocation, arithmetic-sequence sums, circle geometry, Heron triangle area, Pythagorean theorem and quadratic roots.
+Mathematics batches 1–3 are implemented: percentage change, weighted average, ratio simplification/allocation, arithmetic-sequence sums, circle geometry, Heron triangle area, Pythagorean theorem, quadratic roots, descriptive statistics, independent-event probability, permutations/combinations and z-scores.
 
 6. Each batch must include functional deterministic code, UI integration, reference cases, edge tests, source records and documentation.
 7. Keep the implemented, tested, verified and planned counts separate and automatically derived from actual registry data.
