@@ -185,10 +185,19 @@ Registry count reconciled from 92 to **101** unique modules. Nine new modules ca
 
 ## Current repository reconciliation — 11 December 2026
 
-The prior audit sections above are historical snapshots and must not be read as the current registry count. The current default-branch registry was recounted directly from `index.html`: **101 unique registered calculator IDs**. The active taxonomy contains **16 main categories and 133 subcategories**. The planned catalogue contains **2,000 records**.
+The prior audit sections above are historical snapshots and must not be read as the current registry count. The current default-branch registry was recounted directly from `index.html`: **109 unique registered calculator IDs**. The active taxonomy contains **16 main categories and 133 subcategories**. The planned catalogue contains **2,000 records**.
 
 A release attempt at commit `9a69c64` failed in the catalogue test because the taxonomy had 133 subcategories while the planned backlog covered only 132. JavaScript syntax and all 171 calculation-reference tests passed; the single failure was the subcategory coverage assertion. Fifteen planned entries have now been reassigned to RCC & Structural Design, preserving 2,000 total planned records and giving all 133 subcategories at least 15 planned entries. The new commit must pass the full workflow before the deployment is considered successful.
 
 The nine RCC modules are implemented with reference vectors but remain preliminary calculation tools. Their limitations are listed in the README. No claim of code compliance or independent professional verification is made.
 
 Master roadmap: 12 phases, 2,000-calculator target. The active combined work package is Phases 4–7 (Finance & Economics; Business & Management; Mechanical Engineering; Civil, Structural, Construction & Architecture). Phase 3 Mathematics remains partially implemented and is tracked separately. See `docs/ROADMAP.md` for targets and release gates.
+
+
+## Finance batch 1 audit — 11 December 2026
+
+Eight new finance calculators were added, bringing the default-branch registry from 101 to **109 unique module IDs**. The new modules are effective annual rate, real return after inflation, fixed-deposit maturity estimate, monthly savings goal, maximum loan from EMI, one-time loan prepayment impact, extra monthly loan payment and discounted payback.
+
+The batch includes embedded numerical reference vectors and explicit invalid-domain checks for the loan and rate calculations. The fixed-rate loan comparisons use monthly compounding and end-of-month payments, with fees, penalties, rate resets and lender-specific rules excluded. Fixed-deposit and savings outputs are mathematical estimates, not quotations for a particular bank product. Discounted payback is limited to five annual cash flows and uses linear interpolation within the recovery year.
+
+The finance modules have deterministic regression coverage; they are not legal, tax, investment-suitability or lender-eligibility advice. Independent financial-product verification remains outside the software test suite.
