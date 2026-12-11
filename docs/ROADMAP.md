@@ -133,7 +133,7 @@ Eight calculators are now registered with formula metadata, inputs, assumptions,
 
 The new loan amortization comparisons assume a constant nominal annual rate, monthly compounding, end-of-month payments and unchanged EMI. They exclude lender fees, penalties, rate resets and contract-specific allocation rules. The FD and savings calculators are generic mathematical estimates, not bank-product quotes or tax calculations.
 
-At this checkpoint, the registry has 109 unique modules: Phase 3 Mathematics 12; Phase 4 Finance & Economics 20; Phase 5 Business & Management 8; Phase 6 Mechanical Engineering 23; Phase 7 Civil/Structural/Construction 37; other registered categories 9. These are registry counts, not a declaration that the phases are complete or professionally verified.
+At this checkpoint, the registry has 121 unique modules: Phase 3 Mathematics 12; Phase 4 Finance & Economics 20; Phase 5 Business & Management 12; Phase 6 Mechanical Engineering 27; Phase 7 Civil/Structural/Construction 41; other registered categories 9. These are registry counts, not a declaration that the phases are complete or professionally verified.
 
 
 ## Phase 5–7 delivery record — batch 1
