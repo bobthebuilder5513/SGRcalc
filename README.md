@@ -4,7 +4,7 @@ SGRcalc is a deterministic scientific, mechanical and industrial calculation wor
 
 ## Current calculation library
 
-The current build contains **141 registered calculators** across:
+The current build contains **149 registered calculators** across:
 
 - Motors and rotating power: torque, three-phase current, power/torque/speed, unbalance force.
 - Shafts and machine elements: torsion, combined bending/torsion, keys, bolts, springs, flywheels, power screws.
@@ -31,7 +31,7 @@ It also includes a universal calculation contract, a dimensional quantity-expres
 
 ### Current dimensional coverage boundary
 
-The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 141 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
+The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 149 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
 
 ## Engineering integrity
 
@@ -127,7 +127,7 @@ The catalogue now uses a parent → subcategory hierarchy with 16 main categorie
 
 The home page opens with two quick tools: the existing Basic Calculator and the existing GST invoice calculator. The remaining parent categories are browsable and searchable. The category library lets users choose a main category, choose one of its subcategories, and search within that parent.
 
-`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently has 141 registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
+`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently has 149 registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
 
 The registry contract lives in `src/catalog/registry.schema.json`. Calculator lifecycle states are `planned`, `in-development`, `implemented`, `tested`, `verified` and `published`. Run `npm test` and `npm run catalog:check` before deployment.
 
@@ -232,4 +232,22 @@ Functional registry count: **141 unique calculators** (11 base modules + 130 add
 
 ### Current release verification
 
-The 0.21.0 release gate passed **232 calculation tests**, validated the 16-parent/133-subcategory taxonomy and 2,000 planned backlog records, passed Chromium browser smoke tests with no page errors, and verified the live GitHub Pages deployment. The test harness currently asserts all **141 registered calculators** are loaded and their reference cases return finite numeric outputs.
+The 0.21.0 release gate passed **232 calculation tests**, validated the 16-parent/133-subcategory taxonomy and 2,000 planned backlog records, passed Chromium browser smoke tests with no page errors, and verified the live GitHub Pages deployment. The test harness currently asserts all **149 registered calculators** are loaded and their reference cases return finite numeric outputs.
+
+
+## SGRcalc 0.22.0 — Business & Management batch 2
+
+Added eight deterministic business calculators:
+
+1. Customer lifetime value using undiscounted gross-profit contribution, LTV:CAC and acquisition payback.
+2. Break-even ROAS and required ROAS for a user-entered target profit.
+3. Weighted sales pipeline forecast using user-entered deal probabilities.
+4. Customer churn, gross retention and net customer growth.
+5. Average order value, units per order and revenue per unit.
+6. Revenue per employee and payroll-to-revenue ratio.
+7. Sales target attainment, daily run rate and required remaining pace.
+8. Earned-value project performance (SV, CV, SPI, CPI, EAC, ETC, VAC and TCPI where defined).
+
+The tools use user-entered operating data and explicit assumptions. Pipeline forecasts are expected values, CLV is a simplified undiscounted gross-profit model, sales run-rate assumes a constant pace, and earned-value forecasts depend on a valid approved baseline and objective progress measurement. PMI's earned-value definitions are cited in the Project Management reference notes.
+
+Functional registry count: **149 unique calculators**. Planned backlog remains 2,000 and is not counted as implemented.
