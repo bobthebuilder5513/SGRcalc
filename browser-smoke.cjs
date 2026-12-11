@@ -11,6 +11,8 @@ const { chromium } = require('playwright');
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
     await page.waitForSelector('#mx-app');
     await page.waitForTimeout(800);
+    const catalogueState = await page.evaluate(() => ({categories: window.MCCategories?.length ?? -1, backlog: window.MCCalculatorBacklog?.length ?? -1}));
+    if (catalogueState.categories !== 16 || catalogueState.backlog !== 2000) throw new Error('Catalogue data failed to load: ' + JSON.stringify(catalogueState));
     if (await page.locator('#main h1').count() === 0) throw new Error('Home failed to render. Title=' + await page.title() + '; errors=' + pageErrors.join(' | ') + '; body=' + (await page.locator('body').innerText()).slice(0,1200));
     const landing = (await page.locator('#main h1').innerText()).trim();
     if (landing !== 'SGRcalc') throw new Error('SGRcalc is not the landing page.');
@@ -114,7 +116,7 @@ const { chromium } = require('playwright');
       homepageQuickCalculators: ['Basic Calculator','GST Calculator'],
       financeHierarchy: ['GST & Indirect Tax','Loans & EMI'],
       visibleNavigation: navText,
-      visibleMainCategories: visibleMainCategoryCount,
+      visibleMainCategories: visibleMainCategoryCount,\n      catalogueState,
       libraryCalculators: libraryCalculatorCount,
       calculatorWorkspace: calculatorTitle,
       liveCalculationResult: primaryResult,
