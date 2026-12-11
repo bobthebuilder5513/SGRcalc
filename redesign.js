@@ -55,7 +55,9 @@ const LEGACY_CATEGORY_MAP=Object.freeze({
  'Foundations & Geotechnical':['civil-structural','Foundations & Geotechnical'],
  'Structural Analysis':['civil-structural','Structural Analysis'],
  'Concrete Technology':['civil-structural','Concrete Technology'],
- 'RCC & Structural Design':['civil-structural','RCC & Structural Design']
+ 'RCC & Structural Design':['civil-structural','RCC & Structural Design'],
+ 'Economics':['finance','Economics'],
+ 'Foreign Exchange & Trade Finance':['finance','Foreign Exchange & Trade Finance']
 });
 const mainCategoryOf=m=>LEGACY_CATEGORY_MAP[m.cat]?.[0]||null;
 const subcategoryOf=m=>LEGACY_CATEGORY_MAP[m.cat]?.[1]||null;
