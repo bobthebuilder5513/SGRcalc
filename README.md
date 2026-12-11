@@ -4,7 +4,7 @@ SGRcalc is a deterministic scientific, mechanical and industrial calculation wor
 
 ## Current calculation library
 
-The current build contains **130 registered calculators** across:
+The current build contains **141 registered calculators** across:
 
 - Motors and rotating power: torque, three-phase current, power/torque/speed, unbalance force.
 - Shafts and machine elements: torsion, combined bending/torsion, keys, bolts, springs, flywheels, power screws.
@@ -31,7 +31,7 @@ It also includes a universal calculation contract, a dimensional quantity-expres
 
 ### Current dimensional coverage boundary
 
-The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 130 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
+The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 141 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
 
 ## Engineering integrity
 
@@ -127,7 +127,7 @@ The catalogue now uses a parent → subcategory hierarchy with 16 main categorie
 
 The home page opens with two quick tools: the existing Basic Calculator and the existing GST invoice calculator. The remaining parent categories are browsable and searchable. The category library lets users choose a main category, choose one of its subcategories, and search within that parent.
 
-`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently has 121 registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
+`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently has 141 registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
 
 The registry contract lives in `src/catalog/registry.schema.json`. Calculator lifecycle states are `planned`, `in-development`, `implemented`, `tested`, `verified` and `published`. Run `npm test` and `npm run catalog:check` before deployment.
 
@@ -227,4 +227,4 @@ Added nine deterministic calculators:
 
 Each module includes assumptions, limitations and a reference vector. Finance and Economics tools use user-entered rates, index values and fees; they do not fetch bank offers, official economic series, live FX quotes or jurisdiction-specific tax/depreciation rules. The effective borrowing-cost calculation assumes a single net disbursement and equal month-end EMIs.
 
-Functional registry count: **130 unique calculators**. Planned backlog remains 2,000 and is not counted as implemented.
+Functional registry count: **141 unique calculators** (11 base modules + 130 added registry modules). The 2,000-entry planned backlog remains separate.
