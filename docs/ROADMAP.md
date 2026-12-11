@@ -148,7 +148,7 @@ At the 0.21.0 checkpoint, the registry had 141 unique modules: Phase 3 Mathemati
 
 The new business tools use clearly defined numerator/denominator and attribution bases. Mechanical and civil tools are bounded screening calculations with stated exclusions; they do not certify component selection or structural safety. The expanded browser smoke test checks that the tools appear in their intended parent/subcategory paths.
 
-Current registered module counts: Phase 4 = 32, Phase 5 = 20, Phase 6 = 42, Phase 7 = 49. The Phase 4–7 combined work package has 143 registered modules against an 840-module strategic allocation (about 15.1%). These are registered tools, not all independently verified professional designs.
+Current registered module counts: Phase 4 = 32, Phase 5 = 20, Phase 6 = 42, Phase 7 = 49. The Phase 4–7 combined work package has 143 registered modules against an 840-module strategic allocation (about 17.0%). These are registered tools, not all independently verified professional designs.
 
 
 ## SGRcalc 0.20.0 — Taxonomy and usability correction
@@ -177,7 +177,7 @@ The modules use explicit user-entered rates, index values, day metrics and fees.
 
 The earlier 121-module figure counted only calls to the `addM()` registration helper and omitted the 11 foundational modules declared directly in the initial `M` array. The live registry therefore had 132 modules before the 0.21.0 batch, not 121. The nine new Finance & Economics calculators bring the actual live registry to **141 unique module IDs**. The test harness now evaluates the complete registry, including the nine RCC modules that were previously declared after the test harness's calculation-core boundary.
 
-0.21.0 checkpoint counts: Mathematics 12; Finance & Economics 32; Business & Management 12; Mechanical Engineering 34; Civil/Structural/Construction 41; Electrical & Electronics 1; Chemical/Process/Manufacturing 9. These counts summed to 141 at that checkpoint. The 0.22.0 registry now has 149 modules, with Business & Management increased to 20; the active Phase 4–7 work package contains **127 registered modules** (17.0%).
+0.21.0 checkpoint counts: Mathematics 12; Finance & Economics 32; Business & Management 12; Mechanical Engineering 34; Civil/Structural/Construction 41; Electrical & Electronics 1; Chemical/Process/Manufacturing 9. These counts summed to 141 at that checkpoint. The 0.22.0 registry now has 149 modules, with Business & Management increased to 20; the active Phase 4–7 work package contains **127 registered modules** (15.1%).
 
 
 ## Phase 5 delivery record — Business & Management batch 2 (0.22.0)
