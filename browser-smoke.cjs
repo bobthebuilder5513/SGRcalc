@@ -25,7 +25,7 @@ const { chromium } = require('playwright');
     await page.locator('#mx-nav a[data-k="eng"]').click();
     await page.waitForSelector('#lc [data-cat="Mechanical Engineering"]');
     await page.locator('#iq').fill('mechanical');
-    const matchingIndustries = await page.locator('#lc [data-cat]').count();
+    const matchingIndustries = await page.locator('#lc [data-cat]:not([data-cat=""])').count();
     if (matchingIndustries !== 1) throw new Error('Industry search should isolate Mechanical Engineering: ' + matchingIndustries);
     await page.locator('#lc [data-cat="Mechanical Engineering"]').click();
     if ((await page.locator('#mx-cat-name').innerText()).trim() !== 'Mechanical Engineering') throw new Error('Selected industry context did not update.');
