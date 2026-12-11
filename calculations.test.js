@@ -535,3 +535,42 @@ test('Phases 5–7 batch: business, mechanical and civil tools validate domains'
  const retaining=M.find(x=>x.id==='retaining-wall-active-pressure');
  assert.throws(()=>retaining.run({H:5,gamma:18,phi:90,q:10}),/friction angle/i);
 });
+
+
+test('Finance batch 2 loan calculations cover amortization, comparison and fee-inclusive cost',()=>{
+ const amort=M.find(x=>x.id==='loan-amortization-summary');
+ assert.ok(Math.abs(amort.run({P:100000,r:12,years:1,npy:12}).out[0][1]-8884.87886783416)<1e-7);
+ assert.ok(Math.abs(amort.run({P:120000,r:0,years:2,npy:12}).out[3][1])<1e-9);
+ assert.throws(()=>amort.run({P:100000,r:12,years:1.1,npy:12}),/whole number/);
+ const compare=M.find(x=>x.id==='flat-vs-reducing-loan');
+ assert.ok(Math.abs(compare.run({P:1000000,flat:8,reducing:14,years:5}).out[4][1]-3904.9490367421)<.02);
+ assert.throws(()=>compare.run({P:0,flat:8,reducing:14,years:5}),/greater than zero/);
+ const apr=M.find(x=>x.id==='loan-effective-cost-fees');
+ assert.ok(Math.abs(apr.run({P:1000000,r:9,years:7,feePct:1,fixedFee:10000}).out[4][1]-10.0810716578)<1e-5);
+ assert.ok(Math.abs(apr.run({P:1000000,r:9,years:7,feePct:0,fixedFee:0}).out[4][1]-(Math.pow(1+.09/12,12)-1)*100)<1e-7);
+ assert.throws(()=>apr.run({P:10000,r:9,years:7,feePct:100,fixedFee:100}),/less than/);
+});
+test('Economics batch calculates CPI adjustment, midpoint elasticity and GDP deflator',()=>{
+ const cpi=M.find(x=>x.id==='cpi-inflation-purchasing-power');
+ assert.equal(cpi.run({amount:100000,base:100,current:150}).out[0][1],50);
+ assert.throws(()=>cpi.run({amount:100000,base:0,current:150}),/greater than zero/);
+ const el=M.find(x=>x.id==='price-elasticity-midpoint');
+ assert.ok(Math.abs(el.run({p1:100,p2:110,q1:1000,q2:900}).out[2][1]+1.10526315789)<1e-9);
+ assert.ok(Math.abs(el.run({p1:110,p2:100,q1:900,q2:1000}).out[2][1]+1.10526315789)<1e-9);
+ assert.throws(()=>el.run({p1:100,p2:100,q1:1000,q2:900}),/Price must change/);
+ const gdp=M.find(x=>x.id==='gdp-deflator');
+ assert.equal(gdp.run({nominal:250,real:200}).out[0][1],125);
+ assert.throws(()=>gdp.run({nominal:250,real:0}),/greater than zero/);
+});
+test('Finance operations batch calculates working capital, WDV and FX after fees',()=>{
+ const wc=M.find(x=>x.id==='working-capital-days-requirement');
+ assert.ok(Math.abs(wc.run({cogs:100000000,sales:120000000,purchases:80000000,dio:45,dso:30,dpo:40}).out[3][1]-13424657.534246575)<.01);
+ assert.throws(()=>wc.run({cogs:0,sales:1,purchases:1,dio:45,dso:30,dpo:40}),/COGS must be positive/);
+ const wdv=M.find(x=>x.id==='wdv-depreciation-estimator');
+ assert.equal(wdv.run({cost:1000000,salvage:100000,rate:20,years:3}).out[0][1],512000);
+ assert.equal(wdv.run({cost:1000000,salvage:900000,rate:20,years:10}).out[0][1],900000);
+ assert.throws(()=>wdv.run({cost:1000000,salvage:1100000,rate:20,years:3}),/between zero and cost/);
+ const fx=M.find(x=>x.id==='fx-conversion-spread-fee');
+ assert.ok(Math.abs(fx.run({amount:100000,rate:.012,spread:1,fee:500}).out[2][1]-1182.06)<1e-8);
+ assert.throws(()=>fx.run({amount:500,rate:.012,spread:1,fee:500}),/less than the amount/);
+});
