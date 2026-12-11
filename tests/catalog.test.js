@@ -25,6 +25,11 @@ test('the calculator roadmap contains exactly 2,000 unique planned entries',()=>
 test('every planned calculator belongs to a valid parent and child category',()=>{
  for(const c of backlog.calculators){const parent=categories.find(x=>x.id===c.categoryId);assert.ok(parent,'missing parent '+c.id);assert.ok(parent.subcategories.includes(c.subcategory),'missing child '+c.id)}
 });
+test('registry entries use parent category and subcategory fields',()=>{
+ assert.ok(schema.required.includes('categoryId'));
+ assert.ok(schema.required.includes('subcategory'));
+ assert.ok(!schema.required.includes('industryId'));
+});
 test('registry lifecycle and verification fields remain explicit',()=>{
  assert.deepEqual(schema.properties.status.enum,['planned','in-development','implemented','tested','verified','published']);
  for(const key of ['tests','sources','limitations','formula','inputs','outputs'])assert.ok(schema.required.includes(key));
