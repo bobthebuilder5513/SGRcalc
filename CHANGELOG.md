@@ -153,3 +153,8 @@ Added embedded reference vectors, invalid-domain and boundary tests, and explici
 Added 12 calculators across Business & Management (tiered commission, ROAS, CAC/payback, funnel conversion), Mechanical Engineering (bearing L10 life, hydraulic cylinder force/speed, pneumatic free-air consumption, screw-jack torque) and Civil/Structural/Construction (masonry mortar quantities, staircase concrete, pavement layer tonnage, Rankine active earth pressure).
 
 Extended legacy category mapping and browser smoke coverage for the new parent/subcategory paths. Added reference vectors and domain/boundary tests. Functional registry count: **121 unique calculators**; planned catalogue remains 2,000.
+
+
+## SGRcalc 0.21.0 — Finance & Economics batch 2
+
+Added nine deterministic calculators: loan amortization summary; flat-rate versus reducing-balance loan comparison; fee-inclusive effective annual borrowing cost; CPI inflation and purchasing-power adjustment; midpoint price elasticity; GDP deflator; working-capital requirement from operating days; written-down-value depreciation; and FX conversion after spread and fees. Added reference vectors, boundary and invalid-input tests, and Finance taxonomy mappings for Economics and Foreign Exchange & Trade Finance. Functional registry count: **130 unique calculators**; the 2,000 planned entries remain separate.
