@@ -59,3 +59,15 @@ Added four deterministic calculators:
 4. Current ratio, quick ratio and working capital, with balance-consistency and domain checks.
 
 Added reference cases and invalid-domain tests. Functional calculator count: 58. The 2,000-entry planning backlog remains separate.
+
+
+## SGRcalc 0.9.1 — Cash-flow and leverage batch
+
+Added four deterministic business-finance calculators:
+
+1. Cash conversion cycle from inventory, receivable and payable days.
+2. Accounts receivable collection days using average receivables and net credit sales for the same period.
+3. Debt service coverage ratio (DSCR) using CFADS divided by scheduled principal plus interest.
+4. Debt-to-equity and debt ratio, with the denominator definitions explicitly disclosed.
+
+Added reference cases, negative-cycle coverage and invalid-domain tests. Functional calculator count: 62. The 2,000 planned entries remain separate.
