@@ -4,7 +4,7 @@ SGRcalc is a deterministic scientific, mechanical and industrial calculation wor
 
 ## Current calculation library
 
-The current build contains **74 registered calculators** across:
+The current build contains **78 registered calculators** across:
 
 - Motors and rotating power: torque, three-phase current, power/torque/speed, unbalance force.
 - Shafts and machine elements: torsion, combined bending/torsion, keys, bolts, springs, flywheels, power screws.
@@ -16,7 +16,7 @@ The current build contains **74 registered calculators** across:
 - Drying and grinding: dryer water balance/thermal duty, ball-mill critical speed, Bond energy estimate, media charge.
 - Bulk handling: belt conveyor drive power, screw conveyor capacity, bucket elevator capacity.
 - Fabrication and pressure equipment: fillet weld direct shear and simplified thin-wall shell estimate.
-- Finance tools: GST arithmetic, EMI, simple and compound interest, CAGR, ROI, five-year NPV, outstanding loan balance, simple payback, straight-line depreciation, inventory turnover, current/quick ratios, cash conversion cycle, receivable days, DSCR, debt-to-equity, percentage change, weighted average, ratio simplification, arithmetic sequences, circle geometry, Heron triangle area, Pythagorean theorem, quadratic roots, descriptive statistics, independent-event probability, permutations/combinations, z-scores, break-even analysis, gross profit margin/markup and manufacturing cost per tonne.
+- Finance tools: GST arithmetic, EMI, simple and compound interest, CAGR, ROI, five-year NPV, outstanding loan balance, simple payback, straight-line depreciation, inventory turnover, current/quick ratios, cash conversion cycle, receivable days, DSCR, debt-to-equity, percentage change, weighted average, ratio simplification, arithmetic sequences, circle geometry, Heron triangle area, Pythagorean theorem, quadratic roots, descriptive statistics, independent-event probability, permutations/combinations, z-scores, sales target attainment, EOQ, reorder point, supplier landed-cost comparison, break-even analysis, gross profit margin/markup and manufacturing cost per tonne.
 
 It also includes a universal calculation contract, a dimensional quantity-expression engine, a multi-root equation solver, simultaneous linear-system solver, three-scenario comparison, SVG input-sweep graphs and connected Engineering Studio templates (Drive train, Air system, Pump and pipe). The original scientific calculator, unit converter, formula builder, local history, natural-language routing and printable calculation reports remain available.
 
@@ -31,7 +31,7 @@ It also includes a universal calculation contract, a dimensional quantity-expres
 
 ### Current dimensional coverage boundary
 
-The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 74 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
+The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 78 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
 
 ## Engineering integrity
 
@@ -89,7 +89,7 @@ The catalogue now uses a parent → subcategory hierarchy with 16 main categorie
 
 The home page opens with two quick tools: the existing Basic Calculator and the existing GST invoice calculator. The remaining parent categories are browsable and searchable. The category library lets users choose a main category, choose one of its subcategories, and search within that parent.
 
-`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently has 74 registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
+`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently has 78 registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
 
 The registry contract lives in `src/catalog/registry.schema.json`. Calculator lifecycle states are `planned`, `in-development`, `implemented`, `tested`, `verified` and `published`. Run `npm test` and `npm run catalog:check` before deployment.
 
