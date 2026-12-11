@@ -33,7 +33,8 @@ const LEGACY_CATEGORY_MAP=Object.freeze({
  Rotordynamics:['mechanical-engineering','Machine Design'],
  GST:['finance','GST & Indirect Tax'],
  Finance:['finance','Loans & EMI'],
- Costing:['finance','Costing, Pricing & Profit']
+ Costing:['finance','Costing, Pricing & Profit'],
+ 'Interest & Investments':['finance','Investments & Returns']
 });
 const mainCategoryOf=m=>(LEGACY_CATEGORY_MAP[m.cat]||['mechanical-engineering','Machine Design'])[0];
 const subcategoryOf=m=>(LEGACY_CATEGORY_MAP[m.cat]||['mechanical-engineering','Machine Design'])[1];
