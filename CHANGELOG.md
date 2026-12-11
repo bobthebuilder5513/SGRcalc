@@ -188,3 +188,8 @@ Added eight deterministic calculators: exact open-belt length/wrap; exact crosse
 ## SGRcalc 0.24.0 — Civil & Construction batch 2
 
 Added eight deterministic quantity calculators: beam formwork; column formwork; slab soffit/edge formwork; plaster mortar materials; paint quantity and container count; sloped-side excavation; loose backfill volume; and roof rainwater yield/storage. Added explicit category mapping for Painting & Finishes, reference vectors, invalid-input tests and browser coverage. Functional registry count: **165 unique calculators**; the 2,000 planned backlog remains separate.
+
+
+### 0.24.0 verification result
+
+Release-gate workflow passed: JavaScript syntax; **265/265 calculation tests**; all 165 registered calculators' numeric reference-output checks; taxonomy and 2,000-entry planned backlog validation; Chromium browser smoke with no page errors; and GitHub Pages deployment/live-site verification at `https://bobthebuilder5513.github.io/SGRcalc/`.
