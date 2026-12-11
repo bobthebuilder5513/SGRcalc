@@ -56,7 +56,7 @@ No build step, backend, account, database or API key is required. History and sa
 
 1. Make the repository public if using GitHub Free.
 2. Open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Keep the workflow at `.github/workflows/deploy.yml`.
+3. Keep the workflow at `.github/workflows/static.yml`.
 4. Push to `main`. The workflow runs tests before publishing the static site.
 
 The project site URL is normally `https://<username>.github.io/<repository-name>/`.
@@ -78,7 +78,7 @@ src/catalog/categories.json        Parent categories and subcategories
 src/catalog/calculator-backlog.json 2,000 planned calculator records
 AUDIT.md                           Current audit findings and open work
 SECURITY.md                        Security notes
-.github/workflows/deploy.yml       Test and GitHub Pages deployment
+.github/workflows/static.yml        Test and GitHub Pages deployment
 ```
 
 
@@ -106,12 +106,12 @@ The master programme has 12 phases and a target of 2,000 functional calculators.
 | 1 | Core application architecture and calculation foundation | Platform | Complete baseline; ongoing maintenance |
 | 2 | Catalogue, taxonomy, registry, search and calculation platform | Platform | Complete baseline; taxonomy coverage being reconciled |
 | 3 | Mathematics | 160 | Partially implemented — 12 registered modules |
-| 4 | Finance & Economics | 220 | Partially implemented — 20 registered modules; active workstream |
-| 5 | Business & Management | 120 | Partially implemented — 12 registered modules; active workstream |
-| 6 | Mechanical Engineering | 180 | Partially implemented — 27 registered modules; active workstream |
+| 4 | Finance & Economics | 220 | Partially implemented — 32 registered modules; active workstream |
+| 5 | Business & Management | 120 | Partially implemented — 20 registered modules; active workstream |
+| 6 | Mechanical Engineering | 180 | Partially implemented — 34 registered modules; active workstream |
 | 7 | Civil, Structural, Construction & Architecture | 320 | Partially implemented — 41 registered modules; active workstream |
-| 8 | Electrical, Electronics, Energy & Utilities | 250 | Planned |
-| 9 | Chemical, Process, Manufacturing & Industry | 270 | Planned |
+| 8 | Electrical, Electronics, Energy & Utilities | 250 | Partially implemented — 1 registered module |
+| 9 | Chemical, Process, Manufacturing & Industry | 270 | Partially implemented — 9 registered modules |
 | 10 | Science, Research & Computing | 230 | Planned |
 | 11 | Transport, Logistics, Agriculture & Natural Resources | 140 | Planned |
 | 12 | Health, Education & Everyday Life | 110 | Planned |
@@ -133,7 +133,7 @@ The registry contract lives in `src/catalog/registry.schema.json`. Calculator li
 
 ## Development sequence
 
-1. Audit and map all 50 existing calculations into the new parent/child taxonomy.
+1. Audit and map all existing calculations into the parent/child taxonomy; the live registry currently contains 149 unique modules.
 2. Finish formula, units, domain, source and independent-reference review of the existing library.
 3. Implement calculators from the 2,000-entry backlog in tested batches, starting with Finance and everyday tools, then Mathematics, engineering, construction, manufacturing, science and other domains.
 4. Release each batch only after deterministic tests, browser tests and review of assumptions and limitations.
