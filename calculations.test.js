@@ -444,3 +444,33 @@ test('supplier quote comparison uses normalized landed unit cost and order quant
   assert.equal(r.out[7][1],5000);
   assert.throws(()=>m.run({qty:0,aPrice:1,aFreight:0,aOther:0,bPrice:1,bFreight:0,bOther:0}),/quantity must be greater/);
 });
+
+
+test('concrete volume calculates rectangular prism and wastage', () => {
+  const m=M.find(x=>x.id==='concrete-volume');
+  const r=m.run({L:10,W:5,T:.15,waste:5});
+  assert.equal(r.out[0][1],7.5);
+  assert.equal(r.out[2][1],7.875);
+  assert.throws(()=>m.run({L:10,W:5,T:0,waste:5}),/greater than zero/);
+});
+test('reinforcement steel weight uses the d-squared over 162 estimate', () => {
+  const m=M.find(x=>x.id==='rebar-weight');
+  const r=m.run({d:12,length:12,count:10,waste:0});
+  assert.ok(Math.abs(r.out[0][1]-144/162)<1e-10);
+  assert.ok(Math.abs(r.out[2][1]-106.6666666667)<1e-8);
+  assert.throws(()=>m.run({d:12,length:12,count:0,waste:0}),/positive/);
+});
+test('masonry block quantity deducts openings and includes wastage', () => {
+  const m=M.find(x=>x.id==='masonry-blocks');
+  const r=m.run({L:10,H:3,open:2,bw:400,bh:200,joint:10,waste:5});
+  assert.equal(r.out[1][1],28);
+  assert.equal(r.out[4][1],120);
+  assert.throws(()=>m.run({L:10,H:3,open:30,bw:400,bh:200,joint:10,waste:5}),/smaller/);
+});
+test('tile quantity accounts for grout module and wastage', () => {
+  const m=M.find(x=>x.id==='tile-quantity');
+  const r=m.run({L:5,W:4,tl:600,tw:600,joint:3,waste:10});
+  assert.equal(r.out[0][1],20);
+  assert.equal(r.out[3][1],62);
+  assert.throws(()=>m.run({L:5,W:4,tl:0,tw:600,joint:3,waste:10}),/greater than zero/);
+});
