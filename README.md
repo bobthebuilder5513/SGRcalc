@@ -31,7 +31,7 @@ It also includes a universal calculation contract, a dimensional quantity-expres
 
 ### Current dimensional coverage boundary
 
-The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 92 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
+The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 101 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
 
 ## Engineering integrity
 
@@ -97,16 +97,27 @@ Each module includes declared units, domain checks, calculation steps, assumptio
 
 Current functional registry count: **101**. The 2,000-record backlog remains a separate planned catalogue and is not counted as working tools.
 
-### Civil Engineering phase tracker — December 2026
+## Master 12-phase development tracker
 
-| Phase | Scope | Status |
-|---|---|---|
-| 1 | Civil foundations: earthwork, basic drainage/hydraulics, hydrostatics, footing pressure and concrete batch ratio | Complete — 6 calculators |
-| 2 | Concrete Technology core: mix proportioning, multi-SCM binder blends, target mean strength, batching, material costing, admixture dosage, cube tests, aggregate moisture/gradation, SCM replacement scenarios, yield, trial water adjustment and material-stage carbon | Complete — 15 calculators |
-| 3 | RCC and structural design: beams, slabs, columns, footings, retaining walls, steel members and serviceability checks | In progress — 9 calculators added |
-| 4 | Geotechnical, roads, surveying and broader water infrastructure | Planned |
+The master programme has 12 phases and a target of 2,000 functional calculators. Phases 1–2 establish the platform and catalogue; Phases 3–12 deliver the calculator library.
 
-**Current active phase: Phase 3 — RCC & Structural Design.** Phase 2 is complete as a 15-tool core suite; advanced SCC/HPC, durability, shrinkage, creep, permeability, chloride/carbonation and trial-data-calibrated strength models remain planned follow-on work.
+| Phase | Scope | Target | Current status |
+|---|---|---:|---|
+| 1 | Core application architecture and calculation foundation | Platform | Complete baseline; ongoing maintenance |
+| 2 | Catalogue, taxonomy, registry, search and calculation platform | Platform | Complete baseline; taxonomy coverage being reconciled |
+| 3 | Mathematics | 160 | Partially implemented |
+| 4 | Finance & Economics | 220 | Partially implemented; active workstream |
+| 5 | Business & Management | 120 | Partially implemented; active workstream |
+| 6 | Mechanical Engineering | 180 | Partially implemented; active workstream |
+| 7 | Civil, Structural, Construction & Architecture | 320 | Partially implemented; active workstream |
+| 8 | Electrical, Electronics, Energy & Utilities | 250 | Planned |
+| 9 | Chemical, Process, Manufacturing & Industry | 270 | Planned |
+| 10 | Science, Research & Computing | 230 | Planned |
+| 11 | Transport, Logistics, Agriculture & Natural Resources | 140 | Planned |
+| 12 | Health, Education & Everyday Life | 110 | Planned |
+| | **Total** | **2,000** | |
+
+Phases 4–7 are being developed as the current combined work package, as requested. Existing calculators in a category count toward its progress only after they are reconciled to the live registry and pass the release tests. The earlier civil-only Phase 1–4 tracker was a separate implementation subtrack, not the master roadmap.
 
 ## SGRcalc parent categories and 2,000-calculator programme
 
@@ -116,7 +127,7 @@ The catalogue now uses a parent → subcategory hierarchy with 16 main categorie
 
 The home page opens with two quick tools: the existing Basic Calculator and the existing GST invoice calculator. The remaining parent categories are browsable and searchable. The category library lets users choose a main category, choose one of its subcategories, and search within that parent.
 
-`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently has 92 registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
+`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently has 101 registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
 
 The registry contract lives in `src/catalog/registry.schema.json`. Calculator lifecycle states are `planned`, `in-development`, `implemented`, `tested`, `verified` and `published`. Run `npm test` and `npm run catalog:check` before deployment.
 
