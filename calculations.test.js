@@ -247,7 +247,7 @@ test('ROI calculator distinguishes gain from return percentage', () => {
   const r=m.run({cost:250000,value:310000});
   assert.equal(r.out[0][1],60000);
   assert.equal(r.out[1][1],24);
-  assert.throws(()=>m.run({cost:0,value:100}),/positive|greater than 0/i);
+  assert.throws(()=>m.run({cost:0,value:100}),/positive|greater than zero/i);
 });
 test('five-year NPV calculator discounts each year-end cash flow', () => {
   const m=M.find(x=>x.id==='npv-five-year');
