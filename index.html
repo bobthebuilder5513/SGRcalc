@@ -520,7 +520,7 @@ M.find(m=>m.id==='break-even').tests.push([{F:14000,SP:400,VC:150,TP:10000},5,38
 addM('gross-margin-markup','Costing','Gross profit margin and markup','Gross profit = Revenue − Cost; Margin = Profit/Revenue; Markup = Profit/Cost',[
  N('R','Sales revenue','₹'),N('C','Cost of goods sold','₹')
 ],['Uses the supplied revenue and cost values; it does not determine which costs belong in cost of goods sold.','Gross margin is expressed as a percentage of revenue. Markup is expressed as a percentage of cost.'],
- v=>{if(v.C>v.R*1000000)throw Error('Cost value is outside the supported numeric range');const gp=v.R-v.C,margin=gp/v.R*100,markup=gp/v.C*100;return{out:[['Gross profit',gp,'₹',2],['Gross profit margin',margin,'%',4],['Markup on cost',markup,'%',4],['Cost as % of revenue',v.C/v.R*100,'%',4]],steps:[`Gross profit = ${v.R} − ${v.C} = ${fmt(gp,2)}`,`Gross margin = ${fmt(gp,2)} ÷ ${v.R} × 100 = ${fmt(margin,4)}%`,`Markup = ${fmt(gp,2)} ÷ ${v.C} × 100 = ${fmt(markup,4)}%`]};},
+ v=>{const gp=v.R-v.C,margin=gp/v.R*100,markup=gp/v.C*100;return{out:[['Gross profit',gp,'₹',2],['Gross profit margin',margin,'%',4],['Markup on cost',markup,'%',4],['Cost as % of revenue',v.C/v.R*100,'%',4]],steps:[`Gross profit = ${v.R} − ${v.C} = ${fmt(gp,2)}`,`Gross margin = ${fmt(gp,2)} ÷ ${v.R} × 100 = ${fmt(margin,4)}%`,`Markup = ${fmt(gp,2)} ÷ ${v.C} × 100 = ${fmt(markup,4)}%`]};},
  [{R:1000,C:600},1,40,1e-9],['gross margin','gross profit','markup']);
 
 /* ---------- units ---------- */
