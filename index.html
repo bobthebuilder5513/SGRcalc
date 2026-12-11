@@ -301,7 +301,7 @@ const M=[
  as:['Torque at the shaft for the stated power. Losses before the shaft are not included.','The common constant 9550 is a rounded 30000/π = 9549.297.'],
  run:v=>{const T=30000*v.P/(Math.PI*v.N);return{out:[['Torque',T,'N·m'],['Angular speed',2*Math.PI*v.N/60,'rad/s'],['Power in horsepower',v.P/.7456998716,'hp']],steps:[`T = 30000 × ${v.P} ÷ (π × ${v.N})`,`T = ${fmt(T)} N·m`]}},
  tests:[[{P:75,N:1450},0,493.93,.01],[{P:11,N:1470},0,71.46,.01]]},
-{id:'current',cat:'Motors',name:'Three-phase motor current',kw:[/current|ampere|amps/,/three.?phase|3.?phase|motor/],f:'I = P·1000 / (√3 · V · cosφ · η)',
+{id:'current',cat:'Electrical Machines',name:'Three-phase motor current',kw:[/current|ampere|amps/,/three.?phase|3.?phase|motor/],f:'I = P·1000 / (√3 · V · cosφ · η)',
  in:[num('P','Shaft power','kW',null,NU+'\\s*(?:kw)'),num('V','Line voltage','V',415,NU+'\\s*v\\b'),num('pf','Power factor','',0.85,'pf\\s*(?:of|=)?\\s*(\\d?\\.\\d+)',{max:1}),num('eta','Efficiency','%',92,NU+'\\s*%',{p:1})],
  as:['Balanced three-phase load, steady running at the stated load.','Power factor and efficiency are inputs; defaults shown are typical, not nameplate values.','Starting current is not estimated here.'],
  run:v=>{const I=v.P*1000/(Math.sqrt(3)*v.V*v.pf*v.eta/100),kva=Math.sqrt(3)*v.V*I/1000;return{out:[['Line current',I,'A'],['Apparent power',kva,'kVA'],['Input power',v.P/(v.eta/100),'kW']],steps:[`I = ${v.P}×1000 ÷ (√3 × ${v.V} × ${v.pf} × ${v.eta/100})`,`I = ${fmt(I)} A`]}},
@@ -598,11 +598,29 @@ addM('debt-equity','Business Finance & Cash Flow','Debt-to-equity and debt ratio
 refByCat['Percentages & Ratios']='OpenStax, Contemporary Mathematics: percentages, proportional reasoning and ratios; standard arithmetic definitions.';
 refByCat['Algebra']='OpenStax, Contemporary Mathematics: arithmetic sequences and algebraic summation.';
 refByCat['Statistics & Probability']='OpenStax, Introductory Statistics: weighted means and descriptive statistics.';
-addM('percentage-change','Percentages & Ratios','Percentage change and absolute difference','Percentage change = (New value − Original value) / Original value × 100',[
- N('old','Original value','',null,{z:1}),N('next','New value','',0,{z:1})
-],['Original value must be positive so the percentage-change denominator is meaningful.','A positive result is an increase; a negative result is a decrease.','This is not a percentage-point change between two percentages.'],
- v=>{if(v.old<=0)throw Error('Original value must be greater than zero');const delta=v.next-v.old,pct=delta/v.old*100;return{out:[['Absolute change',delta,'',4],['Percentage change',pct,'%',4],['New value as % of original',v.next/v.old*100,'%',4]],steps:['Absolute change = '+v.next+' − '+v.old+' = '+fmt(delta,4),'Percentage change = ('+fmt(delta,4)+' ÷ '+v.old+') × 100 = '+fmt(pct,4)+'%']};},
- [{old:80,next:100},1,25,1e-10],['percentage change','percent increase decrease','relative change']);
+addM('percentage-change','Percentages & Ratios','Percentage change and absolute difference','Change % = (New − Original) ÷ Original × 100  |  Absolute difference = |New − Original|',[
+ sel('mode','What do you know?',[['compare','I know the original value and the new value'],['from-original','I know the original value and the percentage change'],['from-new','I know the new value and the percentage change'],['from-difference','I know the absolute difference and the percentage change']],'compare'),
+ N('old','Original value','',null,{o:1,z:1}),
+ N('next','New value','',null,{o:1,z:1}),
+ N('pct','Percentage change','%',null,{o:1,neg:1}),
+ N('diff','Absolute difference','',null,{o:1,z:1})
+],['Choose the inputs you actually know; unused fields are hidden.','Percentage change is measured against the original value, not the new value.','For reverse calculations, a percentage decrease cannot be 100% or more when the new value is positive.','Absolute difference is always non-negative; percentage change keeps its increase/decrease sign.','This is not a percentage-point change between two percentages.'],
+ v=>{let old,next,delta,pct;
+  if(v.mode==='compare'){if(v.old==null||v.next==null)throw Error('Original value is required for this mode');if(v.old<=0)throw Error('Original value must be greater than zero');old=v.old;next=v.next;delta=next-old;pct=delta/old*100}
+  else if(v.mode==='from-original'){if(v.old==null||v.pct==null)throw Error('Original value and percentage change are required');if(v.old<=0)throw Error('Original value must be greater than zero');if(v.pct< -100)throw Error('Percentage change cannot be below -100%');old=v.old;pct=v.pct;delta=old*pct/100;next=old+delta}
+  else if(v.mode==='from-new'){if(v.next==null||v.pct==null)throw Error('New value and percentage change are required');if(v.next<=0)throw Error('New value must be greater than zero');if(v.pct<=-100)throw Error('Percentage change must be greater than -100% for a positive new value');next=v.next;pct=v.pct;old=next/(1+pct/100);delta=next-old}
+  else if(v.mode==='from-difference'){if(v.diff==null||v.pct==null)throw Error('Absolute difference and percentage change are required');if(v.pct===0||v.pct<=-100)throw Error('Percentage change must be non-zero and greater than -100%');delta=Math.abs(v.diff);old=delta/(Math.abs(v.pct)/100);pct=v.pct;next=old*(1+pct/100)}
+  else throw Error('Choose what you know');
+  const abs=Math.abs(delta),direction=delta>0?'Increase':delta<0?'Decrease':'No change';
+  return{out:[['Absolute difference',abs,'',4],['Percentage change',pct,'%',4],['Original value',old,'',4],['New value',next,'',4],['Direction',direction,'',0]],steps:['Absolute difference = |'+fmt(next,4)+' − '+fmt(old,4)+'| = '+fmt(abs,4),'Percentage change = ('+fmt(next,4)+' − '+fmt(old,4)+') ÷ '+fmt(old,4)+' × 100 = '+fmt(pct,4)+'%','Known values used: '+v.mode]};},
+ [{mode:'compare',old:80,next:100,pct:null,diff:null},1,25,1e-10],['percentage change','percent increase decrease','relative change']);
+M.find(m=>m.id==='percentage-change').ui={modeKey:'mode',modeFields:{compare:['mode','old','next'],'from-original':['mode','old','pct'],'from-new':['mode','next','pct'],'from-difference':['mode','diff','pct']},intro:'Select the information you have. SGRcalc will calculate the missing value(s).'};
+M.find(m=>m.id==='percentage-change').tests.push(
+ [{mode:'from-original',old:200,next:null,pct:15,diff:null},0,30,1e-10],
+ [{mode:'from-new',old:null,next:230,pct:15,diff:null},0,30,1e-10],
+ [{mode:'from-difference',old:null,next:null,pct:15,diff:30},2,200,1e-10],
+ [{mode:'from-original',old:200,next:null,pct:-15,diff:null},3,170,1e-10]
+);
 addM('weighted-average','Statistics & Probability','Weighted average of three values','Weighted average = Σ(value × weight) / Σ(weight)',[
  N('v1','Value 1','',null,{neg:1}),N('w1','Weight 1','',0,{z:1}),N('v2','Value 2','',null,{neg:1}),N('w2','Weight 2','',0,{z:1}),N('v3','Value 3','',null,{neg:1}),N('w3','Weight 3','',0,{z:1})
 ],['Weights must be non-negative and at least one weight must be positive.','All values must use the same unit and the weights must be on a consistent scale.','This tool accepts three observations; combine additional observations into grouped values and weights if appropriate.'],
