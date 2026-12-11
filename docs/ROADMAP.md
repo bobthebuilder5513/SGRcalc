@@ -59,19 +59,19 @@ Phase 7 combines Civil & Structural Engineering with Construction & Architecture
 - Subcategories: **133**.
 - Planned backlog: **2,000 unique entries**.
 - Every subcategory must have at least 15 planned entries.
-- Current release version: **0.21.0**.
+- Current release version: **0.22.0**.
 - The 2,000-entry backlog currently covers all 133 subcategories with 15–16 planned entries each. The declared coverage metadata is reconciled to the actual taxonomy. Category assignment is fail-closed: unknown calculator labels are not silently placed under Mechanical Engineering. Every live calculator category is checked against the parent/subcategory taxonomy in automated tests.
 
-The 121 functional modules are spread across mechanical, civil/structural, construction, manufacturing, process, finance, business and mathematics topics. A category count is not the same as a completed phase: each phase target requires formula scope, inputs, units, assumptions, reference cases, edge tests, source records and documentation.
+The 149 functional modules are spread across mechanical, civil/structural, construction, manufacturing, process, finance, business and mathematics topics. A category count is not the same as a completed phase: each phase target requires formula scope, inputs, units, assumptions, reference cases, edge tests, source records and documentation.
 
 ## Phase status
 
 - **Phase 1 — Platform foundation:** baseline complete.
 - **Phase 2 — Catalogue and platform capabilities:** baseline complete; ongoing reconciliation and quality improvements.
 - **Phase 3 — Mathematics:** partially implemented (12 registered modules).
-- **Phase 4 — Finance & Economics:** partially implemented (29 registered modules); active workstream.
+- **Phase 4 — Finance & Economics:** partially implemented (32 registered modules); active workstream.
 - **Phase 5 — Business & Management:** partially implemented (20 registered modules); active workstream.
-- **Phase 6 — Mechanical Engineering:** partially implemented (27 registered modules); active workstream.
+- **Phase 6 — Mechanical Engineering:** partially implemented (34 registered modules); active workstream.
 - **Phase 7 — Civil, Structural, Construction & Architecture:** partially implemented (41 registered modules); active workstream.
 - **Phase 8 — Electrical, Electronics, Energy & Utilities:** partially implemented (1 registered module).
 - **Phase 9 — Chemical, Process, Manufacturing & Industry:** partially implemented (9 registered modules).
@@ -135,7 +135,7 @@ Eight calculators are now registered with formula metadata, inputs, assumptions,
 
 The new loan amortization comparisons assume a constant nominal annual rate, monthly compounding, end-of-month payments and unchanged EMI. They exclude lender fees, penalties, rate resets and contract-specific allocation rules. The FD and savings calculators are generic mathematical estimates, not bank-product quotes or tax calculations.
 
-At this checkpoint, the registry has 121 unique modules: Phase 3 Mathematics 12; Phase 4 Finance & Economics 32; Phase 5 Business & Management 20; Phase 6 Mechanical Engineering 27; Phase 7 Civil/Structural/Construction 41; other registered categories 9. These are registry counts, not a declaration that the phases are complete or professionally verified.
+At the 0.21.0 checkpoint, the registry had 141 unique modules: Phase 3 Mathematics 12; Phase 4 Finance & Economics 32; Phase 5 Business & Management 12; Phase 6 Mechanical Engineering 34; Phase 7 Civil/Structural/Construction 41; Phases 8–9 combined 10. These are historical checkpoint counts, not the current 0.22.0 registry. These are registry counts, not a declaration that the phases are complete or professionally verified.
 
 
 ## Phase 5–7 delivery record — batch 1
@@ -148,7 +148,7 @@ At this checkpoint, the registry has 121 unique modules: Phase 3 Mathematics 12;
 
 The new business tools use clearly defined numerator/denominator and attribution bases. Mechanical and civil tools are bounded screening calculations with stated exclusions; they do not certify component selection or structural safety. The expanded browser smoke test checks that the tools appear in their intended parent/subcategory paths.
 
-Current registered module counts: Phase 5 = 20, Phase 6 = 27, Phase 7 = 41. The Phase 4–7 combined work package now has 127 registered modules against a 840-module strategic allocation (about 14.2%). These are registered tools, not all independently verified professional designs.
+Current registered module counts: Phase 4 = 32, Phase 5 = 20, Phase 6 = 34, Phase 7 = 41. The Phase 4–7 combined work package has 127 registered modules against an 840-module strategic allocation (about 15.1%). These are registered tools, not all independently verified professional designs.
 
 
 ## SGRcalc 0.20.0 — Taxonomy and usability correction
@@ -170,14 +170,14 @@ Nine calculators added to the Finance parent:
 - Accounting & Bookkeeping: written-down-value depreciation estimate.
 - Foreign Exchange & Trade Finance: currency conversion after spread and fixed fees.
 
-The modules use explicit user-entered rates, index values, day metrics and fees. No live bank offer, official index series, FX quote or jurisdiction-specific tax/depreciation rule is embedded. Fee-inclusive borrowing cost assumes a single net disbursement and equal month-end instalments. Functional registry count after the batch: **130**; Phase 4 Finance & Economics count: **29**. Phase 4 remains in progress.
+The modules use explicit user-entered rates, index values, day metrics and fees. No live bank offer, official index series, FX quote or jurisdiction-specific tax/depreciation rule is embedded. Fee-inclusive borrowing cost assumes a single net disbursement and equal month-end instalments. Functional registry count after the batch: **141**; Phase 4 Finance & Economics count: **32**. Phase 4 remains in progress.
 
 
 ## Registry-count reconciliation — 0.21.0
 
 The earlier 121-module figure counted only calls to the `addM()` registration helper and omitted the 11 foundational modules declared directly in the initial `M` array. The live registry therefore had 132 modules before the 0.21.0 batch, not 121. The nine new Finance & Economics calculators bring the actual live registry to **141 unique module IDs**. The test harness now evaluates the complete registry, including the nine RCC modules that were previously declared after the test harness's calculation-core boundary.
 
-Current phase counts: Mathematics 12; Finance & Economics 32; Business & Management 12; Mechanical Engineering 34; Civil/Structural/Construction 41; Electrical & Electronics 1; Chemical/Process/Manufacturing 9. These counts sum to 141 and describe registration only, not independent verification or phase completion. The active Phase 4–7 work package contains **119 registered modules** against its 840-module allocation (15.1%).
+0.21.0 checkpoint counts: Mathematics 12; Finance & Economics 32; Business & Management 12; Mechanical Engineering 34; Civil/Structural/Construction 41; Electrical & Electronics 1; Chemical/Process/Manufacturing 9. These counts summed to 141 at that checkpoint. The 0.22.0 registry now has 149 modules, with Business & Management increased to 20; the active Phase 4–7 work package contains **127 registered modules** (15.1%).
 
 
 ## Phase 5 delivery record — Business & Management batch 2 (0.22.0)
