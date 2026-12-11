@@ -69,7 +69,7 @@ function dash(){
  main.innerHTML=head('Universal Calculator Ecosystem',`Explore the calculator library across ${rows.length} industries. Only registered, working calculators are counted as active tools; industries without published tools are shown as catalogue areas.`,'MECHANICALC · UNIVERSAL LIBRARY')+
  `<div class="mx-industry-home-tools"><div class="mx-f"><label for="mx-industry-home-q">Search industries and subcategories</label><input id="mx-industry-home-q" class="mx-in" type="search" autocomplete="off" placeholder="Try mechanical, concrete, GST, solar, HVAC…"></div><span id="mx-industry-home-count">${rows.length} industries · ${M.length} registered calculators</span></div>
  <div id="mx-industry-grid" class="mx-industry-grid">${cards}</div>`;
- main.oninput=e=>{if(e.target.id!=='mx-industry-home-q')return;const q=e.target.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);let shown=0;$$('#mx-industry-grid .mx-industry-card').forEach(card=>{const hay=card.dataset.search||'';const visible=q.every(t=>hay.includes(t));card.hidden=!visible;if(visible)shown++});$('#mx-industry-home-count').textContent=`${shown} matching industries · ${M.length} registered calculators`};
+ main.oninput=e=>{if(e.target.id!=='mx-industry-home-q')return;const q=e.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let shown=0;$$('#mx-industry-grid .mx-industry-card').forEach(card=>{const hay=card.dataset.search||'';const visible=q.every(t=>hay.includes(t));card.hidden=!visible;if(visible)shown++});$('#mx-industry-home-count').textContent=`${shown} matching industries · ${M.length} registered calculators`};
  main.onclick=clicks;
 }
 /* ---------- library ---------- */
@@ -93,9 +93,9 @@ function library(){
  <div class="mx-list-head"><strong id="ln" role="status"></strong><span>Open a registered calculator to enter inputs and inspect its result.</span></div>
  <div id="lg" class="mx-list" aria-label="Available calculators"></div>`;
  const hay=m=>(m.name+' '+m.cat+' '+m.f+' '+(m.kw||[]).map(r=>r.source).join(' ')).toLowerCase();
- const base=()=>{const t=lib.q.toLowerCase().split(/\\s+/).filter(Boolean),f=favorites();return M.filter(m=>t.every(x=>hay(m).includes(x))&&(!lib.fav||f.includes(m.id)))};
+ const base=()=>{const t=lib.q.toLowerCase().split(/\s+/).filter(Boolean),f=favorites();return M.filter(m=>t.every(x=>hay(m).includes(x))&&(!lib.fav||f.includes(m.id)))};
  redraw=()=>{
-  const b=base(),f=favorites(),industryTerms=lib.industryQ.toLowerCase().split(/\\s+/).filter(Boolean),localTerms=lib.catQ.toLowerCase().split(/\\s+/).filter(Boolean);
+  const b=base(),f=favorites(),industryTerms=lib.industryQ.toLowerCase().split(/\s+/).filter(Boolean),localTerms=lib.catQ.toLowerCase().split(/\s+/).filter(Boolean);
   const list=b.filter(m=>(!lib.cat||industryOf(m)===lib.cat)&&localTerms.every(x=>hay(m).includes(x))).sort((a,c)=>lib.sort==='cat'?a.cat.localeCompare(c.cat)||a.name.localeCompare(c.name):a.name.localeCompare(c.name));
   const visibleIndustries=rows.filter(ind=>industryTerms.every(t=>(ind.name+' '+(ind.subcategories||[]).join(' ')).toLowerCase().includes(t)));
   $('#lc').innerHTML=[['','All industries',b.length],...visibleIndustries.map(ind=>[ind.name,ind.name,b.filter(m=>industryOf(m)===ind.name).length])].map(([c,l,n])=>`<button type="button" class="mx-chip" data-cat="${E(c)}" aria-pressed="${lib.cat===c}"><span>${E(l)}</span><b>${n}</b></button>`).join('')||'<p class="mx-empty">No industries match that search.</p>';
