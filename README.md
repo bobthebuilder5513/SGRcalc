@@ -158,7 +158,7 @@ Nine preliminary structural calculators have been added:
 
 These tools are deliberately scoped. Beam/slab flexure uses a singly reinforced rectangular-section model and user-entered neutral-axis limit ratio. Beam shear requires user-entered concrete shear strength and maximum permissible shear stress. Column capacity is only the simplified short tied, concentric axial expression. Footing sizing is only a preliminary service-pressure area estimate. None of these outputs is a complete code-compliant structural design or a substitute for load-path analysis, serviceability, detailing, ductile design, geotechnical checks or qualified engineer approval.
 
-Reference vectors are embedded in the registry and are executed by the application's regression harness. Independent browser automation and independent structural-engineering review remain outstanding. Current functional registry count: **101**; planned backlog remains separate.
+Reference vectors are embedded in the registry and are executed by the application's regression harness. Independent browser automation and independent structural-engineering review remain outstanding. Current functional registry count: **109**; planned backlog remains separate.
 
 
 ### SGRcalc 0.18.0 — Finance & Economics batch 1
