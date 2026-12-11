@@ -226,3 +226,16 @@ The active combined Phase 4–7 work package now has **119 registered modules** 
 A direct parse of the active JavaScript registry identified **141 unique calculator IDs**: 11 foundational objects declared in the initial `M` array, 121 earlier `addM()` modules, and nine Finance & Economics additions. The former 121 figure had counted only `addM()` calls and omitted the 11 foundational modules. The nine RCC modules and the nine new Finance batch modules have been moved into the calculation-core section evaluated by `calculations.test.js`; the test harness now loads all 141 registered modules rather than silently excluding modules declared after its former cutoff.
 
 The active Phase 4–7 work package now has 119 registered modules: Finance & Economics 32, Business & Management 12, Mechanical Engineering 34, and Civil/Structural/Construction 41. The nine new Finance tools have deterministic reference vectors and additional boundary/invalid-input coverage. This count is registration only; formula sources and independent professional verification remain separate lifecycle gates.
+
+
+## 0.21.0 release-gate verification — 11 December 2026
+
+GitHub Actions completed successfully for commit `f31ed2db388e16c2c4be562cfba1511011ee34c1`:
+
+- JavaScript syntax checks: passed.
+- Calculation regression suite: **232 passed, 0 failed**. The suite evaluates all 141 registered calculators, including the nine RCC modules and the nine new Finance modules.
+- Parent/child taxonomy and 2,000 planned-record validation: passed.
+- Chromium browser smoke tests: passed; no browser page errors were reported.
+- GitHub Pages deployment and live-site verification: passed at `https://bobthebuilder5513.github.io/SGRcalc/`.
+
+The automated checks establish implementation consistency against the included reference vectors and tested browser workflows. They do not replace independent professional review of engineering, tax, lending, accounting or other regulated calculations.
