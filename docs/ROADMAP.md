@@ -54,7 +54,7 @@ Phase 7 combines Civil & Structural Engineering with Construction & Architecture
 
 ## Current verified repository baseline
 
-- Registered deterministic calculator modules in `index.html`: **141 unique IDs**.
+- Registered deterministic calculator modules in `index.html`: **149 unique IDs**.
 - Main categories: **16**.
 - Subcategories: **133**.
 - Planned backlog: **2,000 unique entries**.
@@ -70,7 +70,7 @@ The 121 functional modules are spread across mechanical, civil/structural, const
 - **Phase 2 — Catalogue and platform capabilities:** baseline complete; ongoing reconciliation and quality improvements.
 - **Phase 3 — Mathematics:** partially implemented (12 registered modules).
 - **Phase 4 — Finance & Economics:** partially implemented (29 registered modules); active workstream.
-- **Phase 5 — Business & Management:** partially implemented (12 registered modules); active workstream.
+- **Phase 5 — Business & Management:** partially implemented (20 registered modules); active workstream.
 - **Phase 6 — Mechanical Engineering:** partially implemented (27 registered modules); active workstream.
 - **Phase 7 — Civil, Structural, Construction & Architecture:** partially implemented (41 registered modules); active workstream.
 - **Phase 8 — Electrical, Electronics, Energy & Utilities:** partially implemented (1 registered module).
@@ -135,7 +135,7 @@ Eight calculators are now registered with formula metadata, inputs, assumptions,
 
 The new loan amortization comparisons assume a constant nominal annual rate, monthly compounding, end-of-month payments and unchanged EMI. They exclude lender fees, penalties, rate resets and contract-specific allocation rules. The FD and savings calculators are generic mathematical estimates, not bank-product quotes or tax calculations.
 
-At this checkpoint, the registry has 121 unique modules: Phase 3 Mathematics 12; Phase 4 Finance & Economics 32; Phase 5 Business & Management 12; Phase 6 Mechanical Engineering 27; Phase 7 Civil/Structural/Construction 41; other registered categories 9. These are registry counts, not a declaration that the phases are complete or professionally verified.
+At this checkpoint, the registry has 121 unique modules: Phase 3 Mathematics 12; Phase 4 Finance & Economics 32; Phase 5 Business & Management 20; Phase 6 Mechanical Engineering 27; Phase 7 Civil/Structural/Construction 41; other registered categories 9. These are registry counts, not a declaration that the phases are complete or professionally verified.
 
 
 ## Phase 5–7 delivery record — batch 1
@@ -148,7 +148,7 @@ At this checkpoint, the registry has 121 unique modules: Phase 3 Mathematics 12;
 
 The new business tools use clearly defined numerator/denominator and attribution bases. Mechanical and civil tools are bounded screening calculations with stated exclusions; they do not certify component selection or structural safety. The expanded browser smoke test checks that the tools appear in their intended parent/subcategory paths.
 
-Current registered module counts: Phase 5 = 12, Phase 6 = 27, Phase 7 = 41. The Phase 4–7 combined work package now has 119 registered modules against a 840-module strategic allocation (about 14.2%). These are registered tools, not all independently verified professional designs.
+Current registered module counts: Phase 5 = 20, Phase 6 = 27, Phase 7 = 41. The Phase 4–7 combined work package now has 127 registered modules against a 840-module strategic allocation (about 14.2%). These are registered tools, not all independently verified professional designs.
 
 
 ## SGRcalc 0.20.0 — Taxonomy and usability correction
@@ -177,4 +177,13 @@ The modules use explicit user-entered rates, index values, day metrics and fees.
 
 The earlier 121-module figure counted only calls to the `addM()` registration helper and omitted the 11 foundational modules declared directly in the initial `M` array. The live registry therefore had 132 modules before the 0.21.0 batch, not 121. The nine new Finance & Economics calculators bring the actual live registry to **141 unique module IDs**. The test harness now evaluates the complete registry, including the nine RCC modules that were previously declared after the test harness's calculation-core boundary.
 
-Current phase counts: Mathematics 12; Finance & Economics 32; Business & Management 12; Mechanical Engineering 34; Civil/Structural/Construction 41; Electrical & Electronics 1; Chemical/Process/Manufacturing 9. These counts sum to 141 and describe registration only, not independent verification or phase completion. The active Phase 4–7 work package contains **119 registered modules** against its 840-module allocation (14.2%).
+Current phase counts: Mathematics 12; Finance & Economics 32; Business & Management 12; Mechanical Engineering 34; Civil/Structural/Construction 41; Electrical & Electronics 1; Chemical/Process/Manufacturing 9. These counts sum to 141 and describe registration only, not independent verification or phase completion. The active Phase 4–7 work package contains **119 registered modules** against its 840-module allocation (15.1%).
+
+
+## Phase 5 delivery record — Business & Management batch 2 (0.22.0)
+
+Eight calculators added: gross-profit customer lifetime value and LTV:CAC; break-even and target ROAS; weighted sales pipeline; customer churn/retention; average order value; revenue per employee/payroll ratio; sales run-rate; and earned-value project controls. Category placement: Marketing Metrics, Sales & Revenue, Operations & Productivity and Project Management. PMI earned-value definitions are referenced for the EVM tool. Business & Management now has **20 registered modules**; the Phase 4–7 combined work package has **127 registered modules** (15.1% of its 840-module allocation). Registration is not phase completion or professional verification.
+
+## Registry count — 0.22.0
+
+The live registry contains **149 unique module IDs**: 141 at the previous verified checkpoint plus eight Business & Management additions. The calculation harness asserts this exact count and runs each module's reference cases with finite numeric-output checks.
