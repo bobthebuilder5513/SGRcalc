@@ -292,3 +292,8 @@ Added eight deterministic quantity-estimation tools:
 These are quantity estimates, not structural designs. Formwork excludes supports and complex interfaces; plaster dry-volume factor and paint coverage are user-entered assumptions; earthwork bulking/compaction must be confirmed by site testing; rainwater yield uses user-entered rainfall and runoff coefficient.
 
 Functional registry count: **165 unique calculators**. The 2,000 planned backlog remains separate.
+
+
+### SGRcalc 0.24.0 release verification
+
+The 0.24.0 release gate passed **265 calculation tests**, validated the 16-parent/133-subcategory taxonomy and all 2,000 planned backlog records, passed Chromium browser smoke tests with no page errors, and verified the live Pages deployment. The automated calculation harness includes all **165 registered calculators**.
