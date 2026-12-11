@@ -323,11 +323,16 @@ test('debt-to-equity and debt ratio disclose the capital structure basis', () =>
 });
 
 
-test('percentage change distinguishes increase from decrease', () => {
+test('percentage change supports forward and reverse inputs', () => {
   const m=M.find(x=>x.id==='percentage-change');
-  assert.equal(m.run({old:80,next:100}).out[1][1],25);
-  assert.equal(m.run({old:100,next:80}).out[1][1],-20);
-  assert.throws(()=>m.run({old:0,next:10}),/greater than zero/);
+  assert.equal(m.run({mode:'compare',old:80,next:100}).out[1][1],25);
+  assert.equal(m.run({mode:'compare',old:100,next:80}).out[1][1],-20);
+  assert.throws(()=>m.run({mode:'compare',old:0,next:10}),/greater than zero/);
+  assert.equal(m.run({mode:'from-original',old:200,pct:15}).out[0][1],30);
+  assert.equal(m.run({mode:'from-new',next:230,pct:15}).out[2][1],200);
+  assert.equal(m.run({mode:'from-difference',diff:30,pct:15}).out[2][1],200);
+  assert.equal(m.run({mode:'from-original',old:200,pct:-15}).out[3][1],170);
+  assert.throws(()=>m.run({mode:'from-difference',diff:0,pct:15}),/greater than zero/);
 });
 test('weighted average respects weights and supports negative values', () => {
   const m=M.find(x=>x.id==='weighted-average');
