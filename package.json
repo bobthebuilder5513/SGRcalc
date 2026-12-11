@@ -1,6 +1,6 @@
 {
   "name": "sgrcalc",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "private": true,
   "description": "SGRcalc universal calculator platform with basic, finance, science and engineering tools.",
   "scripts": {
