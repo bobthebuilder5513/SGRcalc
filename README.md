@@ -112,7 +112,7 @@ Current functional registry count: **101**. The 2,000-record backlog remains a s
 
 The public-facing product name is **SGRcalc**. The GitHub repository remains `mechanicalc` so existing repository and Pages links continue to work.
 
-The catalogue now uses a parent → subcategory hierarchy with 16 main categories and 132 subcategories. Finance is one main category and contains GST & Indirect Tax, Income Tax, Loans & EMI, Banking, Accounting, Economics, Investments, Business Finance, Costing & Pricing, Payroll, Insurance and Foreign Exchange. GST and loans are not separate top-level categories.
+The catalogue now uses a parent → subcategory hierarchy with 16 main categories and 133 subcategories. Finance is one main category and contains GST & Indirect Tax, Income Tax, Loans & EMI, Banking, Accounting, Economics, Investments, Business Finance, Costing & Pricing, Payroll, Insurance and Foreign Exchange. GST and loans are not separate top-level categories.
 
 The home page opens with two quick tools: the existing Basic Calculator and the existing GST invoice calculator. The remaining parent categories are browsable and searchable. The category library lets users choose a main category, choose one of its subcategories, and search within that parent.
 
