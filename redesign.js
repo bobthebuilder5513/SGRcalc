@@ -143,8 +143,12 @@ function library(){
   const emptyHtml=!list.length&&!plannedList.length?`<div class="mx-empty"><strong>${selected?(lib.subcat?'No calculators match this subcategory search.':'Choose a subcategory to inspect its planned calculator list.'):'No calculators match these filters.'}</strong><p>Planned entries are tracked separately and cannot be run until implemented and tested.</p><button class="mx-b" data-clr>Clear filters</button></div>`:'';
   $('#lg').innerHTML=workingHtml+plannedHtml+emptyHtml;
  };
- const filterChange=e=>{const t=e.target;if(t.id==='lq')lib.q=t.value;else if(t.id==='lcat'){lib.cat=t.value;lib.subcat='';lib.catQ=''}else if(t.id==='lsub')lib.subcat=t.value;else if(t.id==='lcq')lib.catQ=t.value;else if(t.id==='lf')lib.fav=t.checked;else if(t.id==='ls')lib.sort=t.value;else return;redraw()};
- main.oninput=filterChange;main.onchange=filterChange;
+ const filterChange=e=>{const t=e.target,id=t.id;let start=null,end=null;try{start=t.selectionStart;end=t.selectionEnd}catch(_){}
+  if(id==='lq')lib.q=t.value;else if(id==='lcat'){lib.cat=t.value;lib.subcat='';lib.catQ=''}else if(id==='lsub')lib.subcat=t.value;else if(id==='lcq')lib.catQ=t.value;else if(id==='lf')lib.fav=t.checked;else if(id==='ls')lib.sort=t.value;else return;
+  redraw();const next=document.getElementById(id);if(next){next.focus();if(start!=null&&next.setSelectionRange)try{next.setSelectionRange(start,end)}catch(_){}}
+ };
+ main.oninput=e=>{if(e.target.tagName!=='SELECT'&&e.target.type!=='checkbox')filterChange(e)};
+ main.onchange=filterChange;
  main.onclick=e=>{if(e.target.closest('[data-clr]')){lib={q:'',cat:'',subcat:'',catQ:'',industryQ:'',fav:false,sort:'az'};library();return}clicks(e)};
  redraw();
 }
