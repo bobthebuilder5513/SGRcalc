@@ -127,7 +127,9 @@ const { chromium } = require('playwright');
     if (libraryCalculatorCount < 40) throw new Error('Registered calculator library is incomplete: ' + libraryCalculatorCount);
     await page.locator('#lq').fill('ball mill critical speed');
     await page.waitForSelector('#lg .mx-list-link');
-    await page.locator('#lg .mx-list-link').first().click();
+    await page.locator('#lg a[href="#/tool/mill-critical"]').waitFor();
+    await page.locator('#lg a[href="#/tool/mill-critical"]').click();
+    await page.waitForFunction(() => location.hash === '#/tool/mill-critical');
     await page.waitForSelector('#rr');
     const calculatorTitle = (await page.locator('#main h1').innerText()).trim();
     if (!calculatorTitle || calculatorTitle === 'This workspace could not load') {
