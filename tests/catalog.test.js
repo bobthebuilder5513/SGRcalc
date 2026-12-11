@@ -25,6 +25,13 @@ test('the calculator roadmap contains exactly 2,000 unique planned entries',()=>
 test('every planned calculator belongs to a valid parent and child category',()=>{
  for(const c of backlog.calculators){const parent=categories.find(x=>x.id===c.categoryId);assert.ok(parent,'missing parent '+c.id);assert.ok(parent.subcategories.includes(c.subcategory),'missing child '+c.id)}
 });
+test('every one of the 132 subcategories has at least 15 planned calculator entries',()=>{
+ const coverage=new Map();
+ for(const c of backlog.calculators){const key=c.categoryId+'::'+c.subcategory;coverage.set(key,(coverage.get(key)||0)+1)}
+ const subCount=categories.reduce((n,c)=>n+c.subcategories.length,0);
+ assert.equal(coverage.size,subCount);
+ for(const n of coverage.values())assert.ok(n>=15);
+});
 test('registry entries use parent category and subcategory fields',()=>{
  assert.ok(schema.required.includes('categoryId'));
  assert.ok(schema.required.includes('subcategory'));
