@@ -4,7 +4,7 @@ SGRcalc is a deterministic scientific, mechanical and industrial calculation wor
 
 ## Current calculation library
 
-The current build contains **121 registered calculators** across:
+The current build contains **130 registered calculators** across:
 
 - Motors and rotating power: torque, three-phase current, power/torque/speed, unbalance force.
 - Shafts and machine elements: torsion, combined bending/torsion, keys, bolts, springs, flywheels, power screws.
@@ -16,7 +16,7 @@ The current build contains **121 registered calculators** across:
 - Drying and grinding: dryer water balance/thermal duty, ball-mill critical speed, Bond energy estimate, media charge.
 - Bulk handling: belt conveyor drive power, screw conveyor capacity, bucket elevator capacity.
 - Fabrication and pressure equipment: fillet weld direct shear and simplified thin-wall shell estimate.
-- Finance tools: GST arithmetic, EMI, simple and compound interest, CAGR, ROI, five-year NPV, outstanding loan balance, simple payback, straight-line depreciation, inventory turnover, current/quick ratios, cash conversion cycle, receivable days, DSCR, debt-to-equity, percentage change, weighted average, ratio simplification, arithmetic sequences, circle geometry, Heron triangle area, Pythagorean theorem, quadratic roots, descriptive statistics, independent-event probability, permutations/combinations, z-scores, sales target attainment, EOQ, reorder point, supplier landed-cost comparison, concrete volume, reinforcement bar weight, masonry block quantity, floor tile quantity, break-even analysis, gross profit margin/markup and manufacturing cost per tonne.
+- Finance tools: GST arithmetic, EMI, simple and compound interest, CAGR, ROI, NPV, loan balance and prepayment, effective annual rate, deposit/savings estimates, loan amortization, flat-versus-reducing loan comparison, fee-inclusive effective borrowing cost, CPI purchasing-power adjustment, price elasticity, GDP deflator, working-capital requirement from operating days, WDV depreciation, foreign-exchange conversion with spread/fees, simple payback, straight-line depreciation, inventory turnover, current/quick ratios, cash conversion cycle, receivable days, DSCR, debt-to-equity, percentage change, weighted average, ratio simplification, arithmetic sequences, circle geometry, Heron triangle area, Pythagorean theorem, quadratic roots, descriptive statistics, independent-event probability, permutations/combinations, z-scores, sales target attainment, EOQ, reorder point, supplier landed-cost comparison, concrete volume, reinforcement bar weight, masonry block quantity, floor tile quantity, break-even analysis, gross profit margin/markup and manufacturing cost per tonne.
 
 It also includes a universal calculation contract, a dimensional quantity-expression engine, a multi-root equation solver, simultaneous linear-system solver, three-scenario comparison, SVG input-sweep graphs and connected Engineering Studio templates (Drive train, Air system, Pump and pipe). The original scientific calculator, unit converter, formula builder, local history, natural-language routing and printable calculation reports remain available.
 
@@ -31,7 +31,7 @@ It also includes a universal calculation contract, a dimensional quantity-expres
 
 ### Current dimensional coverage boundary
 
-The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 121 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
+The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 130 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
 
 ## Engineering integrity
 
@@ -209,3 +209,22 @@ Current functional registry count: **121 unique modules**. The planned 2,000-ent
 ### 0.20.0 — Taxonomy audit and guided calculations
 
 All live calculator category labels are checked against the parent/subcategory catalogue. Unknown labels no longer silently default to Mechanical Engineering. The three-phase motor-current tool is classified under Electrical & Electronics → Electrical Machines. The percentage-change tool now supports reverse calculations when only the original value and percentage, new value and percentage, or absolute difference and percentage are known. Unneeded fields are hidden to keep the form focused.
+
+
+## SGRcalc 0.21.0 — Finance & Economics batch 2
+
+Added nine deterministic calculators:
+
+1. Loan amortization and total-interest schedule summary, with selectable payment frequency and zero-rate handling.
+2. Flat-rate versus reducing-balance loan comparison.
+3. Effective annual borrowing cost after user-entered upfront fees, solved from the loan cash flows.
+4. CPI/price-index inflation and purchasing-power adjustment using user-supplied comparable index values.
+5. Price elasticity using the midpoint method, preserving the signed elasticity.
+6. GDP deflator from nominal and real GDP.
+7. Working-capital requirement estimated from COGS, credit sales/purchases and inventory/receivable/payable days.
+8. Written-down-value depreciation estimate with a residual-value floor.
+9. Foreign-exchange conversion after a user-entered provider spread and fixed fee.
+
+Each module includes assumptions, limitations and a reference vector. Finance and Economics tools use user-entered rates, index values and fees; they do not fetch bank offers, official economic series, live FX quotes or jurisdiction-specific tax/depreciation rules. The effective borrowing-cost calculation assumes a single net disbursement and equal month-end EMIs.
+
+Functional registry count: **130 unique calculators**. Planned backlog remains 2,000 and is not counted as implemented.
