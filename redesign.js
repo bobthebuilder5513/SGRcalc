@@ -51,7 +51,8 @@ const LEGACY_CATEGORY_MAP=Object.freeze({
  'Water & Drainage':['civil-structural','Water & Drainage'],
  'Foundations & Geotechnical':['civil-structural','Foundations & Geotechnical'],
  'Structural Analysis':['civil-structural','Structural Analysis'],
- 'Concrete Technology':['civil-structural','Concrete Technology']
+ 'Concrete Technology':['civil-structural','Concrete Technology'],
+ 'RCC & Structural Design':['civil-structural','RCC & Structural Design']
 });
 const mainCategoryOf=m=>(LEGACY_CATEGORY_MAP[m.cat]||['mechanical-engineering','Machine Design'])[0];
 const subcategoryOf=m=>(LEGACY_CATEGORY_MAP[m.cat]||['mechanical-engineering','Machine Design'])[1];
