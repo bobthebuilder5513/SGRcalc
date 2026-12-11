@@ -183,3 +183,8 @@ Release-gate workflow completed successfully: JavaScript syntax passed; **243/24
 ## SGRcalc 0.23.0 — Mechanical Engineering batch 2
 
 Added eight deterministic calculators: exact open-belt length/wrap; exact crossed-belt length/wrap; roller-chain even-link length; torsion-only shaft diameter sizing; hydraulic pump flow/power/torque; hydraulic motor speed/torque/power; pneumatic receiver fill time; and compressor specific power/energy. Added reference vectors, invalid-domain tests and browser coverage for Mechanical Engineering category placement. Functional registry count: **157 unique calculators**; the 2,000 planned backlog remains separate.
+
+
+## SGRcalc 0.24.0 — Civil & Construction batch 2
+
+Added eight deterministic quantity calculators: beam formwork; column formwork; slab soffit/edge formwork; plaster mortar materials; paint quantity and container count; sloped-side excavation; loose backfill volume; and roof rainwater yield/storage. Added explicit category mapping for Painting & Finishes, reference vectors, invalid-input tests and browser coverage. Functional registry count: **165 unique calculators**; the 2,000 planned backlog remains separate.
