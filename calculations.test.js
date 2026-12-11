@@ -263,3 +263,35 @@ test('loan outstanding balance matches amortization and validates payment count'
   assert.equal(m.run({P:1200,rate:0,months:12,paid:6}).out[1][1],600);
   assert.throws(()=>m.run({P:100000,rate:9,months:12,paid:13}),/cannot exceed/);
 });
+
+
+test('simple payback calculates recovery period and rejects non-positive inflows', () => {
+  const m=M.find(x=>x.id==='simple-payback');
+  const r=m.run({investment:250000,cash:75000});
+  assert.ok(Math.abs(r.out[0][1]-3.3333333333)<1e-8);
+  assert.throws(()=>m.run({investment:250000,cash:0}),/greater than zero/);
+});
+test('straight-line depreciation calculates fractional elapsed periods and validates salvage', () => {
+  const m=M.find(x=>x.id==='straight-line-depreciation');
+  const r=m.run({cost:500000,salvage:50000,life:5,elapsed:2.5});
+  assert.equal(r.out[0][1],90000);
+  assert.equal(r.out[2][1],275000);
+  assert.throws(()=>m.run({cost:100,salvage:120,life:5,elapsed:1}),/cannot exceed/);
+  assert.throws(()=>m.run({cost:100,salvage:0,life:5,elapsed:6}),/cannot exceed/);
+});
+test('inventory turnover and days inventory use same-period COGS and average inventory', () => {
+  const m=M.find(x=>x.id==='inventory-turnover');
+  const r=m.run({cogs:1200000,inventory:150000});
+  assert.equal(r.out[0][1],8);
+  assert.equal(r.out[1][1],45.625);
+  assert.throws(()=>m.run({cogs:1200000,inventory:0}),/greater than zero/);
+});
+test('liquidity ratios calculate current and quick ratio and reject impossible inventory', () => {
+  const m=M.find(x=>x.id==='liquidity-ratios');
+  const r=m.run({assets:500000,inventory:100000,liabilities:250000});
+  assert.equal(r.out[0][1],250000);
+  assert.equal(r.out[1][1],2);
+  assert.equal(r.out[2][1],1.6);
+  assert.throws(()=>m.run({assets:100,inventory:120,liabilities:50}),/cannot exceed/);
+  assert.throws(()=>m.run({assets:100,inventory:20,liabilities:0}),/greater than zero/);
+});
