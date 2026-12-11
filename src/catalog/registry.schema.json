@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bobthebuilder5513/mechanicalc/blob/main/src/catalog/registry.schema.json",
+  "title": "Universal Calculator Registry Entry",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "industryId",
+    "subcategory",
+    "status",
+    "description",
+    "inputs",
+    "outputs",
+    "formula",
+    "tests",
+    "sources",
+    "limitations"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "industryId": {
+      "type": "string"
+    },
+    "subcategory": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "in-development",
+        "implemented",
+        "tested",
+        "verified",
+        "published"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "quantityType",
+          "unit",
+          "validation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "quantityType": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "validation": {
+            "type": "object"
+          },
+          "optional": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "unit"
+        ]
+      }
+    },
+    "formula": {
+      "type": "object",
+      "required": [
+        "expression",
+        "variables",
+        "assumptions"
+      ]
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "inputs",
+          "expected",
+          "tolerance"
+        ]
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "publisher",
+          "url",
+          "editionOrDate"
+        ]
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "standards": {
+      "type": "array"
+    },
+    "relatedCalculatorIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
