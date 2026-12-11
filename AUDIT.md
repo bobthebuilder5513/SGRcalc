@@ -101,3 +101,27 @@ Added four deterministic Finance calculators to the working registry:
 Each new module includes explicit inputs, assumptions, a reference case and a source basis. Simple and compound interest formulas reference OpenStax Contemporary Mathematics §§6.3–6.4. Break-even and contribution-margin formulas reference OpenStax Principles of Accounting, Volume 2, Chapter 3. The formulas are simplified financial models and do not include tax, fees, jurisdiction-specific accounting treatment or investment suitability advice.
 
 Current functional calculator count: 50. Planned backlog remains 2,000 and is not included in the working count.
+
+
+## SGRcalc 0.15.0 — Civil & Structural Engineering batch 1 (December 2026)
+
+Six deterministic calculation modules were added to the functional registry:
+
+1. Earthwork average-end-area volume.
+2. Rectangular open-channel discharge using Manning's equation.
+3. Rational-method peak storm runoff.
+4. Hydrostatic resultant force and centre of pressure for a vertical rectangular gate.
+5. Average contact pressure under a concentric rectangular footing.
+6. Concrete batch water–cement ratio.
+
+Each module includes named inputs and units, explicit domain checks, calculation steps, assumptions, limitations and a numerical reference vector. The new legacy categories are mapped into the Civil & Structural Engineering parent category in the category browser.
+
+### Scope and validation limits
+
+- The footing module computes applied average pressure only. It does not determine allowable bearing capacity, settlement, eccentric pressure, shear, punching, flexure or foundation adequacy.
+- Manning and rational-method outputs are preliminary hydraulic estimates. Design rainfall, time of concentration, catchment characteristics, roughness selection, freeboard and local authority criteria remain project inputs.
+- The hydrostatic module assumes static fluid and a vertical rectangular gate whose top edge is at the free surface.
+- The concrete module reports a batch mass ratio; it is not a concrete mix design or strength predictor.
+- The new modules add six registry reference cases. Their inclusion in the application's regression harness is not independent third-party formula validation or professional sign-off.
+
+Functional registry count after this batch: **88** (82 existing + 6 added). The 2,000 backlog entries remain planned records and are not included in the functional count.
