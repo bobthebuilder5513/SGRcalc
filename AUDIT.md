@@ -185,7 +185,7 @@ Registry count reconciled from 92 to **101** unique modules. Nine new modules ca
 
 ## Current repository reconciliation — 11 December 2026
 
-The prior audit sections above are historical snapshots and must not be read as the current registry count. The current default-branch registry was recounted directly from `index.html`: **109 unique registered calculator IDs**. The active taxonomy contains **16 main categories and 133 subcategories**. The planned catalogue contains **2,000 records**.
+The prior audit sections above are historical snapshots and must not be read as the current registry count. The current default-branch registry was recounted directly from `index.html`: **121 unique registered calculator IDs**. The active taxonomy contains **16 main categories and 133 subcategories**. The planned catalogue contains **2,000 records**.
 
 A release attempt at commit `9a69c64` failed in the catalogue test because the taxonomy had 133 subcategories while the planned backlog covered only 132. JavaScript syntax and all 171 calculation-reference tests passed; the single failure was the subcategory coverage assertion. Fifteen planned entries have now been reassigned to RCC & Structural Design, preserving 2,000 total planned records and giving all 133 subcategories at least 15 planned entries. The new commit must pass the full workflow before the deployment is considered successful.
 
@@ -201,3 +201,10 @@ Eight new finance calculators were added, bringing the default-branch registry f
 The batch includes embedded numerical reference vectors and explicit invalid-domain checks for the loan and rate calculations. The fixed-rate loan comparisons use monthly compounding and end-of-month payments, with fees, penalties, rate resets and lender-specific rules excluded. Fixed-deposit and savings outputs are mathematical estimates, not quotations for a particular bank product. Discounted payback is limited to five annual cash flows and uses linear interpolation within the recovery year.
 
 The finance modules have deterministic regression coverage; they are not legal, tax, investment-suitability or lender-eligibility advice. Independent financial-product verification remains outside the software test suite.
+
+
+## Combined Phase 5–7 batch 1 audit — 11 December 2026
+
+Twelve new deterministic calculators were added: four Business & Management, four Mechanical Engineering and four Civil/Structural/Construction. The registry now contains **121 unique module IDs**. Category mappings were extended for Marketing Metrics and Roads & Pavements, and browser smoke coverage was expanded to exercise the new category paths.
+
+Reference vectors are embedded in all 12 modules. The new boundary suite checks invalid sales/marketing inputs, funnel ordering, bearing load, cylinder geometry, screw efficiency, masonry volume, road wastage and retaining-wall friction angle. The rolling-bearing life uses the basic L10 relation; hydraulic and pneumatic cylinder models omit real system losses; the screw-jack model uses an overall efficiency; masonry and staircase quantities use simplified geometric assumptions; Rankine pressure is not a retaining-wall stability design. Qualified review and project-specific data remain required where safety is involved.
