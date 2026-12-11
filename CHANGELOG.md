@@ -119,3 +119,15 @@ Added four deterministic business-management calculators:
 4. Two-supplier landed unit-cost comparison with order-level savings.
 
 Added formula assumptions, reference and invalid-domain tests. Category mapping and browser navigation checks now cover Sales & Revenue and Procurement & Vendor Analysis. Functional calculator count: 78.
+
+
+## SGRcalc 0.14.0 — Construction & Architecture batch 1
+
+Added four deterministic construction quantity calculators:
+
+1. Rectangular concrete volume with explicit wastage allowance.
+2. Reinforcement bar weight using the common d²/162 kg/m estimating relation.
+3. Masonry block quantity using net wall area, modular dimensions, openings and wastage.
+4. Floor tile quantity using tile module dimensions, grout joint and cutting allowance.
+
+Added reference cases, invalid-domain checks, category mappings and browser navigation tests. Functional calculator count: 82.
