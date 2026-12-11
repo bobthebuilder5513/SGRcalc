@@ -114,6 +114,7 @@ const { chromium } = require('playwright');
     await page.waitForSelector('#rr .mx-hero');
     const pctResult = await page.locator('#rr').innerText();
     if (!pctResult.includes('30') || !pctResult.includes('230')) throw new Error('Reverse percentage calculation failed: ' + pctResult);
+    await page.locator('#mx-nav a[data-k="eng"]').click();
     await page.locator('#lcat').selectOption('mechanical-engineering');
     await page.locator('#lsub').selectOption('Bearings & Lubrication');
     if (!(await page.locator('#lg').innerText()).includes('Rolling bearing basic L10 life')) throw new Error('Bearing life calculator is not nested under Mechanical Engineering.');
