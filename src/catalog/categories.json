@@ -1,0 +1,246 @@
+[
+  {
+    "id": "mathematics",
+    "name": "Mathematics",
+    "description": "Everyday arithmetic through advanced mathematics.",
+    "subcategories": [
+      "Basic Calculator",
+      "Percentages & Ratios",
+      "Fractions & Proportions",
+      "Algebra",
+      "Geometry & Mensuration",
+      "Trigonometry",
+      "Calculus",
+      "Statistics & Probability"
+    ]
+  },
+  {
+    "id": "finance",
+    "name": "Finance",
+    "description": "One home for GST, taxation, loans, economics, accounting and financial calculations.",
+    "subcategories": [
+      "GST & Indirect Tax",
+      "Income Tax & Direct Tax",
+      "Loans & EMI",
+      "Banking & Deposits",
+      "Accounting & Bookkeeping",
+      "Economics",
+      "Investments & Returns",
+      "Business Finance & Cash Flow",
+      "Costing, Pricing & Profit",
+      "Payroll & Compensation",
+      "Insurance & Risk",
+      "Foreign Exchange & Trade Finance"
+    ]
+  },
+  {
+    "id": "business-management",
+    "name": "Business & Management",
+    "description": "Commercial, sales, operations and management calculations.",
+    "subcategories": [
+      "Sales & Revenue",
+      "Marketing Metrics",
+      "Inventory & Working Capital",
+      "Procurement & Vendor Analysis",
+      "Project Management",
+      "Operations & Productivity",
+      "Human Resources",
+      "Business Planning"
+    ]
+  },
+  {
+    "id": "mechanical-engineering",
+    "name": "Mechanical Engineering",
+    "description": "Machines, drives, mechanisms, thermal and fluid systems.",
+    "subcategories": [
+      "Motors & Drives",
+      "Gearboxes & Power Transmission",
+      "Bearings & Lubrication",
+      "Machine Design",
+      "HVAC & Airflow",
+      "Pumps & Hydraulics",
+      "Thermodynamics & Heat Transfer",
+      "Materials & Mechanical Properties"
+    ]
+  },
+  {
+    "id": "civil-structural",
+    "name": "Civil & Structural Engineering",
+    "description": "Structural analysis, civil works, surveying and infrastructure.",
+    "subcategories": [
+      "Structural Analysis",
+      "Concrete Technology",
+      "Steel Design",
+      "Foundations & Geotechnical",
+      "Surveying & Levelling",
+      "Roads & Pavements",
+      "Water & Drainage",
+      "Earthwork & Quantity Surveying"
+    ]
+  },
+  {
+    "id": "electrical-electronics",
+    "name": "Electrical & Electronics",
+    "description": "Power, motors, circuits, electronics and controls.",
+    "subcategories": [
+      "Electrical Power Systems",
+      "Cables & Voltage Drop",
+      "Transformers & Generators",
+      "Electrical Machines",
+      "Electronics & Circuits",
+      "Automation & Control",
+      "Power Quality & Protection",
+      "Batteries & Storage"
+    ]
+  },
+  {
+    "id": "chemical-process",
+    "name": "Chemical & Process Engineering",
+    "description": "Process calculations, chemistry, separation and plant operations.",
+    "subcategories": [
+      "Process Mass Balance",
+      "Energy Balance",
+      "Chemical Stoichiometry",
+      "Fluid Process Systems",
+      "Separation & Distillation",
+      "Reaction Engineering",
+      "Drying & Evaporation",
+      "Process Safety Calculations"
+    ]
+  },
+  {
+    "id": "construction-architecture",
+    "name": "Construction & Architecture",
+    "description": "Building design, material quantities, estimation and site work.",
+    "subcategories": [
+      "Building Estimation",
+      "Concrete & Reinforcement",
+      "Masonry & Walls",
+      "Flooring & Tiling",
+      "Painting & Finishes",
+      "Roofing & Waterproofing",
+      "Architecture & Space Planning",
+      "Land & Property Area"
+    ]
+  },
+  {
+    "id": "manufacturing-industry",
+    "name": "Manufacturing & Industry",
+    "description": "Production, machinery, quality, maintenance and industrial costing.",
+    "subcategories": [
+      "Production Planning",
+      "Machine Capacity & OEE",
+      "Grinding & Milling",
+      "Material Handling",
+      "Quality & Process Control",
+      "Welding & Fabrication",
+      "CNC & Machining",
+      "Industrial Maintenance"
+    ]
+  },
+  {
+    "id": "energy-utilities",
+    "name": "Energy & Utilities",
+    "description": "Generation, consumption, renewable energy and utility systems.",
+    "subcategories": [
+      "Solar PV Systems",
+      "Wind Energy",
+      "Electrical Energy & Tariffs",
+      "Thermal Energy & Fuels",
+      "Steam & Boilers",
+      "Compressed Air",
+      "Energy Efficiency",
+      "Water & Utility Consumption"
+    ]
+  },
+  {
+    "id": "science-research",
+    "name": "Science & Research",
+    "description": "Physics, chemistry, biology and laboratory calculations.",
+    "subcategories": [
+      "Physics",
+      "Chemistry",
+      "Biology",
+      "Laboratory Solutions",
+      "Scientific Data Analysis",
+      "Units & Measurement",
+      "Environmental Science",
+      "Research Statistics"
+    ]
+  },
+  {
+    "id": "computing-it",
+    "name": "Computing & Information Technology",
+    "description": "Software, networking, data, storage and digital systems.",
+    "subcategories": [
+      "Computer Science",
+      "Programming & Algorithms",
+      "IT Networking",
+      "Cloud & Infrastructure",
+      "Data & Statistics",
+      "Cybersecurity Mathematics",
+      "Digital Electronics",
+      "Telecommunications"
+    ]
+  },
+  {
+    "id": "transport-logistics",
+    "name": "Transport & Logistics",
+    "description": "Vehicles, fleet operations, freight and supply-chain calculations.",
+    "subcategories": [
+      "Automotive",
+      "Fleet Economics",
+      "Freight & Load Planning",
+      "Shipping & Marine",
+      "Aviation",
+      "Route & Distance Planning",
+      "Warehouse & Logistics",
+      "Fuel & Emissions"
+    ]
+  },
+  {
+    "id": "agriculture-resources",
+    "name": "Agriculture & Natural Resources",
+    "description": "Farming, irrigation, minerals, forestry and resource calculations.",
+    "subcategories": [
+      "Crop & Farm Planning",
+      "Fertilizer & Soil",
+      "Irrigation & Water Demand",
+      "Agricultural Machinery",
+      "Mining & Minerals",
+      "Geology & Reserves",
+      "Forestry & Timber",
+      "Livestock & Dairy"
+    ]
+  },
+  {
+    "id": "health-medicine",
+    "name": "Health & Medicine",
+    "description": "Health, clinical and fitness calculations with appropriate professional safeguards.",
+    "subcategories": [
+      "Clinical Conversions",
+      "Medication & Dosage Support",
+      "Infusion Mathematics",
+      "Clinical Scores",
+      "Body Measurements",
+      "Nutrition & Fitness",
+      "Healthcare Operations",
+      "Medical Statistics"
+    ]
+  },
+  {
+    "id": "education-everyday",
+    "name": "Education & Everyday Life",
+    "description": "Learning, household, travel, time and personal planning calculations.",
+    "subcategories": [
+      "Education & Grades",
+      "Time & Date",
+      "Cooking & Household",
+      "Shopping & Discounts",
+      "Travel & Personal Transport",
+      "Sports & Athletics",
+      "Personal Planning",
+      "General Conversions"
+    ]
+  }
+]
