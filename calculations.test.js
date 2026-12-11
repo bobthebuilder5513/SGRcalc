@@ -631,6 +631,7 @@ test('Mechanical batch 2: exact open/crossed belt geometry and roller-chain leng
  const chain=M.find(x=>x.id==='roller-chain-length-links');
  assert.equal(chain.run({p:12.7,C:500,z1:17,z2:51}).out[1][1],114);
  assert.equal(chain.run({p:12.7,C:500,z1:17,z2:51}).out[2][1],1447.8);
+ assert.ok(Math.abs(chain.run({p:12.7,C:500,z1:17,z2:51}).out[3][1]-1/3)<1e-12);
  assert.throws(()=>chain.run({p:12.7,C:500,z1:5,z2:51}),/at least six/);
 });
 test('Mechanical batch 2: torsion-only shaft sizing and hydraulic pump/motor outputs',()=>{
