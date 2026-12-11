@@ -1,0 +1,552 @@
+[
+  {
+    "id": "general-mathematics",
+    "name": "General Mathematics",
+    "subcategories": [
+      "Arithmetic",
+      "Fractions and Ratios",
+      "Percentages",
+      "Algebra",
+      "Number Theory"
+    ]
+  },
+  {
+    "id": "scientific-mathematics",
+    "name": "Scientific Mathematics",
+    "subcategories": [
+      "Scientific Notation",
+      "Numerical Methods",
+      "Complex Numbers",
+      "Vectors",
+      "Matrices"
+    ]
+  },
+  {
+    "id": "advanced-mathematics",
+    "name": "Advanced Mathematics",
+    "subcategories": [
+      "Calculus",
+      "Differential Equations",
+      "Linear Algebra",
+      "Probability",
+      "Statistics"
+    ]
+  },
+  {
+    "id": "civil-engineering",
+    "name": "Civil Engineering",
+    "subcategories": [
+      "Surveying Calculations",
+      "Concrete Technology",
+      "Earthwork",
+      "Road Engineering",
+      "Estimation"
+    ]
+  },
+  {
+    "id": "construction-building",
+    "name": "Construction & Building",
+    "subcategories": [
+      "Quantity Takeoff",
+      "Masonry",
+      "Plastering",
+      "Flooring",
+      "Roofing"
+    ]
+  },
+  {
+    "id": "structural-engineering",
+    "name": "Structural Engineering",
+    "subcategories": [
+      "Beams",
+      "Columns",
+      "Trusses",
+      "Connections",
+      "Foundations"
+    ]
+  },
+  {
+    "id": "mechanical-engineering",
+    "name": "Mechanical Engineering",
+    "subcategories": [
+      "Machine Design",
+      "Power Transmission",
+      "Thermodynamics",
+      "Fluid Mechanics",
+      "Machine Elements"
+    ]
+  },
+  {
+    "id": "electrical-engineering",
+    "name": "Electrical Engineering",
+    "subcategories": [
+      "Motors",
+      "Cables",
+      "Transformers",
+      "Power Systems",
+      "Protection"
+    ]
+  },
+  {
+    "id": "electronics-engineering",
+    "name": "Electronics Engineering",
+    "subcategories": [
+      "Analog Circuits",
+      "Digital Circuits",
+      "PCB Design",
+      "Semiconductors",
+      "Signals"
+    ]
+  },
+  {
+    "id": "architecture",
+    "name": "Architecture",
+    "subcategories": [
+      "Space Planning",
+      "Building Geometry",
+      "Daylighting",
+      "Area and Occupancy",
+      "Stairs and Ramps"
+    ]
+  },
+  {
+    "id": "interior-design",
+    "name": "Interior Design",
+    "subcategories": [
+      "Room Planning",
+      "Materials",
+      "Lighting",
+      "Paint and Finishes",
+      "Furniture Layout"
+    ]
+  },
+  {
+    "id": "automotive-engineering",
+    "name": "Automotive Engineering",
+    "subcategories": [
+      "Engine Performance",
+      "Transmission",
+      "Braking",
+      "Tyres and Wheels",
+      "Fuel Economy"
+    ]
+  },
+  {
+    "id": "hvac-engineering",
+    "name": "HVAC Engineering",
+    "subcategories": [
+      "Cooling Load",
+      "Heating Load",
+      "Duct Design",
+      "Psychrometrics",
+      "Refrigeration"
+    ]
+  },
+  {
+    "id": "plumbing-engineering",
+    "name": "Plumbing Engineering",
+    "subcategories": [
+      "Pipe Sizing",
+      "Flow and Pressure",
+      "Pumps",
+      "Drainage",
+      "Water Storage"
+    ]
+  },
+  {
+    "id": "fire-protection",
+    "name": "Fire Protection",
+    "subcategories": [
+      "Sprinklers",
+      "Hydrant Systems",
+      "Fire Pumps",
+      "Water Demand",
+      "Egress"
+    ]
+  },
+  {
+    "id": "manufacturing",
+    "name": "Manufacturing",
+    "subcategories": [
+      "Production Planning",
+      "Process Capability",
+      "OEE",
+      "Cycle Time",
+      "Costing"
+    ]
+  },
+  {
+    "id": "cnc-machining",
+    "name": "CNC Machining",
+    "subcategories": [
+      "Cutting Speed",
+      "Feed Rate",
+      "Tool Life",
+      "Machining Time",
+      "Material Removal"
+    ]
+  },
+  {
+    "id": "welding-fabrication",
+    "name": "Welding & Fabrication",
+    "subcategories": [
+      "Weld Sizing",
+      "Weld Consumables",
+      "Joint Preparation",
+      "Fabrication Cost",
+      "Distortion"
+    ]
+  },
+  {
+    "id": "metalworking",
+    "name": "Metalworking",
+    "subcategories": [
+      "Sheet Metal",
+      "Bending",
+      "Rolling",
+      "Weight of Sections",
+      "Machining Allowance"
+    ]
+  },
+  {
+    "id": "solar-renewable-energy",
+    "name": "Solar & Renewable Energy",
+    "subcategories": [
+      "Solar PV",
+      "Inverters",
+      "Battery Storage",
+      "Wind Energy",
+      "Energy Yield"
+    ]
+  },
+  {
+    "id": "agriculture",
+    "name": "Agriculture",
+    "subcategories": [
+      "Crop Planning",
+      "Fertilizer",
+      "Yield",
+      "Soil Amendments",
+      "Farm Economics"
+    ]
+  },
+  {
+    "id": "farming-irrigation",
+    "name": "Farming & Irrigation",
+    "subcategories": [
+      "Drip Irrigation",
+      "Sprinkler Irrigation",
+      "Water Requirement",
+      "Pump Selection",
+      "Irrigation Scheduling"
+    ]
+  },
+  {
+    "id": "land-surveying",
+    "name": "Land Surveying",
+    "subcategories": [
+      "Area Calculation",
+      "Coordinates",
+      "Traverse",
+      "Levelling",
+      "Earthwork Volumes"
+    ]
+  },
+  {
+    "id": "geography",
+    "name": "Geography",
+    "subcategories": [
+      "Distance and Bearing",
+      "Map Scale",
+      "Coordinates",
+      "Time Zones",
+      "Geodesy"
+    ]
+  },
+  {
+    "id": "business-accounting",
+    "name": "Business & Accounting",
+    "subcategories": [
+      "GST and Tax",
+      "Profitability",
+      "Inventory",
+      "Pricing",
+      "Cash Flow"
+    ]
+  },
+  {
+    "id": "banking-finance",
+    "name": "Banking & Finance",
+    "subcategories": [
+      "Loans and EMI",
+      "Interest",
+      "Deposits",
+      "Investment Returns",
+      "Amortization"
+    ]
+  },
+  {
+    "id": "economics",
+    "name": "Economics",
+    "subcategories": [
+      "Inflation",
+      "Elasticity",
+      "National Accounts",
+      "Growth Rates",
+      "Cost Curves"
+    ]
+  },
+  {
+    "id": "physics",
+    "name": "Physics",
+    "subcategories": [
+      "Mechanics",
+      "Electricity and Magnetism",
+      "Waves",
+      "Optics",
+      "Modern Physics"
+    ]
+  },
+  {
+    "id": "chemistry",
+    "name": "Chemistry",
+    "subcategories": [
+      "Stoichiometry",
+      "Solutions",
+      "Concentrations",
+      "Gas Laws",
+      "Thermochemistry"
+    ]
+  },
+  {
+    "id": "biology",
+    "name": "Biology",
+    "subcategories": [
+      "Population Models",
+      "Genetics",
+      "Ecology",
+      "Cell Biology",
+      "Biostatistics"
+    ]
+  },
+  {
+    "id": "medical-healthcare",
+    "name": "Medical & Healthcare",
+    "subcategories": [
+      "Clinical Conversions",
+      "Dosage Support",
+      "Infusion Mathematics",
+      "Anthropometry",
+      "Clinical Scores"
+    ]
+  },
+  {
+    "id": "health-fitness",
+    "name": "Health & Fitness",
+    "subcategories": [
+      "Body Measurements",
+      "Training Zones",
+      "Nutrition",
+      "Activity",
+      "Fitness Progress"
+    ]
+  },
+  {
+    "id": "textile-garment",
+    "name": "Textile & Garment Manufacturing",
+    "subcategories": [
+      "Yarn Count",
+      "Fabric GSM",
+      "Dyeing",
+      "Knitting",
+      "Garment Consumption"
+    ]
+  },
+  {
+    "id": "woodworking-carpentry",
+    "name": "Woodworking & Carpentry",
+    "subcategories": [
+      "Timber Volume",
+      "Panel Cutting",
+      "Joinery",
+      "Material Yield",
+      "Finishing"
+    ]
+  },
+  {
+    "id": "furniture-manufacturing",
+    "name": "Furniture Manufacturing",
+    "subcategories": [
+      "Cut Lists",
+      "Board Optimization",
+      "Hardware",
+      "Upholstery",
+      "Costing"
+    ]
+  },
+  {
+    "id": "marine-engineering",
+    "name": "Marine Engineering",
+    "subcategories": [
+      "Propulsion",
+      "Stability Basics",
+      "Pumps",
+      "Piping",
+      "Fuel and Range"
+    ]
+  },
+  {
+    "id": "aviation-aerospace",
+    "name": "Aviation & Aerospace",
+    "subcategories": [
+      "Performance",
+      "Weight and Balance",
+      "Aerodynamics",
+      "Navigation",
+      "Propulsion"
+    ]
+  },
+  {
+    "id": "transport-logistics",
+    "name": "Transportation & Logistics",
+    "subcategories": [
+      "Fleet Cost",
+      "Load Planning",
+      "Freight",
+      "Fuel",
+      "Routing"
+    ]
+  },
+  {
+    "id": "telecommunications",
+    "name": "Telecommunications",
+    "subcategories": [
+      "RF Link Budget",
+      "Antenna",
+      "Bandwidth",
+      "Optical Fibre",
+      "Network Capacity"
+    ]
+  },
+  {
+    "id": "computer-science",
+    "name": "Computer Science",
+    "subcategories": [
+      "Algorithms",
+      "Data Structures",
+      "Number Systems",
+      "Complexity",
+      "Encoding"
+    ]
+  },
+  {
+    "id": "it-networking",
+    "name": "IT & Networking",
+    "subcategories": [
+      "IP Subnetting",
+      "Storage",
+      "Cloud Cost",
+      "Network Throughput",
+      "Capacity Planning"
+    ]
+  },
+  {
+    "id": "environmental-engineering",
+    "name": "Environmental Engineering",
+    "subcategories": [
+      "Water Quality",
+      "Air Emissions",
+      "Wastewater",
+      "Carbon Accounting",
+      "Noise"
+    ]
+  },
+  {
+    "id": "mining-geology",
+    "name": "Mining & Geology",
+    "subcategories": [
+      "Ore Grades",
+      "Reserves",
+      "Blasting Quantities",
+      "Mine Ventilation",
+      "Geotechnical"
+    ]
+  },
+  {
+    "id": "food-beverage-manufacturing",
+    "name": "Food & Beverage Manufacturing",
+    "subcategories": [
+      "Batch Formulation",
+      "Process Yield",
+      "Heat Processing",
+      "Packaging Yield",
+      "Food Cost"
+    ]
+  },
+  {
+    "id": "packaging-printing",
+    "name": "Packaging & Printing",
+    "subcategories": [
+      "Paper and Board",
+      "Packaging Dimensions",
+      "Print Imposition",
+      "Ink Coverage",
+      "Material Estimation"
+    ]
+  },
+  {
+    "id": "education-examination",
+    "name": "Education & Examination",
+    "subcategories": [
+      "Grades",
+      "Weighted Scores",
+      "Attendance",
+      "Study Planning",
+      "Assessment Statistics"
+    ]
+  },
+  {
+    "id": "sports-athletics",
+    "name": "Sports & Athletics",
+    "subcategories": [
+      "Performance",
+      "Pace and Speed",
+      "Training Load",
+      "Scoring",
+      "Competition Formats"
+    ]
+  },
+  {
+    "id": "time-date",
+    "name": "Time & Date Calculations",
+    "subcategories": [
+      "Date Difference",
+      "Time Difference",
+      "Scheduling",
+      "Calendars",
+      "Work Hours"
+    ]
+  },
+  {
+    "id": "measurement-conversion",
+    "name": "Measurement & Unit Conversion",
+    "subcategories": [
+      "Length and Area",
+      "Mass and Force",
+      "Volume and Flow",
+      "Pressure and Energy",
+      "Temperature"
+    ]
+  },
+  {
+    "id": "everyday-life",
+    "name": "Everyday Life Calculators",
+    "subcategories": [
+      "Household",
+      "Shopping",
+      "Travel",
+      "Cooking",
+      "Personal Planning"
+    ]
+  }
+]
