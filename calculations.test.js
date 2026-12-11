@@ -412,3 +412,35 @@ test('z-score standardizes an observation and rejects zero deviation', () => {
   assert.equal(m.run({x:85,mean:70,sd:10}).out[0][1],1.5);
   assert.throws(()=>m.run({x:85,mean:70,sd:0}),/greater than zero/);
 });
+
+
+test('sales performance calculates target attainment, variance and growth', () => {
+  const m=M.find(x=>x.id==='sales-performance');
+  const r=m.run({actual:1200000,target:1500000,previous:1000000});
+  assert.equal(r.out[0][1],80);
+  assert.equal(r.out[1][1],-300000);
+  assert.equal(r.out[2][1],20);
+  assert.throws(()=>m.run({actual:100,target:0,previous:100}),/target must be greater/);
+});
+test('EOQ calculates economic order size and annual relevant costs', () => {
+  const m=M.find(x=>x.id==='economic-order-quantity');
+  const r=m.run({D:10000,S:500,H:20});
+  assert.ok(Math.abs(r.out[0][1]-Math.sqrt(500000))<1e-8);
+  assert.ok(Math.abs(r.out[3][1]-r.out[4][1])<1e-8);
+  assert.throws(()=>m.run({D:10000,S:500,H:0}),/greater than zero/);
+});
+test('reorder point combines lead-time demand and safety stock', () => {
+  const m=M.find(x=>x.id==='reorder-point');
+  const r=m.run({demand:40,lead:12,safety:150});
+  assert.equal(r.out[0][1],480);
+  assert.equal(r.out[1][1],630);
+  assert.throws(()=>m.run({demand:0,lead:12,safety:150}),/greater than zero/);
+});
+test('supplier quote comparison uses normalized landed unit cost and order quantity', () => {
+  const m=M.find(x=>x.id==='supplier-landed-compare');
+  const r=m.run({qty:1000,aPrice:1500,aFreight:120,aOther:20,bPrice:1575,bFreight:50,bOther:10});
+  assert.equal(r.out[0][1],1640);
+  assert.equal(r.out[1][1],1635);
+  assert.equal(r.out[7][1],5000);
+  assert.throws(()=>m.run({qty:0,aPrice:1,aFreight:0,aOther:0,bPrice:1,bFreight:0,bOther:0}),/quantity must be greater/);
+});
