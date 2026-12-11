@@ -135,3 +135,13 @@ Reference basis: standard Euclidean geometry and algebra relations as covered in
 - **Z-score:** \`z=(x−μ)/σ\`; σ must be positive. No normal-distribution percentile is inferred.
 
 Reference basis: OpenStax Introductory Statistics and standard discrete mathematics definitions. Probability formulas are conditional on the independence assumption stated in the tool.
+
+
+## Business & Management batch 1 — SGRcalc 0.13.0
+
+- **Sales attainment:** \`Actual / Target × 100\`; variance = actual − target; growth = \`(Actual − Previous) / Previous × 100\`. Periods and revenue basis must be comparable.
+- **EOQ:** \`√(2DS/H)\`, where D is annual demand, S is ordering cost/order and H is annual holding cost/unit. Assumes constant demand, fixed ordering/holding costs, instantaneous replenishment and no shortages/discounts.
+- **Reorder point:** \`Average daily demand × Lead time + Safety stock\`. Safety stock is a separate planning input.
+- **Supplier landed comparison:** \`Purchase price/unit + Freight/unit + Other direct costs/unit\`. Compares only normalized comparable quotes; tax, finance, quality, credit terms and scope differences are excluded.
+
+Reference basis: conventional operations-management inventory control and sales-management definitions. Supplier decisions require like-for-like specifications, commercial terms and risk assessment beyond the arithmetic.
