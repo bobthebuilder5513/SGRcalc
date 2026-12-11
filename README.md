@@ -4,7 +4,7 @@ SGRcalc is a deterministic scientific, mechanical and industrial calculation wor
 
 ## Current calculation library
 
-The current build contains **82 registered calculators** across:
+The current build contains **88 registered calculators** across:
 
 - Motors and rotating power: torque, three-phase current, power/torque/speed, unbalance force.
 - Shafts and machine elements: torsion, combined bending/torsion, keys, bolts, springs, flywheels, power screws.
@@ -81,6 +81,22 @@ SECURITY.md                        Security notes
 .github/workflows/deploy.yml       Test and GitHub Pages deployment
 ```
 
+
+### Civil & Structural Engineering batch 1 (December 2026)
+
+Six deterministic calculators have been added to the functional registry:
+
+- Earthwork volume by the average-end-area method.
+- Rectangular open-channel discharge using Manning's equation.
+- Peak catchment runoff using the rational method.
+- Hydrostatic resultant force and centre of pressure for a vertical rectangular gate.
+- Average concentric service-load pressure beneath a rectangular footing.
+- Concrete batch water–cement ratio.
+
+Each module includes declared units, domain checks, calculation steps, assumptions, limitations and a numerical regression reference case. The category browser maps these tools into the Civil & Structural Engineering parent category. The footing tool reports applied average pressure only; it does not determine soil capacity or certify a foundation. The hydrology tools are preliminary screening calculations and require project-specific design rainfall, catchment data, roughness selection and applicable authority criteria.
+
+Current functional registry count: **88**. The 2,000-record backlog remains a separate planned catalogue and is not counted as working tools.
+
 ## SGRcalc parent categories and 2,000-calculator programme
 
 The public-facing product name is **SGRcalc**. The GitHub repository remains `mechanicalc` so existing repository and Pages links continue to work.
@@ -89,7 +105,7 @@ The catalogue now uses a parent → subcategory hierarchy with 16 main categorie
 
 The home page opens with two quick tools: the existing Basic Calculator and the existing GST invoice calculator. The remaining parent categories are browsable and searchable. The category library lets users choose a main category, choose one of its subcategories, and search within that parent.
 
-`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently has 82 registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
+`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently has 88 registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
 
 The registry contract lives in `src/catalog/registry.schema.json`. Calculator lifecycle states are `planned`, `in-development`, `implemented`, `tested`, `verified` and `published`. Run `npm test` and `npm run catalog:check` before deployment.
 
