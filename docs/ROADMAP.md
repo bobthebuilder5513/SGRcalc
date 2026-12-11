@@ -7,12 +7,12 @@ The active taxonomy is `src/catalog/categories.json`: 16 main categories and 132
 
 ## Current verified baseline
 - Product-facing name: SGRcalc.
-- Existing functional deterministic calculators: 46.
+- Existing functional deterministic calculators: 50.
 - Home page quick actions: Basic Calculator and GST Calculator.
 - Parent categories: 16.
 - Subcategories: 132.
 - Planned calculator backlog: 2,000 unique records in `src/catalog/calculator-backlog.json`.
-- Functional calculator count remains 46 until additional algorithms are implemented and tested.
+- Functional calculator count is 50 after the first Finance batch.
 
 The 2,000 backlog rows are planning records, not 2,000 working calculators. Do not create fake buttons or return guessed results for planned tools.
 
@@ -27,7 +27,9 @@ The 2,000 backlog rows are planning records, not 2,000 working calculators. Do n
 A calculator must not skip lifecycle gates. Planned records must not be counted as implemented.
 
 ## Build programme
-1. Regression-test and migrate all 46 existing calculators into the formal universal registry.
+
+Finance batch 1 is implemented: simple interest, compound interest, break-even/target profit, and gross margin/markup. Continue with GST invoice variants, loan amortization/prepayment, accounting, economics and cash-flow tools.
+1. Regression-test and migrate all 50 existing calculators into the formal universal registry.
 2. Complete formula, unit, valid-domain, assumptions, limitations, source and independent-reference audits.
 3. Build the Finance parent first, including GST, loans/EMI, accounting, economics, banking, investments and costing.
 4. Build the Mathematics and everyday calculator libraries.
