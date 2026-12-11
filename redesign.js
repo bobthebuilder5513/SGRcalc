@@ -44,7 +44,7 @@ const clicks=e=>{const t=e.target,q=s=>t.closest(s);let b;
  if(q('[data-reset]')){m.in.forEach(i=>{const el=document.getElementById('f_'+i.k);if(el)el.value=i.d??(i.opts?i.opts[0]?.[0]??'':'')});calc();return}
  if(b=q('[data-hi]')){reopen(+b.dataset.hi);return}
  if(b=q('[data-open]')){openMod(b.dataset.open);return}
- if(b=q('[data-gocat]')){lib.cat=b.dataset.gocat;go('eng');return}
+ if(b=q('[data-gocat]')){lib.cat=b.dataset.gocat;lib.q='';lib.catQ='';lib.industryQ='';go('eng');return}
  if(q('[data-diag]')){dlg('Regression test report',selfTest());return}
  if(q('[data-print]')){window.print();return}
  if(q('[data-copy]')&&lastRes){const tx=lastRes.m.name+'\n'+lastRes.res.out.map(o=>`${o[0]}: ${val(o)} ${o[2]}`).join('\n');(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>note('Results copied to clipboard.'),()=>note('Copy is not available in this browser context.','warn'));return}
