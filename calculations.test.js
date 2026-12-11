@@ -338,9 +338,10 @@ test('weighted average respects weights and supports negative values', () => {
 test('ratio simplifier reduces terms and allocates an optional total', () => {
   const m=M.find(x=>x.id==='ratio-simplifier');
   const r=m.run({A:24,B:36,total:100});
-  assert.equal(r.out[0][1], '2:3');
-  assert.ok(Math.abs(r.out[4][1]-40)<1e-10);
-  assert.ok(Math.abs(r.out[5][1]-60)<1e-10);
+  assert.equal(r.out[0][1], 2);
+  assert.equal(r.out[1][1], 3);
+  assert.ok(Math.abs(r.out[5][1]-40)<1e-10);
+  assert.ok(Math.abs(r.out[6][1]-60)<1e-10);
   assert.throws(()=>m.run({A:0,B:5,total:100}),/greater than zero/);
 });
 test('arithmetic sequence returns correct nth term and finite sum', () => {
