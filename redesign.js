@@ -33,6 +33,7 @@ const LEGACY_CATEGORY_MAP=Object.freeze({
  'Pressure Equipment':['chemical-process','Process Safety Calculations'],
  Rotordynamics:['mechanical-engineering','Machine Design'],
  GST:['finance','GST & Indirect Tax'],
+ 'GST & Indirect Tax':['finance','GST & Indirect Tax'],
  'Banking & Deposits':['finance','Banking & Deposits'],
  'Insurance & Risk':['finance','Insurance & Risk'],
  'Payroll & Compensation':['finance','Payroll & Compensation'],
