@@ -772,3 +772,15 @@ test('Finance: working-capital funding gap estimates borrower margin and bank fi
  assert.throws(()=>m.run({inventory:1,receivables:1,otherAssets:0,payables:0,otherLiabilities:0,margin:100,existing:0}),/below 100%/);
  assert.equal(m.run({inventory:100,receivables:100,otherAssets:0,payables:500,otherLiabilities:0,margin:25,existing:0}).out[2][1],0);
 });
+
+
+test('Finance: WACC applies capital weights and the tax shield on debt',()=>{
+ const m=M.find(x=>x.id==='weighted-average-cost-capital');
+ const r=m.run({equity:6000000,debt:4000000,ke:16,kd:10,tax:25});
+ assert.equal(r.out[0][1],60);
+ assert.equal(r.out[1][1],40);
+ assert.equal(r.out[2][1],7.5);
+ assert.equal(r.out[3][1],12.6);
+ assert.throws(()=>m.run({equity:0,debt:0,ke:16,kd:10,tax:25}),/total capital must be greater than zero/i);
+ assert.throws(()=>m.run({equity:6,debt:4,ke:16,kd:101,tax:25}),/between 0% and 100%/i);
+});
