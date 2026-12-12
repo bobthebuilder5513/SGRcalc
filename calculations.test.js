@@ -758,3 +758,17 @@ test('Phase 4/5 batch: cash runway, contribution margin, OEE and target-margin p
  assert.equal(pricing.out[3][1],25);
  assert.throws(()=>M.find(x=>x.id==='target-margin-pricing').run({cost:800,margin:100}),/below 100/);
 });
+
+
+test('Finance: working-capital funding gap estimates borrower margin and bank finance',()=>{
+ const m=M.find(x=>x.id==='working-capital-funding-gap');
+ const r=m.run({inventory:8000000,receivables:5000000,otherAssets:1000000,payables:4000000,otherLiabilities:1000000,margin:25,existing:5000000});
+ assert.equal(r.out[0][1],14000000);
+ assert.equal(r.out[1][1],5000000);
+ assert.equal(r.out[2][1],9000000);
+ assert.equal(r.out[3][1],2250000);
+ assert.equal(r.out[4][1],6750000);
+ assert.equal(r.out[5][1],1750000);
+ assert.throws(()=>m.run({inventory:1,receivables:1,otherAssets:0,payables:0,otherLiabilities:0,margin:100,existing:0}),/below 100%/);
+ assert.equal(m.run({inventory:100,receivables:100,otherAssets:0,payables:500,otherLiabilities:0,margin:25,existing:0}).out[2][1],0);
+});
