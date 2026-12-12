@@ -734,3 +734,27 @@ test('Finance batch: interest coverage and EBITDA profitability bridge',()=>{
  assert.equal(p.out[5][1],800000);
  assert.throws(()=>profit.run({revenue:0,cost:1,da:0,interest:0,tax:0}),/revenue must be greater than zero/);
 });
+
+
+test('Phase 4/5 batch: cash runway, contribution margin, OEE and target-margin pricing',()=>{
+ const runway=M.find(x=>x.id==='cash-runway-forecast').run({cash:12000000,inflow:3000000,outflow:4000000,debt:500000,capex:500000});
+ assert.equal(runway.out[0][1],2000000);
+ assert.equal(runway.out[1][1],6);
+ assert.equal(runway.out[2][1],0);
+ const contribution=M.find(x=>x.id==='contribution-margin-analysis').run({sales:5000000,variable:3200000,fixed:1200000,target:600000});
+ assert.equal(contribution.out[0][1],1800000);
+ assert.equal(contribution.out[1][1],36);
+ assert.equal(contribution.out[2][1],600000);
+ assert.equal(contribution.out[4][1],5000000);
+ assert.throws(()=>M.find(x=>x.id==='contribution-margin-analysis').run({sales:0,variable:0,fixed:0,target:0}),/sales revenue must be greater than zero/);
+ const oee=M.find(x=>x.id==='oee-manufacturing').run({planned:480,downtime:60,ideal:30,total:700,good:665});
+ assert.equal(oee.out[0][1],87.5);
+ assert.equal(oee.out[2][1],95);
+ assert.ok(Math.abs(oee.out[3][1]-69.27083333333333)<1e-10);
+ assert.throws(()=>M.find(x=>x.id==='oee-manufacturing').run({planned:480,downtime:480,ideal:30,total:700,good:665}),/less than planned/);
+ const pricing=M.find(x=>x.id==='target-margin-pricing').run({cost:800,margin:20});
+ assert.equal(pricing.out[0][1],1000);
+ assert.equal(pricing.out[1][1],200);
+ assert.equal(pricing.out[3][1],25);
+ assert.throws(()=>M.find(x=>x.id==='target-margin-pricing').run({cost:800,margin:100}),/below 100/);
+});
