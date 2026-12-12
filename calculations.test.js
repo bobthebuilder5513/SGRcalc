@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 165, 'the complete registry must include all 165 live calculators');
+  assert.equal(M.length, 166, 'the complete registry must include all 166 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -697,4 +697,13 @@ test('Civil batch 2: excavation, backfill and rainwater yield/storage',()=>{
  assert.equal(r.out[3][1],108);
  assert.equal(r.out[4][1],0);
  assert.throws(()=>rain.run({area:200,rain:800,runoff:101,tank:20,daily:500,days:30}),/0–100%/);
+});
+
+test('IRR calculator solves the discount rate that makes NPV zero',()=>{
+ const m=M.find(x=>x.id==='irr-five-year');
+ const r=m.run({initial:1000,cf1:300,cf2:300,cf3:300,cf4:300,cf5:300});
+ assert.ok(Math.abs(r.out[0][1]-15.2382371166)<1e-7);
+ assert.ok(Math.abs(r.out[1][1])<1e-8);
+ assert.throws(()=>m.run({initial:1000,cf1:0,cf2:0,cf3:0,cf4:0,cf5:0}),/at least one positive/);
+ assert.throws(()=>m.run({initial:1000,cf1:500,cf2:-100,cf3:500,cf4:0,cf5:0}),/non-negative/);
 });
