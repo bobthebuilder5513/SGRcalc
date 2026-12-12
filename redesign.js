@@ -34,6 +34,7 @@ const LEGACY_CATEGORY_MAP=Object.freeze({
  Rotordynamics:['mechanical-engineering','Machine Design'],
  GST:['finance','GST & Indirect Tax'],
  Finance:['finance','Loans & EMI'],
+ 'Loans & EMI':['finance','Loans & EMI'],
  Costing:['finance','Costing, Pricing & Profit'],
  'Interest & Investments':['finance','Investments & Returns'],
  'Business Finance & Cash Flow':['finance','Business Finance & Cash Flow'],
