@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 276, 'the complete registry must include all 276 live calculators');
+  assert.equal(M.length, 280, 'the complete registry must include all 280 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -867,4 +867,7 @@ test('Business: project billable utilization compares delivery hours with availa
 test('Business: average complaint resolution time uses closed complaints only',()=>{const m=M.find(x=>x.id==='average-complaint-resolution-time');const r=m.run({hours:900,resolved:150});assert.equal(r.out[0][1],6);});test('Finance: personal DTI compares monthly debt obligations with gross income',()=>{const m=M.find(x=>x.id==='personal-debt-to-income');const r=m.run({debt:45000,income:150000});assert.equal(r.out[0][1],30);});
 test('Finance: savings rate nets withdrawals against contributions',()=>{const m=M.find(x=>x.id==='personal-savings-rate');const r=m.run({income:100000,contributions:25000,withdrawals:5000});assert.equal(r.out[0][1],20000);assert.equal(r.out[1][1],20);});
 test('Finance: emergency fund coverage measures liquid savings in months',()=>{const m=M.find(x=>x.id==='emergency-fund-coverage');const r=m.run({savings:600000,expenses:50000,target:6});assert.equal(r.out[0][1],12);assert.equal(r.out[2][1],300000);});
-test('Finance: personal net worth reconciles assets and liabilities',()=>{const m=M.find(x=>x.id==='personal-net-worth');const r=m.run({cash:500000,investments:1500000,property:8000000,otherAssets:500000,homeLoan:4000000,otherLoans:300000,otherLiabilities:200000});assert.equal(r.out[0][1],10500000);assert.equal(r.out[1][1],4500000);assert.equal(r.out[2][1],6000000);});
+test('Finance: personal net worth reconciles assets and liabilities',()=>{const m=M.find(x=>x.id==='personal-net-worth');const r=m.run({cash:500000,investments:1500000,property:8000000,otherAssets:500000,homeLoan:4000000,otherLoans:300000,otherLiabilities:200000});assert.equal(r.out[0][1],10500000);assert.equal(r.out[1][1],4500000);assert.equal(r.out[2][1],6000000);});test('Finance: operating cash flow to capex measures internal funding coverage',()=>{const m=M.find(x=>x.id==='cash-flow-to-capex-coverage');const r=m.run({cfo:3000000,capex:1000000});assert.equal(r.out[0][1],3);});
+test('Finance: cash flow interest coverage uses cash interest paid',()=>{const m=M.find(x=>x.id==='cash-flow-interest-coverage');const r=m.run({cfo:2400000,interest:600000});assert.equal(r.out[0][1],4);});
+test('Business: equipment MTBF and MTTR use failures and repair hours',()=>{const m=M.find(x=>x.id==='equipment-mtbf-mttr');const r=m.run({operating:720,failures:6,repair:30});assert.equal(r.out[0][1],120);assert.equal(r.out[1][1],5);assert.ok(Math.abs(r.out[2][1]-96)<1e-10);});
+test('Business: unplanned production downtime is measured within planned hours',()=>{const m=M.find(x=>x.id==='planned-production-downtime-rate');const r=m.run({planned:600,downtime:30});assert.equal(r.out[0][1],5);assert.equal(r.out[1][1],570);});
