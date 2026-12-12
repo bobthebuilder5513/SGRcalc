@@ -62,6 +62,7 @@ const LEGACY_CATEGORY_MAP=Object.freeze({
  'Operations & Productivity':['business-management','Operations & Productivity'],
  'Project Management':['business-management','Project Management'],
  'Business Planning':['business-management','Business Planning'],
+ 'Human Resources':['business-management','Human Resources'],
  'Painting & Finishes':['construction-architecture','Painting & Finishes']
 });
 const mainCategoryOf=m=>LEGACY_CATEGORY_MAP[m.cat]?.[0]||null;
