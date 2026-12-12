@@ -1397,11 +1397,6 @@ $('#nl').onsubmit=e=>{e.preventDefault();const q=$('#nlq').value.toLowerCase().r
  best.in.forEach(i=>{if(!i.opts&&i.d==null&&!i.o&&pre[i.k]==null)need.push(i.l)});
  fx._pre=pre;tab='eng';cur=best;go('eng');fx._pre=null;
  msg.textContent=`Matched “${best.name}”. Read from your text: ${found.join(', ')||'nothing'}. ${need.length?'Still needed: '+need.join(', ')+'.':'Calculated below from the registry formula.'}`};
-window.MCViews=MCFeatureViews.create({$: $,M:M,S:S,ev:ev,fmt:fmt,esc:esc,log:log});
-if(!location.hash)location.hash='#/home';
-
-/* Phase 3 — RCC & Structural Design: preliminary IS 456-style calculation tools.
-   Every design result is conditional on stated assumptions and requires engineer review. */
 /* Finance & Business phase batch: capital budgeting, procurement variance and sales variance. */
 addM('capital-budgeting-profitability-index','Interest & Investments','Capital budgeting profitability index','PI = Present value of future net cash inflows / Initial investment',[
  N('pv','Present value of future net cash inflows','₹'),N('initial','Initial investment at time zero','₹')
@@ -1418,4 +1413,10 @@ addM('sales-price-volume-variance','Sales & Revenue','Sales revenue price and vo
 ],['Use the same product, unit, currency, time period and net-of-GST revenue basis for base and actual values.','This decomposes revenue change into price and volume effects using the base selling price for the volume effect. It is a two-factor bridge; product mix, discounts, returns and customer mix are not separately isolated.','Positive variances increase revenue versus base; negative variances reduce revenue. This is a revenue bridge, not a gross-profit variance.'],
  v=>{if(v.baseQty<0||v.actualQty<0||v.basePrice<0||v.actualPrice<0)throw Error('Quantities and selling prices cannot be negative');const base=v.baseQty*v.basePrice,actual=v.actualQty*v.actualPrice,price=v.actualQty*(v.actualPrice-v.basePrice),volume=v.basePrice*(v.actualQty-v.baseQty),total=actual-base;return{out:[['Base-period revenue',base,'₹',2],['Actual revenue',actual,'₹',2],['Price variance',price,'₹',2],['Volume variance',volume,'₹',2],['Total revenue variance',total,'₹',2],['Variance reconciliation',price+volume-total,'₹ (should be zero)',6]],steps:['Price variance = actual quantity × (actual price − base price) = '+v.actualQty+' × ('+v.actualPrice+' − '+v.basePrice+') = '+fmt(price,2),'Volume variance = base price × (actual quantity − base quantity) = '+v.basePrice+' × ('+v.actualQty+' − '+v.baseQty+') = '+fmt(volume,2),'Total variance = price variance + volume variance = '+fmt(price,2)+' + '+fmt(volume,2)+' = '+fmt(total,2)]};},
  [{baseQty:1000,actualQty:1200,basePrice:500,actualPrice:480},3,76000,1e-10],['sales price variance','sales volume variance','revenue bridge']);
+
+window.MCViews=MCFeatureViews.create({$: $,M:M,S:S,ev:ev,fmt:fmt,esc:esc,log:log});
+if(!location.hash)location.hash='#/home';
+
+/* Phase 3 — RCC & Structural Design: preliminary IS 456-style calculation tools.
+   Every design result is conditional on stated assumptions and requires engineer review. */
 </script><script src="./redesign.js"></script></body></html></body></html>
