@@ -718,3 +718,19 @@ test('loan prepayment compares EMI reduction with tenure reduction',()=>{
  assert.ok(Math.abs(r.out[7][1]-52010.928500302485)<1e-5);
  assert.throws(()=>m.run({balance:1000000,rate:9,months:120,prepay:1000000}),/less than/);
 });
+
+
+test('Finance batch: interest coverage and EBITDA profitability bridge',()=>{
+ const coverage=M.find(x=>x.id==='interest-coverage-ratio');
+ const c=coverage.run({ebit:1200000,interest:300000});
+ assert.equal(c.out[0][1],4);
+ assert.equal(c.out[1][1],900000);
+ assert.throws(()=>coverage.run({ebit:1200000,interest:0}),/greater than zero/);
+ const profit=M.find(x=>x.id==='ebitda-profitability');
+ const p=profit.run({revenue:5000000,cost:3500000,da:250000,interest:200000,tax:250000});
+ assert.equal(p.out[0][1],1500000);
+ assert.equal(p.out[1][1],30);
+ assert.equal(p.out[2][1],1250000);
+ assert.equal(p.out[5][1],800000);
+ assert.throws(()=>profit.run({revenue:0,cost:1,da:0,interest:0,tax:0}),/revenue must be greater than zero/);
+});
