@@ -4,7 +4,7 @@ SGRcalc is a deterministic scientific, mechanical and industrial calculation wor
 
 ## Current calculation library
 
-The current build contains **167 registered calculators** across:
+The current build contains **169 registered calculators** across:
 
 - Motors and rotating power: torque, three-phase current, power/torque/speed, unbalance force.
 - Shafts and machine elements: torsion, combined bending/torsion, keys, bolts, springs, flywheels, power screws.
