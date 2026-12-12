@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 251, 'the complete registry must include all 251 live calculators');
+  assert.equal(M.length, 254, 'the complete registry must include all 254 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -849,4 +849,6 @@ test('Finance: bond current yield uses annual coupon over market price',()=>{con
 test('Finance: net working capital turnover uses average current assets less liabilities',()=>{const m=M.find(x=>x.id==='net-working-capital-turnover');const r=m.run({revenue:12000000,assets:5000000,liabilities:3000000});assert.equal(r.out[0][1],2000000);assert.equal(r.out[1][1],6);assert.throws(()=>m.run({revenue:1,assets:100,liabilities:100}),/must be greater than zero/i);});test('Economics: CPI inflation calculates percentage change in index',()=>{const m=M.find(x=>x.id==='cpi-inflation-rate');const r=m.run({previous:180,current:189});assert.equal(r.out[0][1],5);});
 test('Economics: GDP growth compares same-basis period values',()=>{const m=M.find(x=>x.id==='gdp-growth-rate');const r=m.run({previous:100000000,current:107000000});assert.ok(Math.abs(r.out[0][1]-7)<1e-10);});
 test('Finance: weighted average cost of debt weights rates by facility balances',()=>{const m=M.find(x=>x.id==='weighted-average-cost-debt');const r=m.run({d1:5000000,r1:9,d2:3000000,r2:11,d3:2000000,r3:12});assert.equal(r.out[0][1],10000000);assert.equal(r.out[1][1],1020000);assert.equal(r.out[2][1],10.2);});
-test('Business: sales volume growth isolates unit change from price changes',()=>{const m=M.find(x=>x.id==='sales-volume-growth');const r=m.run({previous:10000,current:11500});assert.equal(r.out[0][1],15);assert.equal(r.out[1][1],1500);});
+test('Business: sales volume growth isolates unit change from price changes',()=>{const m=M.find(x=>x.id==='sales-volume-growth');const r=m.run({previous:10000,current:11500});assert.equal(r.out[0][1],15);assert.equal(r.out[1][1],1500);});test('Finance: EPS and P/E valuation deduct preferred dividends before common EPS',()=>{const m=M.find(x=>x.id==='eps-pe-valuation');const r=m.run({income:10000000,preferred:1000000,shares:3000000,price:150});assert.ok(Math.abs(r.out[1][1]-3)<1e-10);assert.equal(r.out[2][1],50);});
+test('Finance: price-to-book uses common equity and shares outstanding',()=>{const m=M.find(x=>x.id==='price-to-book-valuation');const r=m.run({equity:60000000,shares:3000000,price:150});assert.equal(r.out[0][1],20);assert.equal(r.out[1][1],7.5);});
+test('Business: NPS subtracts detractor percentage from promoter percentage',()=>{const m=M.find(x=>x.id==='net-promoter-score');const r=m.run({promoters:60,passives:25,detractors:15});assert.equal(r.out[0][1],45);assert.equal(r.out[1][1],60);assert.equal(r.out[3][1],15);});
