@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 175, 'the complete registry must include all 175 live calculators');
+  assert.equal(M.length, 178, 'the complete registry must include all 178 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -783,4 +783,18 @@ test('Finance: WACC applies capital weights and the tax shield on debt',()=>{
  assert.equal(r.out[3][1],12.6);
  assert.throws(()=>m.run({equity:0,debt:0,ke:16,kd:10,tax:25}),/total capital must be greater than zero/i);
  assert.throws(()=>m.run({equity:6,debt:4,ke:16,kd:101,tax:25}),/between 0% and 100%/i);
+});
+test('Finance: profitability index and NPV reconcile for capital budgeting',()=>{
+ const m=M.find(x=>x.id==='capital-budgeting-profitability-index');const r=m.run({pv:1350000,initial:1000000});
+ assert.equal(r.out[0][1],1.35);assert.equal(r.out[1][1],350000);
+ assert.throws(()=>m.run({pv:1,initial:0}),/initial investment must be greater than zero/i);
+});
+test('Business: purchase price variance sign and spend reconciliation',()=>{
+ const m=M.find(x=>x.id==='purchase-price-variance');const r=m.run({qty:1000,standard:1600,actual:1550});
+ assert.equal(r.out[0][1],50);assert.equal(r.out[1][1],50000);assert.equal(r.out[3][1],1600000);assert.equal(r.out[4][1],1550000);
+ assert.equal(m.run({qty:100,standard:100,actual:110}).out[1][1],-1000);
+});
+test('Business: sales price and volume variances reconcile to revenue change',()=>{
+ const m=M.find(x=>x.id==='sales-price-volume-variance');const r=m.run({baseQty:1000,actualQty:1200,basePrice:500,actualPrice:480});
+ assert.equal(r.out[2][1],-24000);assert.equal(r.out[3][1],100000);assert.equal(r.out[4][1],76000);assert.equal(r.out[5][1],0);
 });
