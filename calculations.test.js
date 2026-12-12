@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 280, 'the complete registry must include all 280 live calculators');
+  assert.equal(M.length, 285, 'the complete registry must include all 285 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -870,4 +870,8 @@ test('Finance: emergency fund coverage measures liquid savings in months',()=>{c
 test('Finance: personal net worth reconciles assets and liabilities',()=>{const m=M.find(x=>x.id==='personal-net-worth');const r=m.run({cash:500000,investments:1500000,property:8000000,otherAssets:500000,homeLoan:4000000,otherLoans:300000,otherLiabilities:200000});assert.equal(r.out[0][1],10500000);assert.equal(r.out[1][1],4500000);assert.equal(r.out[2][1],6000000);});test('Finance: operating cash flow to capex measures internal funding coverage',()=>{const m=M.find(x=>x.id==='cash-flow-to-capex-coverage');const r=m.run({cfo:3000000,capex:1000000});assert.equal(r.out[0][1],3);});
 test('Finance: cash flow interest coverage uses cash interest paid',()=>{const m=M.find(x=>x.id==='cash-flow-interest-coverage');const r=m.run({cfo:2400000,interest:600000});assert.equal(r.out[0][1],4);});
 test('Business: equipment MTBF and MTTR use failures and repair hours',()=>{const m=M.find(x=>x.id==='equipment-mtbf-mttr');const r=m.run({operating:720,failures:6,repair:30});assert.equal(r.out[0][1],120);assert.equal(r.out[1][1],5);assert.ok(Math.abs(r.out[2][1]-96)<1e-10);});
-test('Business: unplanned production downtime is measured within planned hours',()=>{const m=M.find(x=>x.id==='planned-production-downtime-rate');const r=m.run({planned:600,downtime:30});assert.equal(r.out[0][1],5);assert.equal(r.out[1][1],570);});
+test('Business: unplanned production downtime is measured within planned hours',()=>{const m=M.find(x=>x.id==='planned-production-downtime-rate');const r=m.run({planned:600,downtime:30});assert.equal(r.out[0][1],5);assert.equal(r.out[1][1],570);});test('Finance: FD maturity compounds principal at selected frequency',()=>{const m=M.find(x=>x.id==='fixed-deposit-maturity');const r=m.run({principal:100000,rate:7,months:24,frequency:4});assert.ok(r.out[0][1]>114000&&r.out[0][1]<115000);});
+test('Finance: RD maturity uses monthly installments and monthly compounding',()=>{const m=M.find(x=>x.id==='recurring-deposit-maturity');const r=m.run({deposit:5000,rate:7,months:24});assert.ok(r.out[0][1]>127000&&r.out[0][1]<130000);assert.equal(r.out[1][1],120000);});
+test('Finance: insurance coverage gap quantifies underinsurance',()=>{const m=M.find(x=>x.id==='insurance-coverage-gap');const r=m.run({need:10000000,cover:7500000});assert.equal(r.out[0][1],2500000);assert.equal(r.out[1][1],75);});
+test('Finance: manual payroll net pay deducts only entered employee deductions',()=>{const m=M.find(x=>x.id==='payroll-manual-net-pay');const r=m.run({gross:100000,pf:1800,tax:200,tds:5000,other:1000});assert.equal(r.out[0][1],92000);assert.throws(()=>m.run({gross:100,pf:200,tax:0,tds:0,other:0}),/cannot exceed gross pay/i);});
+test('Finance: GST ITC estimate applies user-entered eligibility percentage only',()=>{const m=M.find(x=>x.id==='gst-input-tax-credit-estimate');const r=m.run({gst:180000,eligible:80});assert.equal(r.out[0][1],144000);assert.equal(r.out[1][1],36000);});
