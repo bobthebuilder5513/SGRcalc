@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 272, 'the complete registry must include all 272 live calculators');
+  assert.equal(M.length, 276, 'the complete registry must include all 276 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -864,4 +864,7 @@ test('Business: employee retention tracks the opening cohort and excludes new hi
 test('Business: workforce vacancy rate compares filled positions with approved positions',()=>{const m=M.find(x=>x.id==='workforce-vacancy-rate');const r=m.run({approved:250,filled:230});assert.equal(r.out[0][1],8);assert.equal(r.out[1][1],20);});test('Finance: DuPont ROE decomposition reconciles margin, turnover and leverage',()=>{const m=M.find(x=>x.id==='dupont-roe-analysis');const r=m.run({income:1200000,revenue:12000000,assets:10000000,equity:6000000});assert.equal(r.out[0][1],10);assert.equal(r.out[1][1],1.2);assert.equal(r.out[2][1],10/6);assert.equal(r.out[3][1],20);assert.equal(r.out[4][1],20);});
 test('Finance: capital structure ratios compare interest debt and equity with assets',()=>{const m=M.find(x=>x.id==='debt-assets-equity-structure');const r=m.run({debt:4000000,equity:6000000,assets:12000000});assert.ok(Math.abs(r.out[0][1]-33.3333333333)<1e-8);assert.equal(r.out[1][1],50);});
 test('Business: project billable utilization compares delivery hours with available hours',()=>{const m=M.find(x=>x.id==='project-team-billable-utilization');const r=m.run({billable:1360,available:1600});assert.equal(r.out[0][1],85);assert.equal(r.out[3][1],240);});
-test('Business: average complaint resolution time uses closed complaints only',()=>{const m=M.find(x=>x.id==='average-complaint-resolution-time');const r=m.run({hours:900,resolved:150});assert.equal(r.out[0][1],6);});
+test('Business: average complaint resolution time uses closed complaints only',()=>{const m=M.find(x=>x.id==='average-complaint-resolution-time');const r=m.run({hours:900,resolved:150});assert.equal(r.out[0][1],6);});test('Finance: personal DTI compares monthly debt obligations with gross income',()=>{const m=M.find(x=>x.id==='personal-debt-to-income');const r=m.run({debt:45000,income:150000});assert.equal(r.out[0][1],30);});
+test('Finance: savings rate nets withdrawals against contributions',()=>{const m=M.find(x=>x.id==='personal-savings-rate');const r=m.run({income:100000,contributions:25000,withdrawals:5000});assert.equal(r.out[0][1],20000);assert.equal(r.out[1][1],20);});
+test('Finance: emergency fund coverage measures liquid savings in months',()=>{const m=M.find(x=>x.id==='emergency-fund-coverage');const r=m.run({savings:600000,expenses:50000,target:6});assert.equal(r.out[0][1],12);assert.equal(r.out[2][1],300000);});
+test('Finance: personal net worth reconciles assets and liabilities',()=>{const m=M.find(x=>x.id==='personal-net-worth');const r=m.run({cash:500000,investments:1500000,property:8000000,otherAssets:500000,homeLoan:4000000,otherLoans:300000,otherLiabilities:200000});assert.equal(r.out[0][1],10500000);assert.equal(r.out[1][1],4500000);assert.equal(r.out[2][1],6000000);});
