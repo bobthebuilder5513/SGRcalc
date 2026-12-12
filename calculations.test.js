@@ -705,5 +705,5 @@ test('IRR calculator solves the discount rate that makes NPV zero',()=>{
  assert.ok(Math.abs(r.out[0][1]-15.2382371166)<1e-7);
  assert.ok(Math.abs(r.out[1][1])<1e-8);
  assert.throws(()=>m.run({initial:1000,cf1:0,cf2:0,cf3:0,cf4:0,cf5:0}),/at least one positive/);
- assert.throws(()=>m.run({initial:1000,cf1:500,cf2:-100,cf3:500,cf4:0,cf5:0}),/non-negative/);
+ assert.throws(()=>m.run({initial:1000,cf1:500,cf2:-100,cf3:500,cf4:0,cf5:0}),/zero or positive/);
 });
