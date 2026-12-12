@@ -707,3 +707,14 @@ test('IRR calculator solves the discount rate that makes NPV zero',()=>{
  assert.throws(()=>m.run({initial:1000,cf1:0,cf2:0,cf3:0,cf4:0,cf5:0}),/at least one positive/);
  assert.throws(()=>m.run({initial:1000,cf1:500,cf2:-100,cf3:500,cf4:0,cf5:0}),/zero or positive/);
 });
+
+test('loan prepayment compares EMI reduction with tenure reduction',()=>{
+ const m=M.find(x=>x.id==='loan-prepayment-savings');
+ const r=m.run({balance:1000000,rate:9,months:120,prepay:100000});
+ assert.ok(Math.abs(r.out[0][1]-12667.577375024885)<1e-6);
+ assert.equal(r.out[2][1],102);
+ assert.ok(Math.abs(r.out[4][1]-129751.70292777638)<1e-5);
+ assert.ok(Math.abs(r.out[5][1]-11400.819637522396)<1e-6);
+ assert.ok(Math.abs(r.out[7][1]-52010.928500302485)<1e-5);
+ assert.throws(()=>m.run({balance:1000000,rate:9,months:120,prepay:1000000}),/less than/);
+});
