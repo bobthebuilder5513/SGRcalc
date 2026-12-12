@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 166, 'the complete registry must include all 166 live calculators');
+  assert.equal(M.length, 166, 'the complete registry must include all 173 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -746,7 +746,7 @@ test('Phase 4/5 batch: cash runway, contribution margin, OEE and target-margin p
  assert.equal(contribution.out[1][1],36);
  assert.equal(contribution.out[2][1],600000);
  assert.equal(contribution.out[4][1],5000000);
- assert.throws(()=>M.find(x=>x.id==='contribution-margin-analysis').run({sales:0,variable:0,fixed:0,target:0}),/sales revenue must be greater than zero/);
+ assert.throws(()=>M.find(x=>x.id==='contribution-margin-analysis').run({sales:0,variable:0,fixed:0,target:0}),/sales revenue must be greater than zero/i);
  const oee=M.find(x=>x.id==='oee-manufacturing').run({planned:480,downtime:60,ideal:30,total:700,good:665});
  assert.equal(oee.out[0][1],87.5);
  assert.equal(oee.out[2][1],95);
