@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 268, 'the complete registry must include all 268 live calculators');
+  assert.equal(M.length, 272, 'the complete registry must include all 272 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -861,4 +861,7 @@ test('Business: first-contact resolution measures cases solved without follow-up
 test('Business: employee training coverage and cost use unique employees trained',()=>{const m=M.find(x=>x.id==='employee-training-investment');const r=m.run({spend:600000,trained:150,headcount:200});assert.equal(r.out[0][1],75);assert.equal(r.out[1][1],4000);assert.equal(r.out[2][1],3000);});test('Finance: indirect cash flow bridge adds back non-cash charges and deducts NWC increase',()=>{const m=M.find(x=>x.id==='operating-cash-flow-indirect-method');const r=m.run({income:1000000,da:300000,noncash:50000,changeNwc:200000});assert.equal(r.out[0][1],1150000);});
 test('Finance: EBITDA cash conversion compares CFO with same-period EBITDA',()=>{const m=M.find(x=>x.id==='ebitda-cash-conversion');const r=m.run({cfo:1800000,ebitda:3000000});assert.equal(r.out[0][1],60);});
 test('Business: employee retention tracks the opening cohort and excludes new hires',()=>{const m=M.find(x=>x.id==='employee-cohort-retention');const r=m.run({opening:200,departures:18});assert.equal(r.out[0][1],91);assert.equal(r.out[1][1],182);});
-test('Business: workforce vacancy rate compares filled positions with approved positions',()=>{const m=M.find(x=>x.id==='workforce-vacancy-rate');const r=m.run({approved:250,filled:230});assert.equal(r.out[0][1],8);assert.equal(r.out[1][1],20);});
+test('Business: workforce vacancy rate compares filled positions with approved positions',()=>{const m=M.find(x=>x.id==='workforce-vacancy-rate');const r=m.run({approved:250,filled:230});assert.equal(r.out[0][1],8);assert.equal(r.out[1][1],20);});test('Finance: DuPont ROE decomposition reconciles margin, turnover and leverage',()=>{const m=M.find(x=>x.id==='dupont-roe-analysis');const r=m.run({income:1200000,revenue:12000000,assets:10000000,equity:6000000});assert.equal(r.out[0][1],10);assert.equal(r.out[1][1],1.2);assert.equal(r.out[2][1],10/6);assert.equal(r.out[3][1],20);assert.equal(r.out[4][1],20);});
+test('Finance: capital structure ratios compare interest debt and equity with assets',()=>{const m=M.find(x=>x.id==='debt-assets-equity-structure');const r=m.run({debt:4000000,equity:6000000,assets:12000000});assert.ok(Math.abs(r.out[0][1]-33.3333333333)<1e-8);assert.equal(r.out[1][1],50);});
+test('Business: project billable utilization compares delivery hours with available hours',()=>{const m=M.find(x=>x.id==='project-team-billable-utilization');const r=m.run({billable:1360,available:1600});assert.equal(r.out[0][1],85);assert.equal(r.out[3][1],240);});
+test('Business: average complaint resolution time uses closed complaints only',()=>{const m=M.find(x=>x.id==='average-complaint-resolution-time');const r=m.run({hours:900,resolved:150});assert.equal(r.out[0][1],6);});
