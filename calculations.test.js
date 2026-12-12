@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 178, 'the complete registry must include all 178 live calculators');
+  assert.equal(M.length, 182, 'the complete registry must include all 182 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -797,4 +797,7 @@ test('Business: purchase price variance sign and spend reconciliation',()=>{
 test('Business: sales price and volume variances reconcile to revenue change',()=>{
  const m=M.find(x=>x.id==='sales-price-volume-variance');const r=m.run({baseQty:1000,actualQty:1200,basePrice:500,actualPrice:480});
  assert.equal(r.out[2][1],-24000);assert.equal(r.out[3][1],100000);assert.equal(r.out[4][1],76000);assert.equal(r.out[5][1],0);
-});
+});test('Business: GMROI uses gross profit and average inventory at cost',()=>{const m=M.find(x=>x.id==='gross-margin-return-on-inventory');const r=m.run({sales:5000000,cogs:3500000,inventory:750000});assert.equal(r.out[0][1],1500000);assert.equal(r.out[2][1],2);});
+test('Business: sales discount calculates the volume needed to preserve contribution',()=>{const m=M.find(x=>x.id==='sales-discount-volume-uplift');const r=m.run({price:1000,cost:600,discount:10});assert.equal(r.out[3][1],4/3);assert.ok(Math.abs(r.out[4][1]-33.3333333333)<1e-8);assert.throws(()=>m.run({price:1000,cost:600,discount:40}),/no positive contribution/i);});
+test('Procurement: early-payment discount annualizes the cost of skipping terms',()=>{const m=M.find(x=>x.id==='early-payment-discount-annualized-cost');const r=m.run({amount:100000,discount:2,discountDays:10,netDays:30});assert.equal(r.out[0][1],2000);assert.equal(r.out[1][1],98000);assert.ok(Math.abs(r.out[3][1]-37.2448979592)<1e-8);assert.throws(()=>m.run({amount:1000,discount:2,discountDays:30,netDays:30}),/must be later/i);});
+test('Business: production yield and scrap quantity reconcile to input',()=>{const m=M.find(x=>x.id==='production-yield-scrap-analysis');const r=m.run({input:1000,good:920,cost:160000});assert.equal(r.out[0][1],92);assert.equal(r.out[1][1],80);assert.equal(r.out[4][1],12800);assert.throws(()=>m.run({input:1000,good:1001,cost:100}),/between zero and input/i);});
