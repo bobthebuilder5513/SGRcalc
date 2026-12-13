@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 285, 'the complete registry must include all 285 live calculators');
+  assert.equal(M.length, 288, 'the complete registry must include all 285 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -874,4 +874,6 @@ test('Business: unplanned production downtime is measured within planned hours',
 test('Finance: RD maturity uses monthly installments and monthly compounding',()=>{const m=M.find(x=>x.id==='recurring-deposit-maturity');const r=m.run({deposit:5000,rate:7,months:24});assert.ok(r.out[0][1]>127000&&r.out[0][1]<130000);assert.equal(r.out[1][1],120000);});
 test('Finance: insurance coverage gap quantifies underinsurance',()=>{const m=M.find(x=>x.id==='insurance-coverage-gap');const r=m.run({need:10000000,cover:7500000});assert.equal(r.out[0][1],2500000);assert.equal(r.out[1][1],75);});
 test('Finance: manual payroll net pay deducts only entered employee deductions',()=>{const m=M.find(x=>x.id==='payroll-manual-net-pay');const r=m.run({gross:100000,pf:1800,tax:200,tds:5000,other:1000});assert.equal(r.out[0][1],92000);assert.throws(()=>m.run({gross:100,pf:200,tax:0,tds:0,other:0}),/cannot exceed gross pay/i);});
-test('Finance: GST ITC estimate applies user-entered eligibility percentage only',()=>{const m=M.find(x=>x.id==='gst-input-tax-credit-estimate');const r=m.run({gst:180000,eligible:80});assert.equal(r.out[0][1],144000);assert.equal(r.out[1][1],36000);});
+test('Finance: GST ITC estimate applies user-entered eligibility percentage only',()=>{const m=M.find(x=>x.id==='gst-input-tax-credit-estimate');const r=m.run({gst:180000,eligible:80});assert.equal(r.out[0][1],144000);assert.equal(r.out[1][1],36000);});test('Trade finance: bank guarantee cost includes commission, fee and blocked margin opportunity cost',()=>{const m=M.find(x=>x.id==='bank-guarantee-effective-cost');const r=m.run({amount:10000000,commission:1.5,months:6,fee:5000,margin:20,opportunity:8});assert.equal(r.out[0][1],75000);assert.equal(r.out[2][1],2000000);assert.equal(r.out[3][1],80000);assert.equal(r.out[4][1],160000);});
+test('Finance: cash credit interest uses average utilization and stated day count',()=>{const m=M.find(x=>x.id==='cash-credit-interest-cost');const r=m.run({limit:20000000,util:60,rate:10.5,days:60});assert.equal(r.out[0][1],12000000);assert.ok(Math.abs(r.out[1][1]-207123.28767123287)<0.01);});
+test('Operations: production downtime cost prices lost contribution, not gross revenue',()=>{const m=M.find(x=>x.id==='production-downtime-cost');const r=m.run({rate:12,hours:5,contribution:650,restart:18000});assert.equal(r.out[0][1],60);assert.equal(r.out[1][1],39000);assert.equal(r.out[3][1],57000);});
