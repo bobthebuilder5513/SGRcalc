@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 356, 'the complete registry must include all 285 live calculators');
+  assert.equal(M.length, 360, 'the complete registry must include all 285 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -929,4 +929,7 @@ test('Sales: customer order cancellation rate measures count and value separatel
 test('Investments: bond duration estimates price impact from yield shock',()=>{const m=M.find(x=>x.id==='bond-duration-price-sensitivity');const r=m.run({price:10000000,duration:4.5,shock:50});assert.equal(r.out[0][1],-225000);assert.equal(r.out[1][1],-2.25);});
 test('Operations: shift manpower requirement rounds workers up and shows output gap',()=>{const m=M.find(x=>x.id==='production-shift-manpower-requirement');const r=m.run({target:600,productivity:3,hours:8,util:85,current:28});assert.equal(r.out[0][1],30);assert.equal(r.out[2][1],571.2);assert.equal(r.out[3][1],2);});
 test('Procurement: supplier spend budget variance includes open purchase commitments',()=>{const m=M.find(x=>x.id==='supplier-spend-budget-variance');const r=m.run({budget:10000000,actual:6000000,commit:3500000});assert.equal(r.out[0][1],9500000);assert.equal(r.out[1][1],500000);assert.equal(r.out[2][1],95);});
-test('Costing: rework cost per tonne includes incremental labor and material cost',()=>{const m=M.find(x=>x.id==='quality-rework-cost-per-tonne');const r=m.run({hours:400,rate:250,material:70000,output:5000});assert.equal(r.out[0][1],100000);assert.equal(r.out[1][1],170000);assert.equal(r.out[2][1],34);});
+test('Costing: rework cost per tonne includes incremental labor and material cost',()=>{const m=M.find(x=>x.id==='quality-rework-cost-per-tonne');const r=m.run({hours:400,rate:250,material:70000,output:5000});assert.equal(r.out[0][1],100000);assert.equal(r.out[1][1],170000);assert.equal(r.out[2][1],34);});test('Investments: PEG ratio divides P/E by growth percentage',()=>{const m=M.find(x=>x.id==='peg-ratio-equity-valuation');const r=m.run({price:150,eps:10,growth:15});assert.equal(r.out[0][1],15);assert.equal(r.out[1][1],1);});
+test('Procurement: moisture-adjusted dry-basis raw material cost deducts wet-basis moisture',()=>{const m=M.find(x=>x.id==='moisture-adjusted-raw-material-cost');const r=m.run({wet:1000,moisture:10,price:1600,charges:100});assert.equal(r.out[0][1],900);assert.equal(r.out[2][1],1700000);assert.ok(Math.abs(r.out[3][1]-1888.888888888889)<0.01);});
+test('Costing: factory overhead absorption identifies under-recovery against actual overhead',()=>{const m=M.find(x=>x.id==='factory-overhead-absorption');const r=m.run({budget:3000000,normal:50000,actualOH:3200000,output:45000});assert.equal(r.out[0][1],60);assert.equal(r.out[1][1],2700000);assert.equal(r.out[3][1],500000);});
+test('Operations: bagging line capacity converts bag speed and utilization to monthly tonnes',()=>{const m=M.find(x=>x.id==='bagging-line-capacity');const r=m.run({rate:600,weight:50,hours:8,shifts:2,days:25,util:80});assert.equal(r.out[0][1],192000);assert.equal(r.out[1][1],9600);assert.equal(r.out[2][1],192);});
