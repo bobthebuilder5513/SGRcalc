@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 302, 'the complete registry must include all 285 live calculators');
+  assert.equal(M.length, 306, 'the complete registry must include all 285 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -886,4 +886,7 @@ test('Costing: material usage variance compares actual consumption with standard
 test('Finance: project subsidy is capped and promoter contribution fills residual funding',()=>{const m=M.find(x=>x.id==='project-subsidy-funding-mix');const r=m.run({total:150000000,eligible:120000000,rate:35,cap:40000000,loan:70000000});assert.equal(r.out[0][1],40000000);assert.equal(r.out[3][1],40000000);});
 test('Operations: preventive maintenance compliance separates on-time, late and overdue work',()=>{const m=M.find(x=>x.id==='preventive-maintenance-compliance');const r=m.run({due:80,ontime:70,late:6,open:4});assert.equal(r.out[0][1],87.5);assert.equal(r.out[1][1],95);assert.equal(r.out[2][1],10);});
 test('HR: recruitment cost per hire and time to fill use completed hires',()=>{const m=M.find(x=>x.id==='recruitment-cost-per-hire');const r=m.run({cost:1200000,hires:20,days:900});assert.equal(r.out[0][1],60000);assert.equal(r.out[1][1],45);});
-test('Operations: customer order fulfillment cycle time measures delivery cohort and on-time rate',()=>{const m=M.find(x=>x.id==='customer-order-fulfillment-cycle');const r=m.run({orders:30,days:450,ontime:24});assert.equal(r.out[0][1],15);assert.equal(r.out[1][1],80);assert.equal(r.out[3][1],6);});
+test('Operations: customer order fulfillment cycle time measures delivery cohort and on-time rate',()=>{const m=M.find(x=>x.id==='customer-order-fulfillment-cycle');const r=m.run({orders:30,days:450,ontime:24});assert.equal(r.out[0][1],15);assert.equal(r.out[1][1],80);assert.equal(r.out[3][1],6);});test('Finance: Sharpe ratio uses excess return divided by annualized volatility',()=>{const m=M.find(x=>x.id==='sharpe-ratio-investment');const r=m.run({return:14,riskfree:6,sd:10});assert.equal(r.out[0][1],8);assert.equal(r.out[1][1],0.8);});
+test('Insurance: combined ratio adds claims loss ratio and underwriting expense ratio',()=>{const m=M.find(x=>x.id==='insurance-combined-ratio');const r=m.run({claims:65000000,premium:100000000,expenses:25000000});assert.equal(r.out[0][1],65);assert.equal(r.out[1][1],25);assert.equal(r.out[2][1],90);});
+test('Trade finance: FX forward parity adjusts spot by domestic and foreign rates',()=>{const m=M.find(x=>x.id==='fx-forward-rate-parity');const r=m.run({spot:83,domestic:6.5,foreign:4,days:90});assert.ok(Math.abs(r.out[0][1]-83.514)<0.01);assert.ok(r.out[0][1]>83);});
+test('Operations: electricity cost per tonne includes variable and fixed charges over good output',()=>{const m=M.find(x=>x.id==='energy-cost-per-tonne');const r=m.run({units:459750,tariff:7.2,fixed:250000,output:5000});assert.equal(r.out[0][1],3310200);assert.equal(r.out[3][1],712.04);assert.equal(r.out[2][1],91.95);});
