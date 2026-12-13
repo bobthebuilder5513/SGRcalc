@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 331, 'the complete registry must include all 285 live calculators');
+  assert.equal(M.length, 335, 'the complete registry must include all 285 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -909,4 +909,7 @@ test('Operations: changeover cost values lost bottleneck contribution plus addit
 test('Investments: portfolio rebalancing calculates target value and buy/sell amount',()=>{const m=M.find(x=>x.id==='portfolio-rebalancing-trade');const r=m.run({portfolio:20000000,holding:5000000,target:30});assert.equal(r.out[0][1],25);assert.equal(r.out[1][1],6000000);assert.equal(r.out[2][1],1000000);});
 test('Insurance: required premium solves for target underwriting margin on premium',()=>{const m=M.find(x=>x.id==='insurance-required-premium-estimate');const r=m.run({claims:65000000,expenses:20000000,reinsurance:5000000,margin:15});assert.ok(Math.abs(r.out[1][1]-105882352.94117647)<0.01);assert.equal(r.out[2][1],15);});
 test('Operations: labor utilization distinguishes productive, paid and overtime hours',()=>{const m=M.find(x=>x.id==='labor-hour-utilization');const r=m.run({paid:18000,productive:13500,overtime:1500});assert.equal(r.out[0][1],75);assert.equal(r.out[1][1],4500);assert.ok(Math.abs(r.out[2][1]-8.3333333333)<1e-8);});
-test('Inventory: warehouse storage cost per tonne divides period cost by average stock',()=>{const m=M.find(x=>x.id==='warehouse-storage-cost-per-tonne');const r=m.run({cost:600000,stock:4000});assert.equal(r.out[0][1],150);});
+test('Inventory: warehouse storage cost per tonne divides period cost by average stock',()=>{const m=M.find(x=>x.id==='warehouse-storage-cost-per-tonne');const r=m.run({cost:600000,stock:4000});assert.equal(r.out[0][1],150);});test('Trade finance: FX payable sensitivity quantifies additional INR cost from depreciation',()=>{const m=M.find(x=>x.id==='fx-payable-exposure-sensitivity');const r=m.run({amount:100000,rate:83,shock:5});assert.equal(r.out[0][1],8300000);assert.equal(r.out[3][1],415000);});
+test('Costing: packaging cost per tonne calculates bag requirement and other consumables',()=>{const m=M.find(x=>x.id==='packaging-cost-per-tonne');const r=m.run({output:5000,bagkg:50,bagcost:12,other:2});assert.equal(r.out[0][1],100000);assert.equal(r.out[3][1],1210000);assert.equal(r.out[4][1],242);});
+test('Operations: water cost per tonne includes variable and fixed treatment charges',()=>{const m=M.find(x=>x.id==='water-cost-per-tonne');const r=m.run({water:3000,tariff:35,fixed:50000,output:5000});assert.equal(r.out[0][1],0.6);assert.equal(r.out[2][1],155000);assert.equal(r.out[3][1],31);});
+test('Operations: thermal fuel cost per tonne uses delivered fuel quantity and handling',()=>{const m=M.find(x=>x.id==='thermal-fuel-cost-per-tonne');const r=m.run({fuel:400000,price:8,handling:30000,output:5000});assert.equal(r.out[0][1],80);assert.equal(r.out[2][1],3230000);assert.equal(r.out[3][1],646);});
