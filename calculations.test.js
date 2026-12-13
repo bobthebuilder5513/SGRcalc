@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 340, 'the complete registry must include all 285 live calculators');
+  assert.equal(M.length, 345, 'the complete registry must include all 285 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -916,4 +916,8 @@ test('Operations: thermal fuel cost per tonne uses delivered fuel quantity and h
 test('Insurance: premium rate per thousand normalizes premium against sum insured',()=>{const m=M.find(x=>x.id==='insurance-premium-rate-per-thousand');const r=m.run({premium:120000,sum:10000000});assert.equal(r.out[0][1],12);});
 test('Costing: manufacturing cost variance calculates per-tonne and total impact',()=>{const m=M.find(x=>x.id==='production-cost-variance-per-tonne');const r=m.run({budget:3600,actual:3750,output:5000});assert.equal(r.out[0][1],150);assert.equal(r.out[1][1],750000);});
 test('Inventory: days of cover uses usable stock and average daily dispatch',()=>{const m=M.find(x=>x.id==='inventory-days-of-cover');const r=m.run({stock:12000,daily:400});assert.equal(r.out[0][1],30);});
-test('Operations: delivery cost per order and tonne uses delivered cohort',()=>{const m=M.find(x=>x.id==='delivery-cost-per-order');const r=m.run({cost:600000,orders:120,tonnes:3000});assert.equal(r.out[0][1],5000);assert.equal(r.out[1][1],200);});
+test('Operations: delivery cost per order and tonne uses delivered cohort',()=>{const m=M.find(x=>x.id==='delivery-cost-per-order');const r=m.run({cost:600000,orders:120,tonnes:3000});assert.equal(r.out[0][1],5000);assert.equal(r.out[1][1],200);});test('Finance: expected credit loss applies PD and LGD to exposure at default',()=>{const m=M.find(x=>x.id==='expected-credit-loss-estimate');const r=m.run({ead:5000000,pd:4,lgd:45});assert.equal(r.out[0][1],90000);assert.equal(r.out[2][1],1.8);});
+test('Finance: covenant headroom calculates leverage and interest cover against limits',()=>{const m=M.find(x=>x.id==='debt-covenant-headroom');const r=m.run({debt:60000000,ebitda:20000000,ebit:15000000,interest:5000000,maxLev:3.5,minCover:2.5});assert.equal(r.out[0][1],3);assert.equal(r.out[2][1],10000000);assert.equal(r.out[3][1],3);assert.equal(r.out[4][1],2500000);});
+test('Operations: production labor productivity measures good output and cost per hour',()=>{const m=M.find(x=>x.id==='production-labor-productivity');const r=m.run({output:6000,hours:12000,cost:3600000});assert.equal(r.out[0][1],0.5);assert.equal(r.out[1][1],600);assert.equal(r.out[2][1],300);});
+test('Operations: truck turnaround measures queue share and bay throughput',()=>{const m=M.find(x=>x.id==='truck-turnaround-throughput');const r=m.run({trucks:120,turn:360,queue:120,bays:2,operating:12});assert.equal(r.out[0][1],3);assert.equal(r.out[1][1],33.33333333333333);assert.equal(r.out[2][1],5);});
+test('Operations: waste disposal cost separates waste rate and cost per good tonne',()=>{const m=M.find(x=>x.id==='waste-disposal-cost-per-tonne');const r=m.run({waste:125,cost:250000,output:5000});assert.equal(r.out[0][1],2.5);assert.equal(r.out[1][1],50);assert.equal(r.out[2][1],2000);});
