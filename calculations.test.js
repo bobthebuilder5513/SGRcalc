@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 351, 'the complete registry must include all 285 live calculators');
+  assert.equal(M.length, 356, 'the complete registry must include all 285 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -925,4 +925,8 @@ test('Finance: cash buffer calculator identifies period-end funding gap',()=>{co
 test('HR: employee absence cost includes base compensation and incremental replacement cost',()=>{const m=M.find(x=>x.id==='employee-absence-cost');const r=m.run({hours:400,rate:250,replacement:20000,employees:50});assert.equal(r.out[2][1],120000);assert.equal(r.out[3][1],2400);});
 test('Operations: maintenance backlog aging reconciles buckets and critical work orders',()=>{const m=M.find(x=>x.id==='maintenance-backlog-aging');const r=m.run({open:100,overdue:30,age07:10,age830:12,age30:8,ageDays:600,critical:5});assert.equal(r.out[0][1],30);assert.equal(r.out[1][1],20);assert.equal(r.out[2][1],8);});
 test('Procurement: supplier delivery performance calculates on-time and average late delay',()=>{const m=M.find(x=>x.id==='supplier-delivery-performance');const r=m.run({shipments:100,ontime:85,late:15,delay:90});assert.equal(r.out[0][1],85);assert.equal(r.out[1][1],15);assert.equal(r.out[2][1],6);});
-test('Sales: customer order cancellation rate measures count and value separately',()=>{const m=M.find(x=>x.id==='customer-order-cancellation-rate');const r=m.run({orders:200,cancelled:12,value:10000000,cancelValue:600000});assert.equal(r.out[0][1],6);assert.equal(r.out[1][1],6);});
+test('Sales: customer order cancellation rate measures count and value separately',()=>{const m=M.find(x=>x.id==='customer-order-cancellation-rate');const r=m.run({orders:200,cancelled:12,value:10000000,cancelValue:600000});assert.equal(r.out[0][1],6);assert.equal(r.out[1][1],6);});test('Finance: FX hedge coverage compares hedged forward cost with unhedged spot settlement',()=>{const m=M.find(x=>x.id==='fx-payable-hedge-coverage');const r=m.run({exposure:100000,hedged:60000,spot:85,forward:84.5});assert.equal(r.out[0][1],60);assert.equal(r.out[5][1],30000);});
+test('Investments: bond duration estimates price impact from yield shock',()=>{const m=M.find(x=>x.id==='bond-duration-price-sensitivity');const r=m.run({price:10000000,duration:4.5,shock:50});assert.equal(r.out[0][1],-225000);assert.equal(r.out[1][1],-2.25);});
+test('Operations: shift manpower requirement rounds workers up and shows output gap',()=>{const m=M.find(x=>x.id==='production-shift-manpower-requirement');const r=m.run({target:600,productivity:3,hours:8,util:85,current:28});assert.equal(r.out[0][1],30);assert.equal(r.out[2][1],571.2);assert.equal(r.out[3][1],2);});
+test('Procurement: supplier spend budget variance includes open purchase commitments',()=>{const m=M.find(x=>x.id==='supplier-spend-budget-variance');const r=m.run({budget:10000000,actual:6000000,commit:3500000});assert.equal(r.out[0][1],9500000);assert.equal(r.out[1][1],500000);assert.equal(r.out[2][1],95);});
+test('Costing: rework cost per tonne includes incremental labor and material cost',()=>{const m=M.find(x=>x.id==='quality-rework-cost-per-tonne');const r=m.run({hours:400,rate:250,material:70000,output:5000});assert.equal(r.out[0][1],100000);assert.equal(r.out[1][1],170000);assert.equal(r.out[2][1],34);});
