@@ -31,6 +31,12 @@ function percentage(q){
  const s=q.toLowerCase().replace(/,/g,'');
  let m=s.match(/(-?\d+(?:\.\d+)?)\s*(?:out of|\/|from)\s*(-?\d+(?:\.\d+)?)/);
  if(m){const part=+m[1],total=+m[2];if(total===0)return {kind:'clarify',reply:'The total cannot be zero. Please provide a non-zero total.'};return {kind:'answer',reply:part+' out of '+total+' = '+fmt(part/total*100)+'%\n\nFormula: (part ÷ total) × 100',calculation:{part,total,percentage:part/total*100}};}
+ m=s.match(/(-?\d+(?:\.\d+)?)\s+is\s+(?:what\s+)?percent(?:age)?\s+of\s+(-?\d+(?:\.\d+)?)/);
+ if(m){const part=+m[1],total=+m[2];if(total===0)return null;return {kind:'answer',reply:part+' is '+fmt(part/total*100)+'% of '+total+'.\n\nFormula: (part ÷ total) × 100',calculation:{part,total,percentage:part/total*100}};}
+ m=s.match(/(-?\d+(?:\.\d+)?)\s*%\s*of\s*(-?\d+(?:\.\d+)?)/);
+ if(m){const percent=+m[1],base=+m[2],result=percent/100*base;return {kind:'answer',reply:fmt(percent)+'% of '+base+' = '+fmt(result),calculation:{percentage:percent,base,result}};}
+ m=s.match(/(-?\d+(?:\.\d+)?)\s*(?:is|equals?)\s*(-?\d+(?:\.\d+)?)\s*%\s*of\s+what/);
+ if(m){const part=+m[1],percent=+m[2];if(percent===0)return null;const total=part/(percent/100);return {kind:'answer',reply:part+' is '+fmt(percent)+'% of '+fmt(total)+'.\n\nFormula: part ÷ (percentage ÷ 100)',calculation:{part,percentage:percent,total}};}
  m=s.match(/(-?\d+(?:\.\d+)?)\s*(?:total|maximum|overall)[^\d]{0,30}(-?\d+(?:\.\d+)?)/);
  if(m){const total=+m[1],part=+m[2];if(total===0)return null;return {kind:'answer',reply:part+' out of '+total+' = '+fmt(part/total*100)+'%\n\nFormula: (part ÷ total) × 100',calculation:{part,total,percentage:part/total*100}};}
  m=s.match(/(-?\d+(?:\.\d+)?)\s*(?:gain|achieved|obtained|scored)[^\d]{0,30}(-?\d+(?:\.\d+)?)/);
