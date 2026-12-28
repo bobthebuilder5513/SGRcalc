@@ -54,7 +54,10 @@ const fs = require('node:fs');
     await page.waitForSelector('#mx-dd:not([hidden])');
     if (!(await page.locator('#mx-dd').innerText()).includes('No BMI calculator is registered yet')) throw new Error('Unsupported BMI query did not show safe alternatives.');
     await page.locator('#mx-q').fill('how much cement for my slab');
-    await page.waitForSelector('#mx-dd [data-index]');
+    await page.waitForFunction(() => {
+      const panel=document.querySelector('#mx-dd');
+      return panel && !panel.hidden && panel.innerText.includes('Rectangular concrete volume and wastage');
+    }, null, {timeout:10000});
     if (!(await page.locator('#mx-dd').innerText()).includes('Rectangular concrete volume and wastage')) throw new Error('Slab query did not suggest the concrete volume calculator.');
     await page.locator('#mx-q').fill('');
     await page.locator('#mx-q').fill('1 metre to feet');
