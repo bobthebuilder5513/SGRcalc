@@ -45,8 +45,8 @@ test('discovers a calculator and extracts known inputs', () => {
     id: 'motor-torque', name: 'Motor shaft torque', cat: 'Motors',
     f: 'T = 9549.3 × P / N',
     kw: [/torque/, /motor/, /\bkw\b/],
-    in: [{ k: 'P', l: 'Power', u: 'kW', d: null, nl: '(\\d+(?:\\.\\d+)?)\s*(?:kw|kilowatt)' },
-         { k: 'N', l: 'Speed', u: 'rpm', d: null, nl: '(\\d+(?:\\.\\d+)?)\s*rpm' }]
+    in: [{ k: 'P', l: 'Power', u: 'kW', d: null, nl: '(\\d+(?:\\.\\d+)?)\\s*(?:kw|kilowatt)' },
+         { k: 'N', l: 'Speed', u: 'rpm', d: null, nl: '(\\d+(?:\\.\\d+)?)\\s*rpm' }]
   }];
   const result = core.understand('motor torque for 75 kW at 1450 rpm', catalog, ev);
   assert.equal(result.kind, 'calculator');
