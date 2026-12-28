@@ -205,3 +205,8 @@ Release-gate workflow passed: JavaScript syntax; **265/265 calculation tests**; 
 - Verified browser workflows, responsive layouts and GitHub Pages deployment through the release workflow.
 
 Phase 2 is complete. This release does not claim that the 2,000 planned entries are implemented or professionally verified.
+
+
+### 0.25.0 verification result
+
+GitHub Actions run `52307933326` passed **688/688 tests**, JavaScript syntax, strict catalogue validation, Chromium browser smoke, responsive screenshot capture, GitHub Pages deployment and live-site verification. Published site: `https://bobthebuilder5513.github.io/SGRcalc/`.
