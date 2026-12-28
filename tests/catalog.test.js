@@ -25,12 +25,25 @@ test('the calculator roadmap contains exactly 2,000 unique planned entries',()=>
 test('every planned calculator belongs to a valid parent and child category',()=>{
  for(const c of backlog.calculators){const parent=categories.find(x=>x.id===c.categoryId);assert.ok(parent,'missing parent '+c.id);assert.ok(parent.subcategories.includes(c.subcategory),'missing child '+c.id)}
 });
-test('every one of the 133 subcategories has at least 15 planned calculator entries',()=>{
+test('the 16-parent taxonomy contains exactly 133 subcategories',()=>{
+ assert.equal(categories.reduce((n,c)=>n+c.subcategories.length,0),133);
+ assert.equal(backlog.coverage.mainCategories,16);
+ assert.equal(backlog.coverage.subcategories,133);
+});
+test('all 133 subcategories have exactly 15 or 16 planned entries',()=>{
  const coverage=new Map();
- for(const c of backlog.calculators){const key=c.categoryId+'::'+c.subcategory;coverage.set(key,(coverage.get(key)||0)+1)}
- const subCount=categories.reduce((n,c)=>n+c.subcategories.length,0);
- assert.equal(coverage.size,subCount);
- for(const n of coverage.values())assert.ok(n>=15);
+ const categoryCoverage=new Map();
+ for(const c of backlog.calculators){
+  const key=c.categoryId+'::'+c.subcategory;
+  coverage.set(key,(coverage.get(key)||0)+1);
+  categoryCoverage.set(c.categoryId,(categoryCoverage.get(c.categoryId)||0)+1);
+ }
+ assert.equal(coverage.size,133);
+ assert.equal(Math.min(...coverage.values()),15);
+ assert.equal(Math.max(...coverage.values()),16);
+ assert.equal(backlog.coverage.minEntriesPerSubcategory,15);
+ assert.equal(backlog.coverage.maxEntriesPerSubcategory,16);
+ assert.deepEqual(backlog.coverage.byCategory,Object.fromEntries([...categoryCoverage.entries()].sort(([a],[b])=>a.localeCompare(b))));
 });
 test('registry entries use parent category and subcategory fields',()=>{
  assert.ok(schema.required.includes('categoryId'));
