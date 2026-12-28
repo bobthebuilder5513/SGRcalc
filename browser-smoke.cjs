@@ -21,6 +21,30 @@ const { chromium } = require('playwright');
       if (!navText.includes(item)) throw new Error('Navigation item is hidden: ' + item);
     }
 
+    // SGRcalc 2.0 command bar: Indian number parsing and deterministic EMI launch.
+    await page.locator('#mx-q').fill('EMI for ₹5 lakh at 9% for 3 years');
+    await page.waitForSelector('#mx-dd [data-index]');
+    if (!(await page.locator('#mx-dd').innerText()).includes('Loan EMI')) throw new Error('Natural-language EMI match was not suggested.');
+    await page.locator('#mx-q').press('Enter');
+    await page.waitForFunction(() => location.hash === '#/tool/emi');
+    await page.waitForSelector('#f_P');
+    const emiInputs = await page.evaluate(() => ({P:document.querySelector('#f_P')?.value,a:document.querySelector('#f_a')?.value,n:document.querySelector('#f_n')?.value}));
+    if (Number(emiInputs.P)!==500000 || Number(emiInputs.a)!==9 || Number(emiInputs.n)!==36) throw new Error('Command bar failed to extract EMI inputs: '+JSON.stringify(emiInputs));
+    if (!(await page.locator('#rr').innerText()).includes('Monthly EMI')) throw new Error('EMI did not calculate immediately from complete command inputs.');
+
+    await page.locator('#mx-q').fill('electrcity bill');
+    await page.waitForSelector('#mx-dd:not([hidden])');
+    const electricitySuggestions=(await page.locator('#mx-dd').innerText()).toLowerCase();
+    if (electricitySuggestions.includes('advertising ctr')) throw new Error('Electricity typo incorrectly matched Advertising CTR.');
+    if (!electricitySuggestions.includes('electricity')) throw new Error('Electricity query did not show a relevant fallback.');
+    await page.locator('#mx-q').fill('BMI');
+    await page.waitForSelector('#mx-dd:not([hidden])');
+    if (!(await page.locator('#mx-dd').innerText()).includes('No BMI calculator is registered yet')) throw new Error('Unsupported BMI query did not show safe alternatives.');
+    await page.locator('#mx-q').fill('how much cement for my slab');
+    await page.waitForSelector('#mx-dd [data-index]');
+    if (!(await page.locator('#mx-dd').innerText()).includes('Rectangular concrete volume and wastage')) throw new Error('Slab query did not suggest the concrete volume calculator.');
+    await page.locator('#mx-q').fill('');
+
     await page.locator('[data-go-basic]').click();
     await page.waitForSelector('#ex');
     if (!(await page.evaluate(() => location.hash)).includes('/calc')) throw new Error('Basic Calculator shortcut did not open the calculator.');
