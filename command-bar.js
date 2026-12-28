@@ -13,7 +13,7 @@ if(id==='emi'&&/\b(loan|emi|hafta|installment|kist)\b/.test(q))best=Math.max(bes
 if(id==='torque'&&/\btorque\b/.test(q))best=Math.max(best,.97);
 if(id==='gear'&&/\b(gear|gearbox|reduction|reducer)\b/.test(q))best=Math.max(best,.98);
 if(id==='gst'&&/\b(gst|cgst|sgst|igst|tax)\b/.test(q))best=Math.max(best,.9);
-if(id==='concrete-volume'&&/\b(slab|cement|concrete|rcc)\b/.test(q))best=Math.max(best,.82);
+if(id==='concrete-volume'&&/\b(slab|pad)\b/.test(q)&&/\b(cement|concrete|volume|quantity|how much)\b/.test(q))best=Math.max(best,.995);else if(id==='concrete-volume'&&/\b(cement|concrete|rcc)\b/.test(q))best=Math.max(best,.84);
 if(id==='electricity'&&/\b(electricity|electric|bijli|kwh)\b/.test(q))best=Math.max(best,.9);
 return Math.min(1,best);}
 function rank(modules,query,limit=3){return(modules||[]).map(module=>({module,score:score(module,query)})).filter(x=>x.score>.12).sort((a,b)=>b.score-a.score||String(a.module.name).localeCompare(String(b.module.name))).slice(0,limit);}
