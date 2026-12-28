@@ -43,8 +43,41 @@ function find(q){
  (window.M||[]).forEach(m=>{const hay=norm([m.name,m.cat,m.f,m.kw?.map(k=>k.source||'').join(' ')].join(' '));let n=0;words.forEach(w=>{if(hay.includes(w))n+=w.length>5?3:2});if(norm(m.name)===norm(q))n+=12;if(n>score){score=n;best=m}});
  return score>=2?best:null;
 }
+function quickConvert(q){
+ const s=String(q||'').toLowerCase().replace(/,/g,'').replace(/²/g,'2').replace(/³/g,'3');
+ const number='(-?\\\\d+(?:\\\\.\\\\d+)?)';
+ const units={
+  kw:{d:'power',f:1,u:'kW'},kilowatt:{d:'power',f:1,u:'kW'},kilowatts:{d:'power',f:1,u:'kW'},
+  hp:{d:'power',f:0.7456998716,u:'hp'},'horsepower':{d:'power',f:0.7456998716,u:'hp'},
+  w:{d:'power',f:.001,u:'W'},watt:{d:'power',f:.001,u:'W'},watts:{d:'power',f:.001,u:'W'},
+  mw:{d:'power',f:1000,u:'MW'},
+  mm:{d:'length',f:.001,u:'mm'},cm:{d:'length',f:.01,u:'cm'},m:{d:'length',f:1,u:'m'},metre:{d:'length',f:1,u:'m'},meter:{d:'length',f:1,u:'m'},ft:{d:'length',f:.3048,u:'ft'},feet:{d:'length',f:.3048,u:'ft'},inch:{d:'length',f:.0254,u:'in'},inches:{d:'length',f:.0254,u:'in'},in:{d:'length',f:.0254,u:'in'},
+  kg:{d:'mass',f:1,u:'kg'},g:{d:'mass',f:.001,u:'g'},tonne:{d:'mass',f:1000,u:'tonne'},mt:{d:'mass',f:1000,u:'MT'},lb:{d:'mass',f:.45359237,u:'lb'},
+  bar:{d:'pressure',f:100000,u:'bar'},kpa:{d:'pressure',f:1000,u:'kPa'},mpa:{d:'pressure',f:1000000,u:'MPa'},psi:{d:'pressure',f:6894.757293,u:'psi'},
+  l:{d:'volume',f:.001,u:'L'},litre:{d:'volume',f:.001,u:'L'},liter:{d:'volume',f:.001,u:'L'},ml:{d:'volume',f:.000001,u:'mL'},'m3':{d:'volume',f:1,u:'m³'},'ft3':{d:'volume',f:.0283168466,u:'ft³'},
+  sqm:{d:'area',f:1,u:'m²'},'m2':{d:'area',f:1,u:'m²'},'sqft':{d:'area',f:.09290304,u:'ft²'},'ft2':{d:'area',f:.09290304,u:'ft²'}
+ };
+ const aliases={'kilowatt':'kw','kilowatts':'kw','horsepower':'hp','watts':'w','metre':'m','meter':'m','feet':'ft','inches':'in','litre':'l','liter':'l','mt':'tonne','sqm':'m2','sqft':'ft2'};
+ const re=new RegExp(number+'\\\\s*(kilowatts?|horsepower|kw|mw|watts?|w|hp|mm|cm|metres?|meters?|ft|feet|inches?|in|kg|lb|tonne|mt|kpa|mpa|bar|psi|litres?|liters?|ml|m3|ft3|sqm|sqft|m2|ft2)\\\\b');
+ const match=s.match(re);if(!match)return null;
+ const sourceKey=aliases[match[2]]||match[2],src=units[sourceKey];if(!src)return null;
+ let target=null;
+ const targetMatch=s.match(/\\\\b(?:to|in|into|how much|what is|equals?|=)\\\\s*(hp|horsepower|kw|kilowatts?|mw|w|watts?|mm|cm|m|metres?|meters?|ft|feet|inches?|in|kg|lb|tonne|mt|kpa|mpa|bar|psi|litres?|liters?|ml|m3|ft3|sqm|sqft|m2|ft2)\\\\b/);
+ if(targetMatch)target=aliases[targetMatch[1]]||targetMatch[1];
+ if(!target){
+  if(src.d==='power'&&/\\\\b(hp|horsepower)\\\\b/.test(s))target='hp';
+  else if(src.d==='power'&&/\\\\bkw\\\\b/.test(s)&&sourceKey!=='kw')target='kw';
+  else return null;
+ }
+ const dst=units[target];if(!dst||dst.d!==src.d)return null;
+ const value=Number(match[1]),out=value*src.f/dst.f;
+ if(!Number.isFinite(out))return null;
+ const precision=Math.abs(out)>=100?2:Math.abs(out)>=1?4:6;
+ return value.toLocaleString('en-IN')+' '+src.u+' = '+out.toLocaleString('en-IN',{maximumFractionDigits:precision})+' '+dst.u+'\\\\n\\\\nConversion performed using the standard unit relationship. This is a unit conversion, not a motor performance or efficiency estimate.';
+}
 async function ask(q){
  add(q,'user');
+ const converted=quickConvert(q);if(converted){add(converted);return}
  if(window.SGR_AI_ENDPOINT){
   try{state.textContent='Connected AI service';const res=await fetch(window.SGR_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,context:{product:'SGRcalc',calculatorCount:(window.M||[]).length,calculators:(window.M||[]).map(m=>({id:m.id,name:m.name,category:m.cat,formula:m.f,inputs:m.in}))}})});if(!res.ok)throw Error('AI service returned '+res.status);const data=await res.json();if(data.reply){add(String(data.reply));return}}catch(e){state.textContent='AI service unavailable · local smart mode';add('The connected AI service could not be reached. I will use the local calculator finder instead.')}
  }
