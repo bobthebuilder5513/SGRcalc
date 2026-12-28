@@ -62,6 +62,9 @@ const fs = require('node:fs');
     await page.waitForFunction(() => (document.querySelector('#mx-msg')?.innerText||'').includes('3.280839'));
     if (!(await page.locator('#mx-msg').innerText()).includes('3.280839')) throw new Error('Command bar unit conversion failed.');
     await page.locator('#mx-q').fill('');
+    // Command-bar checks navigate away from Home; return before testing Home shortcuts.
+    await page.locator('#mx-nav a[data-k="home"]').click();
+    await page.waitForSelector('[data-go-basic]');
 
     await page.locator('[data-go-basic]').click();
     await page.waitForSelector('#ex');
