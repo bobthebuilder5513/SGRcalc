@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 384, 'the complete registry must include all 384 live calculators');
+  assert.equal(M.length, 392, 'the complete registry must include all 392 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -132,6 +132,22 @@ test('Mathematics batch rejects invalid logarithm, root and binomial domains', (
   assert.throws(() => root.run({ mode: 'root', x: -16, p: 2 }), /not a real result/);
   const binomial = M.find((module) => module.id === 'binomial-probability');
   assert.throws(() => binomial.run({ n: 5, k: 6, p: 50 }), /from 0 to n/);
+});
+
+test('Mathematics batch 2 rejects singular systems and invalid triangle geometry', () => {
+  const simultaneous = M.find((module) => module.id === 'simultaneous-linear-two');
+  assert.throws(() => simultaneous.run({ a1: 1, b1: 2, c1: 3, a2: 2, b2: 4, c2: 6 }), /No unique solution/);
+  const triangle = M.find((module) => module.id === 'triangle-sas');
+  assert.throws(() => triangle.run({ a: 5, b: 7, C: 180 }), /strictly between 0° and 180°/);
+  const matrix = M.find((module) => module.id === 'matrix-determinant-inverse');
+  assert.throws(() => matrix.run({ a: 1, b: 2, c: 2, d: 4 }), /singular/);
+});
+
+test('Mathematics batch 2 checks sequence and normal-distribution input order', () => {
+  const sequence = M.find((module) => module.id === 'geometric-sequence');
+  assert.throws(() => sequence.run({ a: 2, r: 3, n: 0 }), /1 to 500/);
+  const normal = M.find((module) => module.id === 'standard-normal-probability');
+  assert.throws(() => normal.run({ z1: 2, z2: -1 }), /must not exceed/);
 });
 
 test('hollow shaft rejects an impossible inside diameter', () => {
