@@ -986,6 +986,13 @@ test('command bar: unsupported BMI query does not produce a confident redirect',
   assert.ok(!best || best.score < .48);
 });
 
+test('command bar: direct unit conversion uses the deterministic unit registry', () => {
+  const converted = commandCore.parseConversion('1 metre to feet', units);
+  assert.ok(converted);
+  assert.ok(Math.abs(converted.result - 3.280839895) < 1e-8);
+  assert.equal(commandCore.parseConversion('1 metre to kilograms', units), null);
+});
+
 test('command bar: arithmetic parser handles direct arithmetic and rejects prose', () => {
   assert.equal(commandCore.parseArithmetic('1250 * 4 + 18% * 5000'), 5900);
   assert.equal(commandCore.parseArithmetic('how much cement for slab'), null);
