@@ -91,7 +91,7 @@ test('EMI input rejects fractional-month tenure', () => {
 test('calculation registry has unique IDs and reference cases', () => {
   const ids = M.map((module) => module.id);
   assert.equal(new Set(ids).size, ids.length, 'module IDs must be unique');
-  assert.equal(M.length, 374, 'the complete registry must include all 374 live calculators');
+  assert.equal(M.length, 384, 'the complete registry must include all 384 live calculators');
   for (const module of M) {
     assert.ok(module.name && module.cat && module.f, `${module.id} needs name, category and formula`);
     assert.ok(Array.isArray(module.tests) && module.tests.length > 0, `${module.id} needs a reference test`);
@@ -111,6 +111,27 @@ test('all registered calculation reference cases return finite numeric outputs',
       assert.ok(Array.isArray(result.steps) && result.steps.length, `${module.id} must expose calculation steps`);
     }
   }
+});
+
+test('Mathematics batch rejects invalid fraction, proportion and equation domains', () => {
+  const fraction = M.find((module) => module.id === 'fraction-arithmetic');
+  assert.throws(() => fraction.run({ a: 1, b: 0, op: 'add', c: 1, d: 2 }), /denominators must be positive/);
+  assert.throws(() => fraction.run({ a: 1, b: 2, op: 'divide', c: 0, d: 3 }), /zero fraction/);
+  const direct = M.find((module) => module.id === 'direct-proportion');
+  assert.throws(() => direct.run({ x1: 0, y1: 4, x2: 8 }), /must not be zero/);
+  const inverse = M.find((module) => module.id === 'inverse-proportion');
+  assert.throws(() => inverse.run({ x1: 4, y1: 0, x2: 8 }), /must be non-zero/);
+  const linear = M.find((module) => module.id === 'linear-equation-one-variable');
+  assert.throws(() => linear.run({ a: 0, b: 5, c: 5 }), /no unique value/);
+});
+
+test('Mathematics batch rejects invalid logarithm, root and binomial domains', () => {
+  const log = M.find((module) => module.id === 'logarithm-base');
+  assert.throws(() => log.run({ x: 10, b: 1 }), /cannot equal 1/);
+  const root = M.find((module) => module.id === 'power-and-root');
+  assert.throws(() => root.run({ mode: 'root', x: -16, p: 2 }), /not a real result/);
+  const binomial = M.find((module) => module.id === 'binomial-probability');
+  assert.throws(() => binomial.run({ n: 5, k: 6, p: 50 }), /from 0 to n/);
 });
 
 test('hollow shaft rejects an impossible inside diameter', () => {
