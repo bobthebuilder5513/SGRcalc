@@ -799,6 +799,56 @@ addM('binomial-probability','Statistics & Probability','Binomial probability for
  v=>{if(!Number.isInteger(v.n)||v.n<0||v.n>170)throw Error('Number of trials must be a whole number from 0 to 170');if(!Number.isInteger(v.k)||v.k<0||v.k>v.n)throw Error('Success count k must be a whole number from 0 to n');if(v.p<0||v.p>100)throw Error('Success probability must be between 0% and 100%');const p=v.p/100,choose=(n,k)=>fact(n)/(fact(k)*fact(n-k)),pmf=j=>choose(v.n,j)*Math.pow(p,j)*Math.pow(1-p,v.n-j);let cumulative=0;for(let j=0;j<=v.k;j++)cumulative+=pmf(j);const exact=pmf(v.k),atLeast=1-(cumulative-exact);return{out:[['P(exactly k successes)',exact*100,'%',10],['P(at most k successes)',cumulative*100,'%',10],['P(at least k successes)',atLeast*100,'%',10]],steps:['P(X=k) = '+v.n+'C'+v.k+' × '+fmt(p,8)+'^'+v.k+' × '+fmt(1-p,8)+'^'+(v.n-v.k),'P(X=k) = '+fmt(exact*100,10)+'%','P(X≤k) = sum from j=0 to '+v.k+' of P(X=j) = '+fmt(cumulative*100,10)+'%']};},
  [{n:5,k:2,p:50},0,31.25,1e-10],['binomial probability','exactly k successes','at most k successes','binomial distribution']);
 
+
+addM('geometric-sequence','Algebra','Geometric sequence term and finite sum','aₙ = a₁rⁿ⁻¹; Sₙ = a₁(1−rⁿ)/(1−r)',[
+ N('a','First term (a₁)','',null,{neg:1}),N('r','Common ratio (r)','',null,{neg:1}),N('n','Number of terms','terms',null,{integer:1,max:500})
+],['The sequence has a constant multiplicative ratio.','Number of terms must be a whole number from 1 to 500.','The sum formula uses Sₙ = n·a₁ when r = 1. Very large powers may exceed finite numeric range.'],
+ v=>{if(!Number.isInteger(v.n)||v.n<1||v.n>500)throw Error('Number of terms must be a whole number from 1 to 500');const power=Math.pow(v.r,v.n-1),last=v.a*power,sum=v.r===1?v.a*v.n:v.a*(1-Math.pow(v.r,v.n))/(1-v.r);if(!Number.isFinite(last)||!Number.isFinite(sum))throw Error('Sequence result is outside the finite numeric range');return{out:[['Nth term',last,'',8],['Sum of first n terms',sum,'',8],['Common ratio',v.r,'',8]],steps:['aₙ = '+v.a+' × '+v.r+'^('+v.n+'−1) = '+fmt(last,8),'Sₙ = '+(v.r===1?'n × a₁':('a₁(1−rⁿ)/(1−r)'))+' = '+fmt(sum,8)]};},
+ [{a:3,r:2,n:5},1,93,1e-10],['geometric sequence','geometric progression','common ratio','sum geometric series']);
+
+addM('simultaneous-linear-two','Algebra','Simultaneous linear equations — two unknowns','a₁x+b₁y=c₁; a₂x+b₂y=c₂',[
+ N('a1','Equation 1 — coefficient of x','',null,{neg:1}),N('b1','Equation 1 — coefficient of y','',null,{neg:1}),N('c1','Equation 1 — right side','',null,{neg:1}),
+ N('a2','Equation 2 — coefficient of x','',null,{neg:1}),N('b2','Equation 2 — coefficient of y','',null,{neg:1}),N('c2','Equation 2 — right side','',null,{neg:1})
+],['Solves a pair of simultaneous real linear equations using Cramer’s rule.','A unique solution exists only when the coefficient determinant is non-zero.','Near-singular systems are rejected using a scale-aware floating-point tolerance.'],
+ v=>{const det=v.a1*v.b2-v.a2*v.b1,scale=Math.max(1,Math.abs(v.a1*v.b2),Math.abs(v.a2*v.b1));if(Math.abs(det)<=1e-12*scale)throw Error('No unique solution: coefficient determinant is zero or numerically too close to zero');const dx=v.c1*v.b2-v.c2*v.b1,dy=v.a1*v.c2-v.a2*v.c1,x=dx/det,y=dy/det;return{out:[['Solution x',x,'',10],['Solution y',y,'',10],['Coefficient determinant',det,'',10],['Equation 1 check',v.a1*x+v.b1*y,'',8],['Equation 2 check',v.a2*x+v.b2*y,'',8]],steps:['D = a₁b₂ − a₂b₁ = '+fmt(det,10),'x = (c₁b₂ − c₂b₁) ÷ D = '+fmt(x,10),'y = (a₁c₂ − a₂c₁) ÷ D = '+fmt(y,10)]};},
+ [{a1:2,b1:1,c1:5,a2:1,b2:-1,c2:1},0,2,1e-10],['simultaneous equations','two variable linear equations','solve x and y','cramers rule']);
+
+addM('rectangle-mensuration','Geometry & Mensuration','Rectangle area, perimeter and diagonal','A = L×W; P = 2(L+W); d = √(L²+W²)',[
+ N('L','Length','mm'),N('W','Width','mm')
+],['Length and width must be positive and use the same unit.','Area is in square units; perimeter and diagonal use the input length unit.'],
+ v=>{const area=v.L*v.W,per=2*(v.L+v.W),diag=Math.hypot(v.L,v.W);return{out:[['Area',area,'square length unit',6],['Perimeter',per,'same length unit',6],['Diagonal',diag,'same length unit',6],['Length-to-width ratio',v.L/v.W,': 1',6]],steps:['Area = '+v.L+' × '+v.W+' = '+fmt(area,6),'Perimeter = 2 × ('+v.L+' + '+v.W+') = '+fmt(per,6),'Diagonal = √('+v.L+'² + '+v.W+'²) = '+fmt(diag,6)]};},
+ [{L:8,W:6},0,48,1e-10],['rectangle area','rectangle perimeter','rectangle diagonal','mensuration rectangle']);
+
+addM('cylinder-mensuration','Geometry & Mensuration','Cylinder volume and surface area','V = πr²h; CSA = 2πrh; TSA = 2πr(h+r)',[
+ N('r','Cylinder radius','mm'),N('h','Cylinder height','mm')
+],['Assumes a right circular cylinder with flat circular ends.','Radius and height must use the same length unit.','Volume is in cubic units and surface areas are in square units.'],
+ v=>{const base=Math.PI*v.r*v.r,vol=base*v.h,csa=2*Math.PI*v.r*v.h,tsa=csa+2*base;return{out:[['Volume',vol,'cubic length unit',6],['Curved surface area',csa,'square length unit',6],['Total surface area',tsa,'square length unit',6],['Base area',base,'square length unit',6]],steps:['Base area = π × '+v.r+'² = '+fmt(base,6),'Volume = base area × height = '+fmt(base,6)+' × '+v.h+' = '+fmt(vol,6),'CSA = 2πrh = '+fmt(csa,6),'TSA = CSA + 2 × base area = '+fmt(tsa,6)]};},
+ [{r:2,h:5},0,20*Math.PI,1e-10],['cylinder volume','cylinder surface area','curved surface area','mensuration cylinder']);
+
+addM('sphere-mensuration','Geometry & Mensuration','Sphere volume and surface area','V = 4πr³/3; A = 4πr²',[
+ N('r','Sphere radius','mm')
+],['Assumes a perfect sphere.','Radius must be positive.','Volume is in cubic units and surface area is in square units.'],
+ v=>{const area=4*Math.PI*v.r*v.r,vol=4*Math.PI*v.r*v.r*v.r/3;return{out:[['Volume',vol,'cubic length unit',8],['Surface area',area,'square length unit',8],['Diameter',2*v.r,'same length unit',6]],steps:['Volume = 4π × '+v.r+'³ ÷ 3 = '+fmt(vol,8),'Surface area = 4π × '+v.r+'² = '+fmt(area,8),'Diameter = 2 × '+v.r+' = '+fmt(2*v.r,6)]};},
+ [{r:3},0,36*Math.PI,1e-10],['sphere volume','sphere surface area','mensuration sphere']);
+
+addM('triangle-sas','Trigonometry','Triangle solver — two sides and included angle','c² = a²+b²−2ab cos(C); Area = ½ab sin(C)',[
+ N('a','Side a','mm'),N('b','Side b','mm'),N('C','Included angle C','degrees',null,{z:1})
+],['Uses the side-angle-side (SAS) case of the cosine rule.','The included angle must be strictly between 0° and 180°.','All sides use the same length unit; area uses its square.'],
+ v=>{if(v.C<=0||v.C>=180)throw Error('Included angle must be strictly between 0° and 180°');const rad=v.C*Math.PI/180,c=Math.sqrt(v.a*v.a+v.b*v.b-2*v.a*v.b*Math.cos(rad)),area=.5*v.a*v.b*Math.sin(rad),cosA=(v.b*v.b+c*c-v.a*v.a)/(2*v.b*c),cosB=(v.a*v.a+c*c-v.b*v.b)/(2*v.a*c),A=Math.acos(Math.max(-1,Math.min(1,cosA)))*180/Math.PI,B=180-v.C-A;return{out:[['Third side c',c,'same length unit',8],['Triangle area',area,'square length unit',8],['Angle A',A,'degrees',6],['Angle B',B,'degrees',6],['Perimeter',v.a+v.b+c,'same length unit',6]],steps:['c = √(a²+b²−2ab cos C) = '+fmt(c,8),'Area = ½ × '+v.a+' × '+v.b+' × sin('+v.C+'°) = '+fmt(area,8),'A = '+fmt(A,6)+'°; B = 180° − C − A = '+fmt(B,6)+'°']};},
+ [{a:5,b:7,C:60},0,Math.sqrt(39),1e-10],['cosine rule triangle','sas triangle','triangle two sides angle','solve triangle']);
+
+addM('standard-normal-probability','Statistics & Probability','Standard normal probability between z-scores','P(z₁ < Z < z₂) = Φ(z₂) − Φ(z₁)',[
+ N('z1','Lower z-score','',null,{neg:1}),N('z2','Upper z-score','',null,{neg:1})
+],['Assumes a standard normal random variable with mean 0 and standard deviation 1.','Uses a numerical approximation to the error function; results are approximate.','The lower z-score must not exceed the upper z-score.'],
+ v=>{if(v.z1>v.z2)throw Error('Lower z-score must not exceed upper z-score');const erf=x=>{const sign=x<0?-1:1,z=Math.abs(x),t=1/(1+0.3275911*z),a1=.254829592,a2=-.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,y=1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-z*z);return sign*y},cdf=z=>(1+erf(z/Math.SQRT2))/2,lo=cdf(v.z1),hi=cdf(v.z2),between=Math.max(0,hi-lo);return{out:[['P(Z ≤ lower)',lo*100,'%',8],['P(lower < Z < upper)',between*100,'%',8],['P(Z ≥ upper)',(1-hi)*100,'%',8]],steps:['Φ('+v.z1+') ≈ '+fmt(lo,10),'Φ('+v.z2+') ≈ '+fmt(hi,10),'Between probability = Φ('+v.z2+') − Φ('+v.z1+') = '+fmt(between*100,8)+'%']};},
+ [{z1:-1,z2:1},1,68.2689492137,0.002],['normal distribution probability','standard normal','z score probability','probability between z scores']);
+
+addM('matrix-determinant-inverse','Algebra','2×2 matrix determinant and inverse','det(A)=ad−bc; A⁻¹=(1/det)[d −b; −c a]',[
+ N('a','Matrix a₁₁','',null,{neg:1}),N('b','Matrix a₁₂','',null,{neg:1}),N('c','Matrix a₂₁','',null,{neg:1}),N('d','Matrix a₂₂','',null,{neg:1})
+],['Calculates determinant and inverse of a real 2×2 matrix.','A matrix is invertible only when its determinant is non-zero.','Near-singular matrices are rejected using a scale-aware tolerance.'],
+ v=>{const det=v.a*v.d-v.b*v.c,scale=Math.max(1,Math.abs(v.a*v.d),Math.abs(v.b*v.c));if(Math.abs(det)<=1e-12*scale)throw Error('Matrix is singular or too close to singular; inverse does not exist reliably');return{out:[['Determinant',det,'',10],['Inverse a₁₁',v.d/det,'',10],['Inverse a₁₂',-v.b/det,'',10],['Inverse a₂₁',-v.c/det,'',10],['Inverse a₂₂',v.a/det,'',10]],steps:['det(A) = ad − bc = '+v.a+'×'+v.d+' − '+v.b+'×'+v.c+' = '+fmt(det,10),'A⁻¹ = 1/'+fmt(det,10)+' × ['+v.d+'  '+(-v.b)+'; '+(-v.c)+'  '+v.a+']']};},
+ [{a:4,b:7,c:2,d:6},0,10,1e-10],['2x2 matrix determinant','matrix inverse','determinant matrix','inverse 2 by 2']);
+
 refByCat['Sales & Revenue']='Standard sales-management measures: target attainment, period-over-period growth and sales variance. Inputs must use comparable periods and revenue definitions.';
 refByCat['Inventory & Working Capital']='Standard operations-management inventory control: economic order quantity (EOQ), reorder point, demand during lead time and safety stock.';
 refByCat['Procurement & Vendor Analysis']='Landed-cost comparison method: compare purchase price plus directly attributable non-recoverable logistics and handling costs on a common unit basis.';
