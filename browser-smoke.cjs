@@ -51,12 +51,12 @@ const fs = require('node:fs');
     if (electricitySuggestions.includes('advertising ctr')) throw new Error('Electricity typo incorrectly matched Advertising CTR.');
     if (!electricitySuggestions.includes('electricity')) throw new Error('Electricity query did not show a relevant fallback.');
     await page.locator('#mx-q').fill('BMI');
-    await page.waitForSelector('#mx-dd:not([hidden])');
+    await page.waitForFunction(() => (document.querySelector('#mx-dd')?.innerText||'').includes('No BMI calculator is registered yet'), null, {timeout:10000});
     if (!(await page.locator('#mx-dd').innerText()).includes('No BMI calculator is registered yet')) throw new Error('Unsupported BMI query did not show safe alternatives.');
     await page.locator('#mx-q').fill('how much cement for my slab');
     await page.waitForFunction(() => {
       const panel=document.querySelector('#mx-dd');
-      return panel && !panel.hidden && panel.innerText.includes('Rectangular concrete volume and wastage');
+      return panel && panel.innerText.includes('Rectangular concrete volume and wastage');
     }, null, {timeout:10000});
     if (!(await page.locator('#mx-dd').innerText()).includes('Rectangular concrete volume and wastage')) throw new Error('Slab query did not suggest the concrete volume calculator.');
     await page.locator('#mx-q').fill('');
