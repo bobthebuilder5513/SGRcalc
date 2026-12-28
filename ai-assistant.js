@@ -45,7 +45,7 @@ function find(q){
 }
 function quickConvert(q){
  const s=String(q||'').toLowerCase().replace(/,/g,'').replace(/²/g,'2').replace(/³/g,'3');
- const number='(-?\\\\d+(?:\\\\.\\\\d+)?)';
+ const number='(-?\\d+(?:\\.\\d+)?)';
  const units={
   kw:{d:'power',f:1,u:'kW'},kilowatt:{d:'power',f:1,u:'kW'},kilowatts:{d:'power',f:1,u:'kW'},
   hp:{d:'power',f:0.7456998716,u:'hp'},'horsepower':{d:'power',f:0.7456998716,u:'hp'},
@@ -58,22 +58,22 @@ function quickConvert(q){
   sqm:{d:'area',f:1,u:'m²'},'m2':{d:'area',f:1,u:'m²'},'sqft':{d:'area',f:.09290304,u:'ft²'},'ft2':{d:'area',f:.09290304,u:'ft²'}
  };
  const aliases={'kilowatt':'kw','kilowatts':'kw','horsepower':'hp','watts':'w','metre':'m','meter':'m','feet':'ft','inches':'in','litre':'l','liter':'l','mt':'tonne','sqm':'m2','sqft':'ft2'};
- const re=new RegExp(number+'\\\\s*(kilowatts?|horsepower|kw|mw|watts?|w|hp|mm|cm|metres?|meters?|ft|feet|inches?|in|kg|lb|tonne|mt|kpa|mpa|bar|psi|litres?|liters?|ml|m3|ft3|sqm|sqft|m2|ft2)\\\\b');
+ const re=new RegExp(number+'\\s*(kilowatts?|horsepower|kw|mw|watts?|w|hp|mm|cm|metres?|meters?|ft|feet|inches?|in|kg|lb|tonne|mt|kpa|mpa|bar|psi|litres?|liters?|ml|m3|ft3|sqm|sqft|m2|ft2)\\b');
  const match=s.match(re);if(!match)return null;
  const sourceKey=aliases[match[2]]||match[2],src=units[sourceKey];if(!src)return null;
  let target=null;
- const targetMatch=s.match(/\\\\b(?:to|in|into|how much|what is|equals?|=)\\\\s*(hp|horsepower|kw|kilowatts?|mw|w|watts?|mm|cm|m|metres?|meters?|ft|feet|inches?|in|kg|lb|tonne|mt|kpa|mpa|bar|psi|litres?|liters?|ml|m3|ft3|sqm|sqft|m2|ft2)\\\\b/);
+ const targetMatch=s.match(/\\b(?:to|in|into|how much|what is|equals?|=)\\s*(hp|horsepower|kw|kilowatts?|mw|w|watts?|mm|cm|m|metres?|meters?|ft|feet|inches?|in|kg|lb|tonne|mt|kpa|mpa|bar|psi|litres?|liters?|ml|m3|ft3|sqm|sqft|m2|ft2)\\b/);
  if(targetMatch)target=aliases[targetMatch[1]]||targetMatch[1];
  if(!target){
-  if(src.d==='power'&&/\\\\b(hp|horsepower)\\\\b/.test(s))target='hp';
-  else if(src.d==='power'&&/\\\\bkw\\\\b/.test(s)&&sourceKey!=='kw')target='kw';
+  if(src.d==='power'&&/\\b(hp|horsepower)\\b/.test(s))target='hp';
+  else if(src.d==='power'&&/\\bkw\\b/.test(s)&&sourceKey!=='kw')target='kw';
   else return null;
  }
  const dst=units[target];if(!dst||dst.d!==src.d)return null;
  const value=Number(match[1]),out=value*src.f/dst.f;
  if(!Number.isFinite(out))return null;
  const precision=Math.abs(out)>=100?2:Math.abs(out)>=1?4:6;
- return value.toLocaleString('en-IN')+' '+src.u+' = '+out.toLocaleString('en-IN',{maximumFractionDigits:precision})+' '+dst.u+'\\\\n\\\\nConversion performed using the standard unit relationship. This is a unit conversion, not a motor performance or efficiency estimate.';
+ return value.toLocaleString('en-IN')+' '+src.u+' = '+out.toLocaleString('en-IN',{maximumFractionDigits:precision})+' '+dst.u+'\\n\\nConversion performed using the standard unit relationship. This is a unit conversion, not a motor performance or efficiency estimate.';
 }
 async function ask(q){
  add(q,'user');
