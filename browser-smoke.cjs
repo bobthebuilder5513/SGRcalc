@@ -33,7 +33,7 @@ const fs = require('node:fs');
       registry: typeof M === 'undefined' ? -1 : M.length,
       emiScore: typeof M === 'undefined' || !window.SGRCommandCore ? null : window.SGRCommandCore.rank(M, 'EMI for ₹5 lakh at 9% for 3 years', 1)[0]?.score
     }));
-    if (!document.querySelector('#mx-dd [data-index]')) throw new Error('Command bar suggestions missing: '+JSON.stringify(commandDiagnostic));
+    if (await page.locator('#mx-dd [data-index]').count()===0) throw new Error('Command bar suggestions missing: '+JSON.stringify(commandDiagnostic));
     if (!(await page.locator('#mx-dd').innerText()).includes('Loan EMI')) throw new Error('Natural-language EMI match was not suggested.');
     await page.locator('#mx-q').press('Enter');
     await page.waitForFunction(() => location.hash === '#/tool/emi');
