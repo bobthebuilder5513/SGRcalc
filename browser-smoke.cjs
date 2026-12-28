@@ -261,7 +261,7 @@ const fs = require('node:fs');
     fs.mkdirSync('artifacts/screenshots', {recursive:true});
     await page.setViewportSize({width:1366,height:900});
     await page.evaluate(() => { document.documentElement.dataset.theme='light'; location.hash='#/home'; });
-    await page.waitForSelector('#main h1');
+    await page.waitForFunction(() => document.querySelector('#main h1')?.textContent.trim()==='SGRcalc');
     await page.waitForTimeout(250);
     await page.screenshot({path:'artifacts/screenshots/1366-light.png',fullPage:true});
     await page.evaluate(() => { document.documentElement.dataset.theme='dark'; });
