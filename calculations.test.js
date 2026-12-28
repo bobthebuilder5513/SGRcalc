@@ -944,3 +944,62 @@ test('Operations: warehouse picking accuracy reports order and line-level errors
 test('Sales: average sales cycle uses closed opportunities and consistent elapsed days',()=>{const m=M.find(x=>x.id==='sales-cycle-length-average');const r=m.run({days:2400,closed:80});assert.equal(r.out[0][1],30);assert.throws(()=>m.run({days:100,closed:0}),/greater than zero/i);});
 test('Sales: quote-to-order conversion validates matched quote and order counts',()=>{const m=M.find(x=>x.id==='quote-to-order-conversion');const r=m.run({quotes:250,orders:75});assert.equal(r.out[0][1],30);assert.equal(r.out[1][1],175);assert.throws(()=>m.run({quotes:100,orders:101}),/between zero and quotations/i);});
 test('Sales: forecast accuracy reports absolute error and directional bias',()=>{const m=M.find(x=>x.id==='sales-forecast-accuracy');const r=m.run({forecast:11000000,actual:10000000});assert.equal(r.out[0][1],90);assert.equal(r.out[1][1],10);assert.equal(r.out[2][1],1000000);});
+
+const commandCore = require('./command-bar.js');
+const commandFixtures = [
+  {id:'emi',name:'Loan EMI',cat:'Finance',kw:[],in:[{k:'P',l:'Loan amount',u:'₹',d:null},{k:'a',l:'Annual interest',u:'%',d:null},{k:'n',l:'Tenure',u:'months',d:null}]},
+  {id:'gst',name:'GST invoice split',cat:'Finance',kw:[],in:[]},
+  {id:'torque',name:'Motor shaft torque',cat:'Motors',kw:[],in:[]},
+  {id:'gear',name:'Gearbox ratio and output torque',cat:'Gearbox',kw:[],in:[]},
+  {id:'electricity',name:'Electricity consumption cost',cat:'Electrical',kw:[],in:[]},
+  {id:'adctr',name:'Advertising click-through rate',cat:'Marketing',kw:[],in:[]}
+];
+
+test('command bar: Indian amount, interest and tenure extraction for EMI', () => {
+  const parsed = commandCore.parseQuery('EMI for ₹5 lakh at 9% for 3 years', commandFixtures[0]);
+  assert.deepEqual(parsed.values, {P:500000,a:9,n:36});
+  assert.equal(parsed.missing.length, 0);
+});
+
+test('command bar: crore, lakh, thousand and k amount formats', () => {
+  const cases = [['₹1.25 crore',12500000],['5 lakh',500000],['7.5 lac',750000],['250k',250000],['2 thousand',2000]];
+  for (const [query, expected] of cases) {
+    const parsed = commandCore.parseQuery(query+' loan at 9% for 24 months', commandFixtures[0]);
+    assert.equal(parsed.values.P, expected, query);
+  }
+});
+
+test('command bar: Hinglish loan phrasing resolves to Loan EMI', () => {
+  for (const query of ['loan ka hafta','loan ki kist','loan emi','monthly loan payment','installment calculator']) {
+    assert.equal(commandCore.rank(commandFixtures, query, 1)[0]?.module.id, 'emi', query);
+  }
+});
+
+test('command bar: common typos do not route electricity query to advertising CTR', () => {
+  const ranked = commandCore.rank(commandFixtures, 'electrcity bill', 4);
+  assert.equal(ranked[0]?.module.id, 'electricity');
+  assert.ok(!ranked.some(x => x.module.id === 'adctr'));
+});
+
+test('command bar: unsupported BMI query does not produce a confident redirect', () => {
+  const best = commandCore.rank(commandFixtures, 'BMI', 1)[0];
+  assert.ok(!best || best.score < .48);
+});
+
+test('command bar: arithmetic parser handles direct arithmetic and rejects prose', () => {
+  assert.equal(commandCore.parseArithmetic('1250 * 4 + 18% * 5000'), 5090);
+  assert.equal(commandCore.parseArithmetic('how much cement for slab'), null);
+});
+
+test('command bar: fuzzy matcher passes 100 representative real-world query variants', () => {
+  const groups = [
+    ['emi',['loan ka hafta','loan ki kist','loan emi','monthly loan payment','monthly installment','installment calculator','emi calculator','loan repayment','home loan emi','car loan emi','personal loan emi','loan monthly payment','emi for 5 lakh','5 lakh loan','loan amount and interest','calculate my emi','monthly loan installment','loan payment calculator','interest and tenure emi','emi kitna']],
+    ['gst',['gst','gst kitna','gst calculation','gst invoice','tax split','cgst sgst','igst calculation','goods and services tax','invoice gst','gst on sale','gst amount','gst inclusive','gst exclusive','tax invoice split','gst percentage','calculate gst','gst breakup','gst bill','gst on purchase','gst rate']],
+    ['torque',['motor torque','shaft torque','torque calculation','motor shaft torque','torque from kw rpm','motor power torque','shaft power torque','torque at rpm','calculate torque','torque in newton metre','N m torque','motor torque calculator','power and speed torque','rotating shaft torque','torque output','torque of motor','shaft torque calculation','torque formula','motor rpm torque','calculate motor torque']],
+    ['gear',['gearbox','gear ratio','reduction ratio','gearbox ratio','output torque gearbox','gear speed ratio','motor gearbox ratio','reducer ratio','speed reduction','gearbox output speed','gear ratio calculator','reduction gearbox','input output speed ratio','gearbox torque','calculate gear ratio','speed reducer','gear train ratio','output rpm','gear reduction','ratio of gearbox']],
+    ['electricity',['electricity','electricity bill','electrcity bill','electric bill','bijli bill','light bill','kwh bill','electricity consumption cost','power bill','electricity units','electricity charges','electricity cost','energy bill','electricity usage','monthly power bill','electric units cost','calculate electricity bill','kwh cost','electric meter bill','power consumption bill']]
+  ];
+  let checked=0;
+  for(const [id,queries] of groups)for(const query of queries){assert.equal(commandCore.rank(commandFixtures,query,1)[0]?.module.id,id,query);checked++;}
+  assert.equal(checked,100);
+});
