@@ -35,7 +35,7 @@ test('calculates percentage in common natural phrasings', () => {
   assert.equal(core.understand('452 total and gain 356', [], ev).calculation.percentage, 356 / 452 * 100);
 });
 
-test('handles arithmetic expressions without an AI service', () => {
+test('understands percentage-of and reverse percentage questions', () => {\n  assert.equal(core.understand('what is 10% of 250', [], ev).calculation.result, 25);\n  assert.equal(core.understand('356 is what percentage of 452', [], ev).calculation.percentage, 356 / 452 * 100);\n  assert.equal(core.understand('356 is 50% of what', [], ev).calculation.total, 712);\n});\n\ntest('understands natural-language difference and sum', () => {\n  assert.equal(core.understand('difference between 452 and 356', [], ev).calculation.result, 96);\n  assert.equal(core.understand('sum of 1250 and 350', [], ev).calculation.result, 1600);\n});\n\ntest('handles arithmetic expressions without an AI service', () => {
   const result = core.understand('what is 1250 + 350', [], ev);
   assert.equal(result.calculation.result, 1600);
 });
