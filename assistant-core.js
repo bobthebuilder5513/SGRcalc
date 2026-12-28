@@ -13,8 +13,8 @@ const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const entries=Object.keys(U).sort((a,b)=>b.length-a.length).map(k=>({key:k,...U[k],re:new RegExp('(^|[^a-z0-9])'+esc(k)+'(?=$|[^a-z0-9])','gi')}));
 function extractUnits(s){const hits=[];for(const e of entries){e.re.lastIndex=0;let m;while((m=e.re.exec(s))){const start=m.index+m[1].length;if(e.key==='in'&&!/\d\s*$/.test(s.slice(0,start)))continue;hits.push({key:e.key,unit:e,start,end:start+e.key.length});}}hits.sort((a,b)=>a.start-b.start||b.key.length-a.key.length);const out=[];for(const h of hits){if(out.some(x=>h.start<x.end&&x.start<h.end))continue;out.push(h);}return out.sort((a,b)=>a.start-b.start);}
 function convertIntent(q){
- const s=String(q||'').toLowerCase().replace(/,/g,'').replace(/²/g,'2').replace(/³/g,'3');
- const nm=s.match(/(?:^|[^a-z])(-?\d+(?:\.\d+)?)(?=$|[^a-z])/);if(!nm)return null;
+ const s=String(q||'').toLowerCase().replace(/,/g,'').replace(/²/g,'2').replace(/³/g,'3').replace(/(-?\d+(?:\.\d+)?)(?=[a-z])/g,'$1 ');
+ const nm=s.match(/-?\d+(?:\.\d+)?/);if(!nm)return null;
  const value=Number(nm[1]);const units=extractUnits(s);if(!units.length)return null;
  let source=units.find(x=>x.start>=nm.index+nm[0].length-String(nm[1]).length)||units[0];
  let target=units.find(x=>x!==source);
