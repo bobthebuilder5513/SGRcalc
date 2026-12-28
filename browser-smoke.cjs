@@ -17,6 +17,19 @@ const fs = require('node:fs');
     if (await page.locator('#main h1').count() === 0) throw new Error('Home failed to render. Title=' + await page.title() + '; errors=' + pageErrors.join(' | ') + '; body=' + (await page.locator('body').innerText()).slice(0,1200));
     const landing = (await page.locator('#main h1').innerText()).trim();
     if (landing !== 'SGRcalc') throw new Error('SGRcalc is not the landing page.');
+    // Offline SGR AI: natural phrasing, percentage and ambiguity handling.
+    await page.locator('#sgr-ai-launch').click();
+    await page.locator('#sgr-ai-input').fill('700 kw motor is howmuch hp');
+    await page.locator('#sgr-ai-form button').click();
+    await page.waitForFunction(() => (document.querySelector('#sgr-ai-log')?.innerText||'').includes('938.72 hp'));
+    await page.locator('#sgr-ai-input').fill('356 out of 452 what is percentage');
+    await page.locator('#sgr-ai-form button').click();
+    await page.waitForFunction(() => (document.querySelector('#sgr-ai-log')?.innerText||'').includes('78.761062%'));
+    await page.locator('#sgr-ai-input').fill('1 running ft is howmuch sq ft');
+    await page.locator('#sgr-ai-form button').click();
+    await page.waitForFunction(() => (document.querySelector('#sgr-ai-log')?.innerText||'').includes('need the width'));
+    await page.locator('#sgr-ai-panel .sgr-ai-close').click();
+
     const navText = (await page.locator('#mx-nav').innerText()).replace(/\\s+/g, ' ');
     for (const item of ['Home', 'Categories', 'Basic Calculator', 'Equation Solver', 'Compare & Graph', 'Engineering Studio', 'Unit Converter', 'Formula Builder', 'History']) {
       if (!navText.includes(item)) throw new Error('Navigation item is hidden: ' + item);
