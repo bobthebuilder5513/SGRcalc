@@ -67,7 +67,7 @@ async function handle(req,res) {
  }
  if(parsed.intent==='calculator_help'&&parsed.calculator_query){
   const q=parsed.calculator_query.toLowerCase();
-  const found=catalog.find(x=>(x.name+' '+x.category).toLowerCase().includes(q))||catalog.find(x=>q.split(/\\s+/).some(w=>w.length>3&&(x.name+' '+x.category).toLowerCase().includes(w)));
+  const found=catalog.find(x=>(x.name+' '+x.category).toLowerCase().includes(q))||catalog.find(x=>q.split(/\s+/).some(w=>w.length>3&&(x.name+' '+x.category).toLowerCase().includes(w)));
   if(found)return json(res,200,{intent:'calculator_help',reply:parsed.reply,calculator:found},ALLOWED_ORIGIN);
  }
  return json(res,200,{intent:parsed.intent,reply:parsed.reply},ALLOWED_ORIGIN);
