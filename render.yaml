@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: sgrcalc-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-6.3-astra
+      - key: ALLOWED_ORIGIN
+        value: https://bobthebuilder5513.github.io
