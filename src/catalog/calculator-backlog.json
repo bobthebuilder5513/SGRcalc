@@ -7,7 +7,25 @@
     "mainCategories": 16,
     "subcategories": 133,
     "minEntriesPerSubcategory": 15,
-    "maxEntriesPerSubcategory": 16
+    "maxEntriesPerSubcategory": 16,
+    "byCategory": {
+      "agriculture-resources": 120,
+      "business-management": 120,
+      "chemical-process": 120,
+      "civil-structural": 135,
+      "computing-it": 120,
+      "construction-architecture": 120,
+      "education-everyday": 120,
+      "electrical-electronics": 120,
+      "energy-utilities": 120,
+      "finance": 185,
+      "health-medicine": 120,
+      "manufacturing-industry": 120,
+      "mathematics": 120,
+      "mechanical-engineering": 120,
+      "science-research": 120,
+      "transport-logistics": 120
+    }
   },
   "calculators": [
     {
