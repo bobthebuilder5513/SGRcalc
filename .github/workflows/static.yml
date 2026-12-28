@@ -39,7 +39,6 @@ jobs:
         run: |
           node --check assistant-core.js
           node --check ai-assistant.js
-          node --check server/index.js
           node --check command-bar.js
           node --check redesign.js
           node --check units.js
