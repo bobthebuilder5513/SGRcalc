@@ -26,6 +26,7 @@ return{norm,tokens,distance,similarity,score,rank,parseQuery,parseArithmetic};
 });
 
 (function(){
+if(typeof document==='undefined')return;
 const input=document.getElementById('mx-q'),panel=document.getElementById('mx-dd'),msg=document.getElementById('mx-msg');
 if(!input||!panel||!window.SGRCommandCore)return;
 const core=window.SGRCommandCore;let current=[],active=-1;
