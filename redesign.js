@@ -46,6 +46,8 @@ const LEGACY_CATEGORY_MAP=Object.freeze({
  'Accounting & Bookkeeping':['finance','Accounting & Bookkeeping'],
  'Inventory & Working Capital':['business-management','Inventory & Working Capital'],
  'Percentages & Ratios':['mathematics','Percentages & Ratios'],
+ 'Fractions & Proportions':['mathematics','Fractions & Proportions'],
+ Trigonometry:['mathematics','Trigonometry'],
  'Statistics & Probability':['mathematics','Statistics & Probability'],
  Algebra:['mathematics','Algebra'],
  'Geometry & Mensuration':['mathematics','Geometry & Mensuration'],
