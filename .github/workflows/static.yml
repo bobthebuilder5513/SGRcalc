@@ -63,6 +63,12 @@ jobs:
             sleep 1
           done
           node browser-smoke.cjs
+      - name: Upload responsive theme screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: sgrcalc-phase1-screenshots
+          path: artifacts/screenshots/*.png
+          if-no-files-found: error
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
