@@ -43,7 +43,7 @@ function modules(){return typeof M!=='undefined'?M:[];}
 function showMessage(s){msg.className='mx-note';msg.innerHTML='<span>'+safe(s)+'</span><button class="mx-b" data-nx aria-label="Dismiss message">×</button>';}
 function render(){
  const q=input.value.trim();if(!q){panel.hidden=true;panel.innerHTML='';input.setAttribute('aria-expanded','false');return;}
- const list=core.rank(modules(),q,5);current=list;active=-1;const arithmetic=core.parseArithmetic(q);
+ const list=core.rank(modules(),q,5);current=list;active=-1;const arithmetic=core.parseArithmetic(q),conversion=core.parseConversion(q,window.MCUnits);
  let html='';
  if(arithmetic!=null)html+='<div role="option" class="sgr-cmd-item"><strong>Calculate expression</strong><small>'+safe(q)+' = '+arithmetic+'</small></div>';if(conversion)html+='<div role="option" class="sgr-cmd-item"><strong>Convert units</strong><small>'+safe(q)+' = '+conversion.result+' '+safe(conversion.to)+'</small></div>';
  if(list.length&&list[0].score>=.48){
