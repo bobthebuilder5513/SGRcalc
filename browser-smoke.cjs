@@ -30,7 +30,7 @@ const { chromium } = require('playwright');
     await page.waitForSelector('#f_P');
     const emiInputs = await page.evaluate(() => ({P:document.querySelector('#f_P')?.value,a:document.querySelector('#f_a')?.value,n:document.querySelector('#f_n')?.value}));
     if (Number(emiInputs.P)!==500000 || Number(emiInputs.a)!==9 || Number(emiInputs.n)!==36) throw new Error('Command bar failed to extract EMI inputs: '+JSON.stringify(emiInputs));
-    if (!(await page.locator('#rr').innerText()).includes('Monthly EMI')) throw new Error('EMI did not calculate immediately from complete command inputs.');
+    if (!(await page.locator('#rr').innerText()).includes('Monthly EMI')) throw new Error('EMI did not calculate immediately from complete command inputs. Result='+await page.locator('#rr').innerText()+'; title='+await page.locator('#main h1').innerText());
 
     await page.locator('#mx-q').fill('electrcity bill');
     await page.waitForSelector('#mx-dd:not([hidden])');
