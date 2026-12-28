@@ -730,6 +730,75 @@ addM('z-score','Statistics & Probability','Z-score from observation, mean and st
  [{x:85,mean:70,sd:10},0,1.5,1e-10],['z score','standard score','standard deviations from mean']);
 
 
+
+/* Mathematics phase 3 — deterministic foundational batch */
+refByCat['Fractions & Proportions']='OpenStax, Contemporary Mathematics: fractions, ratios, proportions and elementary algebra.';
+refByCat['Trigonometry']='OpenStax, Precalculus: trigonometric functions, unit-circle definitions and right-triangle identities.';
+refByCat['Statistics & Probability']='OpenStax, Introductory Statistics: discrete probability distributions and binomial models.';
+
+addM('fraction-arithmetic','Fractions & Proportions','Fraction arithmetic and simplification','a/b ± c/d; (a/b)×(c/d); (a/b)÷(c/d)',[
+ N('a','First numerator','',null,{integer:1,neg:1}),N('b','First denominator','',null,{integer:1}),
+ sel('op','Operation',[['add','Add'],['subtract','Subtract'],['multiply','Multiply'],['divide','Divide']],'add'),
+ N('c','Second numerator','',null,{integer:1,neg:1}),N('d','Second denominator','',null,{integer:1})
+],['Numerators may be positive, zero or negative; denominators must be positive whole numbers.','The result is reduced to lowest terms with a positive denominator.','Inputs are exact integers; the decimal output is a floating-point representation.'],
+ v=>{if(v.b<=0||v.d<=0)throw Error('Both denominators must be positive whole numbers');if(v.op==='divide'&&v.c===0)throw Error('Cannot divide by a zero fraction');let n,den;if(v.op==='add'||v.op==='subtract'){n=v.a*v.d+(v.op==='add'?1:-1)*v.c*v.b;den=v.b*v.d}else if(v.op==='multiply'){n=v.a*v.c;den=v.b*v.d}else{n=v.a*v.d;den=v.b*v.c}if(den<0){n=-n;den=-den}const gcd=(x,y)=>y?gcd(y,x%y):Math.abs(x),g=gcd(n,den)||1,rn=n/g,rd=den/g;return{out:[['Simplified numerator',rn,'',0],['Simplified denominator',rd,'',0],['Decimal value',rn/rd,'',10]],steps:['Unreduced result = '+n+'/'+den,'GCD(|'+n+'|, '+den+') = '+g,'Simplified result = '+rn+'/'+rd,'Decimal = '+fmt(rn/rd,10)]};},
+ [{a:1,b:2,op:'add',c:1,d:3},2,5/6,1e-12],['fraction calculator','add fractions','subtract fractions','multiply fractions','divide fractions','simplify fraction']);
+
+addM('direct-proportion','Fractions & Proportions','Direct proportion and missing value','y₂ = y₁ × x₂ / x₁',[
+ N('x1','Known x value','',null),N('y1','Known corresponding y value','',null,{neg:1}),N('x2','New x value','',null)
+],['Assumes a direct proportion with constant ratio y/x.','The known x value must be non-zero.','The relationship is only valid when the real-world quantities are directly proportional.'],
+ v=>{if(v.x1===0)throw Error('Known x value must not be zero');const k=v.y1/v.x1,y=v.y1*v.x2/v.x1;return{out:[['Constant ratio (y/x)',k,'',8],['Required y value',y,'',8],['Percentage change in y',v.y1===0?0:(y-v.y1)/Math.abs(v.y1)*100,'%',6]],steps:['k = y₁ ÷ x₁ = '+v.y1+' ÷ '+v.x1+' = '+fmt(k,8),'y₂ = k × x₂ = '+fmt(k,8)+' × '+v.x2+' = '+fmt(y,8)]};},
+ [{x1:4,y1:20,x2:7},1,35,1e-10],['direct proportion','direct variation','proportion missing value']);
+
+addM('inverse-proportion','Fractions & Proportions','Inverse proportion and missing value','y₂ = x₁ × y₁ / x₂',[
+ N('x1','Known x value','',null),N('y1','Known corresponding y value','',null),N('x2','New x value','',null)
+],['Assumes inverse proportion with constant product x×y.','Both x values must be non-zero; the known y value must be non-zero for a meaningful inverse relationship.','Use only where increasing one quantity causes the other to decrease in exact inverse proportion.'],
+ v=>{if(v.x1===0||v.x2===0)throw Error('Both x values must be non-zero');if(v.y1===0)throw Error('Known y value must be non-zero for inverse proportion');const k=v.x1*v.y1,y=k/v.x2;return{out:[['Constant product (x×y)',k,'',8],['Required y value',y,'',8],['Check: x₂ × y₂',v.x2*y,'',8]],steps:['k = x₁ × y₁ = '+v.x1+' × '+v.y1+' = '+fmt(k,8),'y₂ = k ÷ x₂ = '+fmt(k,8)+' ÷ '+v.x2+' = '+fmt(y,8)]};},
+ [{x1:4,y1:30,x2:6},1,20,1e-10],['inverse proportion','inverse variation','workers days proportion']);
+
+addM('gcd-lcm','Fractions & Proportions','HCF (GCD) and LCM of three integers','HCF = gcd(a,b,c); LCM = lcm(a,b,c)',[
+ N('a','First positive integer','',null,{integer:1}),N('b','Second positive integer','',null,{integer:1}),N('c','Third positive integer','',null,{integer:1})
+],['Inputs must be positive whole numbers.','HCF is the greatest positive integer that divides every input; LCM is the smallest positive common multiple.','Inputs are limited to 1,000,000,000 to keep integer products within JavaScript safe-integer range for typical combinations.'],
+ v=>{if([v.a,v.b,v.c].some(x=>!Number.isInteger(x)||x<=0))throw Error('All three values must be positive whole numbers');const gcd=(x,y)=>y?gcd(y,x%y):x,lcm=(x,y)=>x/gcd(x,y)*y,g=gcd(gcd(v.a,v.b),v.c),l=lcm(lcm(v.a,v.b),v.c);if(!Number.isSafeInteger(l))throw Error('LCM exceeds safe integer precision; use smaller input values');return{out:[['HCF / GCD',g,'',0],['LCM',l,'',0],['Product of inputs',v.a*v.b*v.c,'',0]],steps:['GCD('+v.a+', '+v.b+') = '+gcd(v.a,v.b),'GCD('+gcd(v.a,v.b)+', '+v.c+') = '+g,'LCM = '+v.a+' ÷ GCD('+v.a+', '+v.b+') × '+v.b+' then combine with '+v.c+' = '+l]};},
+ [{a:12,b:18,c:30},0,6,0],['hcf','gcd','lcm','least common multiple','highest common factor']);
+
+addM('power-and-root','Algebra','Powers and nth roots','Power: xᵖ; nth root: ⁿ√x',[
+ sel('mode','Calculate',[['power','Raise a number to a power'],['root','Find an nth root']],'power'),
+ N('x','Base or radicand','',null,{neg:1}),N('p','Exponent or root index','',null,{neg:1})
+],['For nth roots, the index must be a positive whole number.','An even root of a negative number is not real.','For a negative base in power mode, the exponent must be a whole number to keep the result real.','Results must remain finite.'],
+ v=>{let r;if(v.mode==='root'){if(!Number.isInteger(v.p)||v.p<1)throw Error('Root index must be a positive whole number');if(v.x<0&&v.p%2===0)throw Error('An even root of a negative number is not a real result');r=v.x<0?-Math.pow(-v.x,1/v.p):Math.pow(v.x,1/v.p)}else{if(v.x<0&&!Number.isInteger(v.p))throw Error('A negative base requires a whole-number exponent for a real result');r=Math.pow(v.x,v.p)}if(!Number.isFinite(r))throw Error('Result is outside the finite numeric range');return{out:[[v.mode==='root'?'Nth root':'Power result',r,'',10],['Absolute result',Math.abs(r),'',10]],steps:v.mode==='root'?['Result = '+v.p+'th root of '+v.x+' = '+fmt(r,10)]:['Result = '+v.x+' ^ '+v.p+' = '+fmt(r,10)]};},
+ [{mode:'power',x:2,p:5},0,32,1e-10],['powers','exponents','nth root','square root','cube root']);
+
+addM('logarithm-base','Algebra','Logarithm with any valid base','log_b(x) = ln(x) / ln(b)',[
+ N('x','Positive number (x)','',null),N('b','Logarithm base (b)','',null)
+],['The number x must be positive.','The base must be positive and cannot equal 1.','Uses the natural logarithm ratio; this is a real-valued logarithm.'],
+ v=>{if(v.x<=0)throw Error('The number x must be greater than zero');if(v.b<=0||v.b===1)throw Error('Logarithm base must be positive and cannot equal 1');const r=Math.log(v.x)/Math.log(v.b);return{out:[['Logarithm result',r,'',10],['Natural logarithm ln(x)',Math.log(v.x),'',10],['Common logarithm log₁₀(x)',Math.log10(v.x),'',10]],steps:['log_b(x) = ln('+v.x+') ÷ ln('+v.b+')','= '+fmt(Math.log(v.x),10)+' ÷ '+fmt(Math.log(v.b),10)+' = '+fmt(r,10)]};},
+ [{x:1000,b:10},0,3,1e-12],['logarithm','log base','natural log','common logarithm']);
+
+addM('linear-equation-one-variable','Algebra','Linear equation — solve for the unknown','ax + b = c; x = (c − b) / a',[
+ N('a','Coefficient a','',null,{neg:1,z:1}),N('b','Constant b','',null,{neg:1}),N('c','Right-hand side c','',null,{neg:1})
+],['Solves one real linear equation ax + b = c.','If a is zero, the equation has either no solution or infinitely many solutions; it does not have one unique x value.'],
+ v=>{if(v.a===0){if(v.b===v.c)throw Error('Every real x is a solution; there is no unique value');throw Error('No solution: the equation reduces to '+v.b+' = '+v.c)}const x=(v.c-v.b)/v.a;return{out:[['Unknown x',x,'',10],['Left side check (ax+b)',v.a*x+v.b,'',10],['Right side c',v.c,'',10]],steps:['ax + b = c','x = (c − b) ÷ a = ('+v.c+' − '+v.b+') ÷ '+v.a,'x = '+fmt(x,10)]};},
+ [{a:3,b:5,c:20},0,5,1e-12],['solve linear equation','one variable equation','find x','ax plus b equals c']);
+
+addM('trigonometric-ratios','Trigonometry','Trigonometric ratios from an angle','sin θ, cos θ, tan θ (θ in degrees)',[
+ N('angle','Angle','degrees',null,{neg:1})
+],['Angle is entered in degrees and may be any finite real number.','Tangent is undefined when cosine is zero; in that case the tangent output is omitted and explicitly reported.','Ratios are unitless.'],
+ v=>{const rad=v.angle*Math.PI/180,s=Math.sin(rad),c=Math.cos(rad),out=[['Sine',Math.abs(s)<1e-14?0:s,'',10],['Cosine',Math.abs(c)<1e-14?0:c,'',10]];const tanDefined=Math.abs(c)>1e-12;if(tanDefined)out.push(['Tangent',s/c,'',10]);return{out,steps:['Radians = '+v.angle+' × π ÷ 180 = '+fmt(rad,10),'sin('+v.angle+'°) = '+fmt(s,10),'cos('+v.angle+'°) = '+fmt(c,10),tanDefined?'tan('+v.angle+'°) = '+fmt(s/c,10):'tan('+v.angle+'°) is undefined because cosine is zero']};},
+ [{angle:30},0,0.5,1e-12],['sine cosine tangent','trigonometric ratio','sin angle','cos angle','tan angle']);
+
+addM('circle-sector','Geometry & Mensuration','Circle sector area, arc and chord','Sector area = θ/360 × πr²; arc = θ/360 × 2πr',[
+ N('r','Circle radius','mm',null),N('angle','Central angle','degrees',null,{z:1})
+],['Radius must be positive; central angle must be between 0° and 360° inclusive.','Assumes a circular sector in Euclidean geometry.','Area is in square units and arc/chord are in the same length unit as radius.'],
+ v=>{if(v.r<=0)throw Error('Radius must be greater than zero');if(v.angle<0||v.angle>360)throw Error('Central angle must be between 0° and 360°');const f=v.angle/360,area=f*Math.PI*v.r*v.r,arc=f*2*Math.PI*v.r,chord=2*v.r*Math.sin(v.angle*Math.PI/360);return{out:[['Sector area',area,'square length unit',8],['Arc length',arc,'same length unit',8],['Chord length',chord,'same length unit',8],['Sector fraction',f*100,'%',6]],steps:['Sector fraction = '+v.angle+' ÷ 360 = '+fmt(f,8),'Sector area = '+fmt(f,8)+' × π × '+v.r+'² = '+fmt(area,8),'Arc length = '+fmt(f,8)+' × 2π × '+v.r+' = '+fmt(arc,8),'Chord = 2r sin(θ/2) = '+fmt(chord,8)]};},
+ [{r:10,angle:90},0,25*Math.PI,1e-10],['sector area','arc length','chord length','circle segment sector']);
+
+addM('binomial-probability','Statistics & Probability','Binomial probability for exactly or at most k successes','P(X=k) = nCk pᵏ(1−p)ⁿ⁻ᵏ',[
+ N('n','Number of independent trials (n)','trials',null,{integer:1,z:1,max:170}),N('k','Required successes (k)','successes',null,{integer:1,z:1,max:170}),N('p','Probability of success per trial','%',null,{z:1,p:1})
+],['Trials are independent and each trial has the same success probability p.','n and k are whole numbers with 0 ≤ k ≤ n; n is limited to 170 for stable factorial-based evaluation.','Probability is entered as a percentage from 0 to 100.','The cumulative output is P(X ≤ k), not P(X ≥ k).'],
+ v=>{if(!Number.isInteger(v.n)||v.n<0||v.n>170)throw Error('Number of trials must be a whole number from 0 to 170');if(!Number.isInteger(v.k)||v.k<0||v.k>v.n)throw Error('Success count k must be a whole number from 0 to n');if(v.p<0||v.p>100)throw Error('Success probability must be between 0% and 100%');const p=v.p/100,choose=(n,k)=>fact(n)/(fact(k)*fact(n-k)),pmf=j=>choose(v.n,j)*Math.pow(p,j)*Math.pow(1-p,v.n-j);let cumulative=0;for(let j=0;j<=v.k;j++)cumulative+=pmf(j);const exact=pmf(v.k),atLeast=1-(cumulative-exact);return{out:[['P(exactly k successes)',exact*100,'%',10],['P(at most k successes)',cumulative*100,'%',10],['P(at least k successes)',atLeast*100,'%',10]],steps:['P(X=k) = '+v.n+'C'+v.k+' × '+fmt(p,8)+'^'+v.k+' × '+fmt(1-p,8)+'^'+(v.n-v.k),'P(X=k) = '+fmt(exact*100,10)+'%','P(X≤k) = sum from j=0 to '+v.k+' of P(X=j) = '+fmt(cumulative*100,10)+'%']};},
+ [{n:5,k:2,p:50},0,31.25,1e-10],['binomial probability','exactly k successes','at most k successes','binomial distribution']);
+
 refByCat['Sales & Revenue']='Standard sales-management measures: target attainment, period-over-period growth and sales variance. Inputs must use comparable periods and revenue definitions.';
 refByCat['Inventory & Working Capital']='Standard operations-management inventory control: economic order quantity (EOQ), reorder point, demand during lead time and safety stock.';
 refByCat['Procurement & Vendor Analysis']='Landed-cost comparison method: compare purchase price plus directly attributable non-recoverable logistics and handling costs on a common unit basis.';
