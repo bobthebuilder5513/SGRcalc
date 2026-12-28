@@ -44,6 +44,11 @@ const { chromium } = require('playwright');
     await page.waitForSelector('#mx-dd [data-index]');
     if (!(await page.locator('#mx-dd').innerText()).includes('Rectangular concrete volume and wastage')) throw new Error('Slab query did not suggest the concrete volume calculator.');
     await page.locator('#mx-q').fill('');
+    await page.locator('#mx-q').fill('1 metre to feet');
+    await page.locator('#mx-q').press('Enter');
+    await page.waitForFunction(() => (document.querySelector('#mx-msg')?.innerText||'').includes('3.280839'));
+    if (!(await page.locator('#mx-msg').innerText()).includes('3.280839')) throw new Error('Command bar unit conversion failed.');
+    await page.locator('#mx-q').fill('');
 
     await page.locator('[data-go-basic]').click();
     await page.waitForSelector('#ex');
