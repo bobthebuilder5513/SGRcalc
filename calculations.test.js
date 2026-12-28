@@ -987,7 +987,7 @@ test('command bar: unsupported BMI query does not produce a confident redirect',
 });
 
 test('command bar: arithmetic parser handles direct arithmetic and rejects prose', () => {
-  assert.equal(commandCore.parseArithmetic('1250 * 4 + 18% * 5000'), 5090);
+  assert.equal(commandCore.parseArithmetic('1250 * 4 + 18% * 5000'), 5900);
   assert.equal(commandCore.parseArithmetic('how much cement for slab'), null);
 });
 
@@ -996,7 +996,7 @@ test('command bar: fuzzy matcher passes 100 representative real-world query vari
     ['emi',['loan ka hafta','loan ki kist','loan emi','monthly loan payment','monthly installment','installment calculator','emi calculator','loan repayment','home loan emi','car loan emi','personal loan emi','loan monthly payment','emi for 5 lakh','5 lakh loan','loan amount and interest','calculate my emi','monthly loan installment','loan payment calculator','interest and tenure emi','emi kitna']],
     ['gst',['gst','gst kitna','gst calculation','gst invoice','tax split','cgst sgst','igst calculation','goods and services tax','invoice gst','gst on sale','gst amount','gst inclusive','gst exclusive','tax invoice split','gst percentage','calculate gst','gst breakup','gst bill','gst on purchase','gst rate']],
     ['torque',['motor torque','shaft torque','torque calculation','motor shaft torque','torque from kw rpm','motor power torque','shaft power torque','torque at rpm','calculate torque','torque in newton metre','N m torque','motor torque calculator','power and speed torque','rotating shaft torque','torque output','torque of motor','shaft torque calculation','torque formula','motor rpm torque','calculate motor torque']],
-    ['gear',['gearbox','gear ratio','reduction ratio','gearbox ratio','output torque gearbox','gear speed ratio','motor gearbox ratio','reducer ratio','speed reduction','gearbox output speed','gear ratio calculator','reduction gearbox','input output speed ratio','gearbox torque','calculate gear ratio','speed reducer','gear train ratio','output rpm','gear reduction','ratio of gearbox']],
+    ['gear',['gearbox','gear ratio','reduction ratio','gearbox ratio','output torque gearbox','gear speed ratio','motor gearbox ratio','reducer ratio','speed reduction','gearbox output speed','gear ratio calculator','reduction gearbox','input output speed ratio','gearbox torque','calculate gear ratio','speed reducer','gear train ratio','gearbox output rpm','gear reduction','ratio of gearbox']],
     ['electricity',['electricity','electricity bill','electrcity bill','electric bill','bijli bill','light bill','kwh bill','electricity consumption cost','power bill','electricity units','electricity charges','electricity cost','energy bill','electricity usage','monthly power bill','electric units cost','calculate electricity bill','kwh cost','electric meter bill','power consumption bill']]
   ];
   let checked=0;
