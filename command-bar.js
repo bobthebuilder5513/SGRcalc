@@ -21,8 +21,16 @@ function parseQuery(query,module){const q=norm(query),values={},chips=[];if(modu
 (module.in||[]).forEach(field=>{if(values[field.k]!=null||field.opts)return;if(field.nl){try{const match=q.match(new RegExp(field.nl,'i'));if(match&&match[1]!=null){const v=Number(match[1]);if(Number.isFinite(v))values[field.k]=v;}}catch(_){}}});
 (module.in||[]).forEach(field=>{if(values[field.k]!=null)chips.push({key:field.k,label:field.l,unit:field.u||'',value:String(values[field.k])});});
 return{values,chips,missing:(module.in||[]).filter(f=>!f.opts&&!f.o&&f.d==null&&values[f.k]==null).map(f=>f.l)};}
+function parseConversion(query,unitApi){
+ if(!unitApi||typeof unitApi.convert!=='function')return null;
+ const m=String(query||'').trim().match(/^\s*([\d,]+(?:\.\d+)?)\s+(.+?)\s+(?:to|in)\s+(.+?)\s*$/i);
+ if(!m)return null;
+ const value=Number(m[1].replace(/,/g,'')),from=m[2].trim(),to=m[3].trim();
+ if(!Number.isFinite(value)||!unitApi.hasUnit(from)||!unitApi.hasUnit(to))return null;
+ try{return{value,from,to,result:unitApi.convert(value,from,to)};}catch(_){return null;}
+}
 function parseArithmetic(query){const s=String(query||'').trim().replace(/,/g,'').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');if(!/^[\d\s.+\-*\/()%^!]+$/.test(s)||!/\d/.test(s)||!/[+\-*\/%^!]/.test(s)||/!/.test(s))return null;try{const safe=s.replace(/\^/g,'**').replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');if(!/^[\d\s.+\-*\/()%]+$/.test(safe))return null;const value=Function('"use strict";return ('+safe+')')();return Number.isFinite(value)?value:null;}catch(_){return null;}}
-return{norm,tokens,distance,similarity,score,rank,parseQuery,parseArithmetic};
+return{norm,tokens,distance,similarity,score,rank,parseQuery,parseArithmetic,parseConversion};
 });
 
 (function(){
@@ -37,7 +45,7 @@ function render(){
  const q=input.value.trim();if(!q){panel.hidden=true;panel.innerHTML='';input.setAttribute('aria-expanded','false');return;}
  const list=core.rank(modules(),q,5);current=list;active=-1;const arithmetic=core.parseArithmetic(q);
  let html='';
- if(arithmetic!=null)html+='<div role="option" class="sgr-cmd-item"><strong>Calculate expression</strong><small>'+safe(q)+' = '+arithmetic+'</small></div>';
+ if(arithmetic!=null)html+='<div role="option" class="sgr-cmd-item"><strong>Calculate expression</strong><small>'+safe(q)+' = '+arithmetic+'</small></div>';if(conversion)html+='<div role="option" class="sgr-cmd-item"><strong>Convert units</strong><small>'+safe(q)+' = '+conversion.result+' '+safe(conversion.to)+'</small></div>';
  if(list.length&&list[0].score>=.48){
   html+=list.slice(0,3).map((x,i)=>'<div role="option" data-index="'+i+'" aria-selected="false"><strong>'+safe(x.module.name)+'</strong><small>'+safe(x.module.cat)+' · '+Math.round(x.score*100)+'% match · '+(i?'Alternative':'Best match')+'</small></div>').join('');
   const p=core.parseQuery(q,list[0].module);
@@ -58,7 +66,7 @@ function render(){
  panel.innerHTML=html;panel.hidden=false;input.setAttribute('aria-expanded','true');
 }
 function launch(item){
- const q=input.value.trim();if(!item){const arithmetic=core.parseArithmetic(q);if(arithmetic!=null){showMessage(q+' = '+arithmetic);panel.hidden=true;return;}render();return;}
+ const q=input.value.trim();if(!item){const conversion=core.parseConversion(q,window.MCUnits);if(conversion){showMessage(q+' = '+conversion.result+' '+conversion.to);panel.hidden=true;return;}const arithmetic=core.parseArithmetic(q);if(arithmetic!=null){showMessage(q+' = '+arithmetic);panel.hidden=true;return;}render();return;}
  const parsed=core.parseQuery(q,item.module),values={...parsed.values};
  panel.querySelectorAll('[data-chip]').forEach(el=>{const n=Number(el.value);if(Number.isFinite(n))values[el.dataset.chip]=n;});
  if(typeof window.openMod!=='function'){showMessage('Calculator navigation is not ready. Please try again.');return;}
@@ -71,7 +79,7 @@ input.onkeydown=e=>{
  if(e.key==='Escape'){panel.hidden=true;input.setAttribute('aria-expanded','false');return;}
  const options=[...panel.querySelectorAll('[data-index]')];
  if(e.key==='ArrowDown'&&options.length){e.preventDefault();active=(active+1)%options.length;options[active].focus();}
- if(e.key==='Enter'){e.preventDefault();if(current.length&&current[0].score>=.48)launch(current[0]);else{const arithmetic=core.parseArithmetic(input.value);if(arithmetic!=null)launch(null);else render();}}
+ if(e.key==='Enter'){e.preventDefault();if(current.length&&current[0].score>=.48)launch(current[0]);else{const conversion=core.parseConversion(input.value,window.MCUnits),arithmetic=core.parseArithmetic(input.value);if(conversion||arithmetic!=null)launch(null);else render();}}
 };
 panel.addEventListener('mousedown',e=>{const tab=e.target.closest('[data-tab]')?.dataset.tab;if(tab){e.preventDefault();location.hash='#/'+(tab==='conv'?'convert':'formulas');panel.hidden=true;return;}const el=e.target.closest('[data-index]');if(el){e.preventDefault();launch(current[Number(el.dataset.index)]);}});
 panel.addEventListener('input',e=>{if(e.target.matches('[data-chip]'))e.target.dataset.edited='1';});
