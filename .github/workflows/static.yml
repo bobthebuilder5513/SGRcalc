@@ -93,4 +93,10 @@ jobs:
           grep -q 'src="./redesign.js"' /tmp/live-index.html
           curl --retry 10 --retry-delay 3 --retry-all-errors -fsSL "$PAGE_URL/redesign.js" -o /tmp/live-redesign.js
           grep -q 'MechaniCalc workstation shell' /tmp/live-redesign.js
-          echo "Live Pages deployment verified: $PAGE_URL"
+          grep -q 'futuristic-theme.css' /tmp/live-index.html
+          curl --retry 10 --retry-delay 3 --retry-all-errors -fsSL "$PAGE_URL/futuristic-theme.css" -o /tmp/live-theme.css
+          grep -q 'Blueprint grid' /tmp/live-theme.css
+          grep -q 'assistant-core.js' /tmp/live-index.html
+          curl --retry 10 --retry-delay 3 --retry-all-errors -fsSL "$PAGE_URL/assistant-core.js" -o /tmp/live-assistant-core.js
+          grep -q 'understand' /tmp/live-assistant-core.js
+          echo "Live Pages deployment and theme/assistant assets verified: $PAGE_URL"
