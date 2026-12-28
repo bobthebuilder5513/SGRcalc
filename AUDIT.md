@@ -306,6 +306,6 @@ The Phase 2 platform/catalogue release reconciles the repository's planning and 
 - Search: natural-language command bar tests cover 100 representative variants, including Indian numeric amounts, EMI extraction, Hinglish aliases, typo tolerance, arithmetic and unit conversion.
 - Browser: Chromium smoke tests cover home, Basic Calculator and GST shortcuts, Finance hierarchy, category search, calculator routes, responsive mobile layout and page errors.
 
-The release workflow for commit `807f8d7ef0a9ac97a2cf3c439b6da108094d0826` completed successfully, including calculation tests, catalogue validation, browser smoke, screenshot capture, GitHub Pages deployment and live-site verification. The 0.25.0 closeout changes are being re-run through the same release gate before the Phase 2 release is considered published.
+The 0.25.0 closeout workflow for commit `bac919703e4362d7899c306b93db0f46cfddd73b` completed successfully (GitHub Actions run `52307933326`): **688 tests passed**, JavaScript syntax passed, strict catalogue validation passed, Chromium browser smoke passed, four responsive/theme screenshots were captured, GitHub Pages deployment succeeded and the live-site verification passed at `https://bobthebuilder5513.github.io/SGRcalc/`.
 
 The live module count is not the same as the verified-professional-design count. Engineering outputs retain their documented assumptions and limitations; applicable standards, vendor data, independent review and site-specific checks remain necessary.
