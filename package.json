@@ -5,7 +5,8 @@
   "description": "SGRcalc universal calculator platform with basic, finance, science and engineering tools.",
   "scripts": {
     "test": "node --test",
-    "catalog:check": "node src/catalog/validate.js"
+    "catalog:check": "node src/catalog/validate.js",
+    "start": "node server/index.js"
   },
   "engines": {
     "node": ">=20"
