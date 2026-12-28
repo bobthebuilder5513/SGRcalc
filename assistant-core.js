@@ -15,8 +15,8 @@ function extractUnits(s){const hits=[];for(const e of entries){e.re.lastIndex=0;
 function convertIntent(q){
  const s=String(q||'').toLowerCase().replace(/,/g,'').replace(/²/g,'2').replace(/³/g,'3').replace(/(-?\d+(?:\.\d+)?)(?=[a-z])/g,'$1 ');
  const nm=s.match(/-?\d+(?:\.\d+)?/);if(!nm)return null;
- const value=Number(nm[1]);const units=extractUnits(s);if(!units.length)return null;
- let source=units.find(x=>x.start>=nm.index+nm[0].length-String(nm[1]).length)||units[0];
+ const value=Number(nm[0]);const units=extractUnits(s);if(!units.length)return null;
+ let source=units.find(x=>x.start>=nm.index+nm[0].length)||units[0];
  let target=units.find(x=>x!==source);
  if(!target)return null;
  if(source.unit.dimension!==target.unit.dimension){
