@@ -292,3 +292,20 @@ GitHub Actions completed successfully for the current 0.24.0 repository checkpoi
 - GitHub Pages deployment and live-site verification: passed at `https://bobthebuilder5513.github.io/SGRcalc/`.
 
 Automated reference cases and browser tests are software regression controls. They do not replace site measurements, professional structural/geotechnical design, manufacturer data or local statutory review.
+
+
+## SGRcalc 0.25.0 — Phase 2 closeout audit
+
+The Phase 2 platform/catalogue release reconciles the repository's planning and runtime layers:
+
+- Taxonomy: **16 main categories and 133 subcategories**.
+- Planned catalogue: **2,000 unique entries**, all explicitly marked planned and not implemented.
+- Coverage: **15–16 planned records per subcategory**; per-parent totals are stored in catalogue metadata and validated against actual records.
+- Live registry: **374 unique calculator modules**. Existing regression tests load every module, require a reference case, assumptions and calculation steps, and check finite numeric outputs.
+- Category integrity: all live legacy category labels map to valid parent/subcategory pairs. Unknown labels fail closed rather than defaulting to Mechanical Engineering.
+- Search: natural-language command bar tests cover 100 representative variants, including Indian numeric amounts, EMI extraction, Hinglish aliases, typo tolerance, arithmetic and unit conversion.
+- Browser: Chromium smoke tests cover home, Basic Calculator and GST shortcuts, Finance hierarchy, category search, calculator routes, responsive mobile layout and page errors.
+
+The release workflow for commit `807f8d7ef0a9ac97a2cf3c439b6da108094d0826` completed successfully, including calculation tests, catalogue validation, browser smoke, screenshot capture, GitHub Pages deployment and live-site verification. The 0.25.0 closeout changes are being re-run through the same release gate before the Phase 2 release is considered published.
+
+The live module count is not the same as the verified-professional-design count. Engineering outputs retain their documented assumptions and limitations; applicable standards, vendor data, independent review and site-specific checks remain necessary.
