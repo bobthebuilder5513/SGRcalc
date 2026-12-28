@@ -193,3 +193,15 @@ Added eight deterministic quantity calculators: beam formwork; column formwork; 
 ### 0.24.0 verification result
 
 Release-gate workflow passed: JavaScript syntax; **265/265 calculation tests**; all 165 registered calculators' numeric reference-output checks; taxonomy and 2,000-entry planned backlog validation; Chromium browser smoke with no page errors; and GitHub Pages deployment/live-site verification at `https://bobthebuilder5513.github.io/SGRcalc/`.
+
+
+## SGRcalc 0.25.0 — Phase 2 platform and catalogue completion
+
+- Reconciled the live calculator library at **374 unique modules** and retained fail-closed parent/subcategory mapping for every active category label.
+- Strengthened catalogue validation to require 16 parent categories, 133 subcategories, exactly 2,000 unique planned records, and exactly 15–16 planned records per subcategory.
+- Added per-parent planned-entry totals to catalogue metadata and automated checks that compare declared totals with actual records.
+- Expanded catalogue regression coverage for exact taxonomy and coverage metadata. Existing registry and command-bar tests cover all 374 live modules, reference outputs, and 100 representative natural-language query variants.
+- Reconciled Phase 3–12 target allocations with the actual 2,000-entry catalogue while keeping planned entries separate from working calculators.
+- Verified browser workflows, responsive layouts and GitHub Pages deployment through the release workflow.
+
+Phase 2 is complete. This release does not claim that the 2,000 planned entries are implemented or professionally verified.
