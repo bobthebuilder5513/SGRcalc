@@ -47,13 +47,13 @@ function render(){
  let html='';
  if(arithmetic!=null)html+='<div role="option" class="sgr-cmd-item"><strong>Calculate expression</strong><small>'+safe(q)+' = '+arithmetic+'</small></div>';if(conversion)html+='<div role="option" class="sgr-cmd-item"><strong>Convert units</strong><small>'+safe(q)+' = '+conversion.result+' '+safe(conversion.to)+'</small></div>';
  if(list.length&&list[0].score>=.48){
-  html+=list.slice(0,3).map((x,i)=>'<div role="option" data-index="'+i+'" aria-selected="false"><strong>'+safe(x.module.name)+'</strong><small>'+safe(x.module.cat)+' · '+Math.round(x.score*100)+'% match · '+(i?'Alternative':'Best match')+'</small></div>').join('');
+  html+=list.slice(0,3).map((x,i)=>'<div role="option" tabindex="0" data-index="'+i+'" aria-selected="false"><strong>'+safe(x.module.name)+'</strong><small>'+safe(x.module.cat)+' · '+Math.round(x.score*100)+'% match · '+(i?'Alternative':'Best match')+'</small></div>').join('');
   const p=core.parseQuery(q,list[0].module);
   if(p.chips.length)html+='<div class="sgr-cmd-chips">'+p.chips.map(c=>'<label class="sgr-cmd-chip">'+safe(c.label)+' <input data-chip="'+safe(c.key)+'" value="'+safe(c.value)+'"> '+safe(c.unit)+'</label>').join('')+'</div>';
   if(p.missing.length)html+='<div class="sgr-cmd-empty">Still needed: '+safe(p.missing.join(', '))+'</div>';
  }else{
   html+='<div class="sgr-cmd-empty">No confident match. Choose a nearby tool instead of opening an unrelated calculator.</div>';
-  html+=list.slice(0,3).map((x,i)=>'<div role="option" data-index="'+i+'"><strong>'+safe(x.module.name)+'</strong><small>'+safe(x.module.cat)+' · possible match</small></div>').join('');
+  html+=list.slice(0,3).map((x,i)=>'<div role="option" tabindex="0" data-index="'+i+'"><strong>'+safe(x.module.name)+'</strong><small>'+safe(x.module.cat)+' · possible match</small></div>').join('');
   const nq=core.norm(q);
   if(/\b(bmi|body mass|body weight index)\b/.test(nq)){
    html+='<div class="sgr-cmd-empty">No BMI calculator is registered yet. Closest available: Unit Converter for height/weight units and Formula Builder for BMI = weight ÷ height².</div><button type="button" data-tab="conv">Unit Converter</button> <button type="button" data-tab="fx">Formula Builder</button>';
@@ -70,7 +70,7 @@ function launch(item){
  const parsed=core.parseQuery(q,item.module),values={...parsed.values};
  panel.querySelectorAll('[data-chip]').forEach(el=>{const n=Number(el.value);if(Number.isFinite(n))values[el.dataset.chip]=n;});
  if(typeof window.openMod!=='function'){showMessage('Calculator navigation is not ready. Please try again.');return;}
- window.openMod(item.module.id,values);panel.hidden=true;const first=(item.module.in||[]).find(f=>!f.opts&&!f.o&&(values[f.k]==null||values[f.k]===''));
+ window.openMod(item.module.id,values);panel.hidden=true;const first=(item.module.in||[]).find(f=>!f.opts&&!f.o&&f.d==null&&(values[f.k]==null||values[f.k]===''));
  if(first)requestAnimationFrame(()=>document.getElementById('f_'+first.k)?.focus());
  showMessage('Opened '+item.module.name+'. '+(first?'Complete the remaining inputs to calculate.':'All required values were detected; results use the registered deterministic formula.'));
 }
@@ -83,6 +83,7 @@ input.onkeydown=e=>{
 };
 panel.addEventListener('mousedown',e=>{const tab=e.target.closest('[data-tab]')?.dataset.tab;if(tab){e.preventDefault();location.hash='#/'+(tab==='conv'?'convert':'formulas');panel.hidden=true;return;}const el=e.target.closest('[data-index]');if(el){e.preventDefault();launch(current[Number(el.dataset.index)]);}});
 panel.addEventListener('input',e=>{if(e.target.matches('[data-chip]'))e.target.dataset.edited='1';});
+panel.addEventListener('keydown',e=>{const option=e.target.closest('[data-index]');if(!option)return;const opts=[...panel.querySelectorAll('[data-index]')],idx=opts.indexOf(option);if(e.key==='Enter'){e.preventDefault();launch(current[idx]);}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();opts[(idx+(e.key==='ArrowDown'?1:opts.length-1))%opts.length]?.focus();}});
 document.addEventListener('keydown',e=>{const tag=document.activeElement?.tagName;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();input.focus();input.select();render();}else if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!['INPUT','TEXTAREA','SELECT'].includes(tag)){e.preventDefault();input.focus();}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-nx]')){msg.innerHTML='';msg.className='';}if(!e.target.closest('.mx-cmd'))panel.hidden=true;});
 window.addEventListener('hashchange',()=>{panel.hidden=true;msg.innerHTML='';msg.className='';input.value='';});
