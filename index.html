@@ -2445,9 +2445,9 @@ $('#nl').onsubmit=e=>{e.preventDefault();const q=$('#nlq').value.toLowerCase().r
  best.in.forEach(i=>{if(!i.opts&&i.d==null&&!i.o&&pre[i.k]==null)need.push(i.l)});
  fx._pre=pre;tab='eng';cur=best;go('eng');fx._pre=null;
  msg.textContent=`Matched “${best.name}”. Read from your text: ${found.join(', ')||'nothing'}. ${need.length?'Still needed: '+need.join(', ')+'.':'Calculated below from the registry formula.'}`};
-window.MCViews=MCFeatureViews.create({$: $,M:M,S:S,ev:ev,fmt:fmt,esc:esc,log:log});
+window.M=M;window.openMod=openMod;window.ev=ev;\nwindow.MCViews=MCFeatureViews.create({$: $,M:M,S:S,ev:ev,fmt:fmt,esc:esc,log:log});
 if(!location.hash)location.hash='#/home';
 
 /* Phase 3 — RCC & Structural Design: preliminary IS 456-style calculation tools.
    Every design result is conditional on stated assumptions and requires engineer review. */
-</script><script src="./redesign.js"></script><script src="./command-bar.js"></script><script src="./ai-assistant.js"></script></body></html></body></html>
+</script><script src="./redesign.js"></script><script src="./command-bar.js"></script><script src="./assistant-core.js"></script><script src="./ai-assistant.js"></script></body></html></body></html>
