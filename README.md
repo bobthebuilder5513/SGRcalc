@@ -31,7 +31,7 @@ It also includes a universal calculation contract, a dimensional quantity-expres
 
 ### Current dimensional coverage boundary
 
-The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 166 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
+The typed quantity engine performs intermediate-operation dimensional checks in its expression evaluator and equation solver. Registered legacy calculator functions are still implemented as their existing numeric formulas; the universal engine validates their declared inputs and finite outputs but does not yet instrument every internal arithmetic operation in all 374 functions. Unsupported unit labels are not silently guessed. Root searches are numerical and range/sample dependent, so they are not a proof that every possible root has been found.
 
 ## Engineering integrity
 
@@ -72,7 +72,8 @@ solver.js                            Equation and simultaneous-system solver
 charts.js                            SVG graph renderer
 studio.js                            Linked engineering workflow definitions
 ui.js                                Comparison, solver and studio interfaces
-tests/calculations.test.js         Reference, edge-case and registry tests
+calculations.test.js                Reference, edge-case and registry tests
+tests/catalog.test.js              Taxonomy, backlog and category-mapping tests
 docs/FORMULA_CATALOG.md            Formula list, reference basis and validation notes
 src/catalog/categories.json        Parent categories and subcategories
 src/catalog/calculator-backlog.json 2,000 planned calculator records
@@ -104,20 +105,28 @@ The master programme has 12 phases and a target of 2,000 functional calculators.
 | Phase | Scope | Target | Current status |
 |---|---|---:|---|
 | 1 | Core application architecture and calculation foundation | Platform | Complete baseline; ongoing maintenance |
-| 2 | Catalogue, taxonomy, registry, search and calculation platform | Platform | Complete baseline; taxonomy coverage being reconciled |
-| 3 | Mathematics | 160 | Partially implemented — 12 registered modules |
-| 4 | Finance & Economics | 220 | Partially implemented — 32 registered modules; active workstream |
-| 5 | Business & Management | 120 | Partially implemented — 20 registered modules; active workstream |
-| 6 | Mechanical Engineering | 180 | Partially implemented — 42 registered modules; active workstream |
-| 7 | Civil, Structural, Construction & Architecture | 320 | Partially implemented — 49 registered modules; active workstream |
-| 8 | Electrical, Electronics, Energy & Utilities | 250 | Partially implemented — 1 registered module |
-| 9 | Chemical, Process, Manufacturing & Industry | 270 | Partially implemented — 9 registered modules |
-| 10 | Science, Research & Computing | 230 | Planned |
-| 11 | Transport, Logistics, Agriculture & Natural Resources | 140 | Planned |
-| 12 | Health, Education & Everyday Life | 110 | Planned |
+| 2 | Catalogue, taxonomy, registry, search and calculation platform | Platform | Complete — 16 parents, 133 subcategories, 2,000 planned entries, 374 live modules and tested natural-language search |
+| 3 | Mathematics | 120 | Partially implemented — 12 registered modules |
+| 4 | Finance & Economics | 185 | Partially implemented — 141 registered modules; active workstream |
+| 5 | Business & Management | 120 | Partially implemented — 120 registered modules; active workstream |
+| 6 | Mechanical Engineering | 120 | Partially implemented — 42 registered modules; active workstream |
+| 7 | Civil, Structural, Construction & Architecture | 255 | Partially implemented — 49 registered modules; active workstream |
+| 8 | Electrical, Electronics, Energy & Utilities | 240 | Partially implemented — 1 registered module |
+| 9 | Chemical, Process, Manufacturing & Industry | 240 | Partially implemented — 9 registered modules |
+| 10 | Science, Research & Computing | 240 | Planned |
+| 11 | Transport, Logistics, Agriculture & Natural Resources | 240 | Planned |
+| 12 | Health, Education & Everyday Life | 240 | Planned |
 | | **Total** | **2,000** | |
 
 Phases 4–7 are being developed as the current combined work package, as requested. Existing calculators in a category count toward its progress only after they are reconciled to the live registry and pass the release tests. The earlier civil-only Phase 1–4 tracker was a separate implementation subtrack, not the master roadmap.
+
+## Phase 2 completion — SGRcalc 0.25.0
+
+Phase 2 is complete. The platform foundation now has a reconciled 16-parent / 133-subcategory taxonomy, a 2,000-record planned backlog, exact 15–16 planned entries per subcategory, parent-level coverage metadata, and a fail-closed mapping for all 374 live calculator modules. Planned backlog entries remain separate from working calculators.
+
+The registry regression suite loads all 374 live modules and checks their reference outputs, assumptions and calculation steps. Natural-language search includes deterministic routing, Indian number parsing, Hinglish aliases, typo tolerance, arithmetic and unit conversion; 100 representative query variants are covered by automated tests. Chromium browser smoke tests exercise the home shortcuts, Finance hierarchy, category search, calculation routes and mobile layout before GitHub Pages deployment.
+
+The strategic 2,000-calculator allocation is now reconciled with the catalogue breadth: Mathematics 120; Finance 185; Business & Management 120; Mechanical Engineering 120; Civil & Structural Engineering 135; Construction & Architecture 120; Electrical & Electronics 120; Energy & Utilities 120; Chemical & Process Engineering 120; Manufacturing & Industry 120; Science & Research 120; Computing & IT 120; Transport & Logistics 120; Agriculture & Natural Resources 120; Health & Medicine 120; Education & Everyday Life 120. Combined phase targets are 120, 185, 120, 120, 255, 240, 240, 240, 240 and 240 respectively for Phases 3–12.
 
 ## SGRcalc parent categories and 2,000-calculator programme
 
@@ -127,14 +136,14 @@ The catalogue now uses a parent → subcategory hierarchy with 16 main categorie
 
 The home page opens with two quick tools: the existing Basic Calculator and the existing GST invoice calculator. The remaining parent categories are browsable and searchable. The category library lets users choose a main category, choose one of its subcategories, and search within that parent.
 
-`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently has 165 registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
+`src/catalog/calculator-backlog.json` contains **2,000 uniquely identified planned calculator entries** assigned to parent categories and subcategories. These entries are a development backlog, not 2,000 working calculators. The application currently has 374 registered calculators. Planned entries must not be counted or shown as functional until each has deterministic calculation logic, explicit inputs/units, assumptions, valid-domain checks, independent reference tests, source records and limitations.
 
 The registry contract lives in `src/catalog/registry.schema.json`. Calculator lifecycle states are `planned`, `in-development`, `implemented`, `tested`, `verified` and `published`. Run `npm test` and `npm run catalog:check` before deployment.
 
 ## Development sequence
 
-1. Audit and map all existing calculations into the parent/child taxonomy; the live registry currently contains 149 unique modules.
-2. Finish formula, units, domain, source and independent-reference review of the existing library.
+1. Maintain the completed parent/child mapping for all 374 live modules; automated tests fail on unknown category labels.
+2. Continue formula, units, domain, source and independent-reference review of the existing library.
 3. Implement calculators from the 2,000-entry backlog in tested batches, starting with Finance and everyday tools, then Mathematics, engineering, construction, manufacturing, science and other domains.
 4. Release each batch only after deterministic tests, browser tests and review of assumptions and limitations.
 5. Keep the implemented count separate from the planned backlog count at all times.
@@ -297,3 +306,8 @@ Functional registry count: **165 unique calculators**. The 2,000 planned backlog
 ### SGRcalc 0.24.0 release verification
 
 The 0.24.0 release gate passed **265 calculation tests**, validated the 16-parent/133-subcategory taxonomy and all 2,000 planned backlog records, passed Chromium browser smoke tests with no page errors, and verified the live Pages deployment. The automated calculation harness includes all **165 registered calculators**.
+
+
+### SGRcalc 0.25.0 — Phase 2 platform and catalogue completion
+
+Closed Phase 2 by reconciling the 16-parent/133-subcategory taxonomy, the 2,000-entry planned backlog, per-subcategory and per-parent coverage metadata, and all 374 live registry modules. Strengthened catalogue validation and regression tests, added exact coverage assertions, and verified natural-language search and responsive browser flows in CI. The 2,000 planned entries are not counted as working calculators.
