@@ -1,4 +1,5 @@
 const { chromium } = require('playwright');
+const fs = require('node:fs');
 
 (async () => {
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
@@ -255,6 +256,24 @@ const { chromium } = require('playwright');
     if (mobile.nav === 'none' || mobile.mainWidth > 390 || mobile.documentWidth > mobile.viewportWidth + 1) {
       throw new Error('Mobile navigation or layout failed.');
     }
+
+    // Capture the requested responsive/theme review set.
+    fs.mkdirSync('artifacts/screenshots', {recursive:true});
+    await page.setViewportSize({width:1366,height:900});
+    await page.evaluate(() => { document.documentElement.dataset.theme='light'; location.hash='#/home'; });
+    await page.waitForSelector('#main h1');
+    await page.waitForTimeout(250);
+    await page.screenshot({path:'artifacts/screenshots/1366-light.png',fullPage:true});
+    await page.evaluate(() => { document.documentElement.dataset.theme='dark'; });
+    await page.waitForTimeout(150);
+    await page.screenshot({path:'artifacts/screenshots/1366-dark.png',fullPage:true});
+    await page.setViewportSize({width:390,height:844});
+    await page.evaluate(() => { document.documentElement.dataset.theme='light'; });
+    await page.waitForTimeout(150);
+    await page.screenshot({path:'artifacts/screenshots/390-light.png',fullPage:true});
+    await page.evaluate(() => { document.documentElement.dataset.theme='dark'; });
+    await page.waitForTimeout(150);
+    await page.screenshot({path:'artifacts/screenshots/390-dark.png',fullPage:true});
 
     if (pageErrors.length) throw new Error('Browser errors: ' + pageErrors.join(' | '));
     console.log(JSON.stringify({
