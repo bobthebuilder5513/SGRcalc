@@ -11,10 +11,10 @@ function score(m,query){const q=norm(query),qt=tokens(q);if(!q||!qt.length)retur
 if(qt.some(t=>['electricity','electric','bijli','kwh'].includes(t))&&/advert|click|ctr|campaign|marketing/.test(name+' '+cat))best*=.08;
 if(id==='emi'&&/\b(loan|emi|hafta|installment|kist)\b/.test(q))best=Math.max(best,.91);
 if(id==='torque'&&/\btorque\b/.test(q))best=Math.max(best,.97);
-if(id==='gear'&&/\b(gear|gearbox|reduction|reducer)\b/.test(q))best=Math.max(best,.86);
+if(id==='gear'&&/\b(gear|gearbox|reduction|reducer)\b/.test(q))best=Math.max(best,.98);
 if(id==='gst'&&/\b(gst|cgst|sgst|igst|tax)\b/.test(q))best=Math.max(best,.9);
 if(id==='concrete-volume'&&/\b(slab|cement|concrete|rcc)\b/.test(q))best=Math.max(best,.82);
-if(id==='electricity'&&/\b(electricity|electric|bijli|kwh|bill)\b/.test(q))best=Math.max(best,.9);
+if(id==='electricity'&&/\b(electricity|electric|bijli|kwh)\b/.test(q))best=Math.max(best,.9);
 return Math.min(1,best);}
 function rank(modules,query,limit=3){return(modules||[]).map(module=>({module,score:score(module,query)})).filter(x=>x.score>.12).sort((a,b)=>b.score-a.score||String(a.module.name).localeCompare(String(b.module.name))).slice(0,limit);}
 function parseQuery(query,module){const q=norm(query),values={},chips=[];if(module.id==='emi'){const amount=q.match(/(?:₹|rs\.?\s*)?(\d+(?:\.\d+)?)\s*(crore|cr|lakh|lac|lakhs|lacs|k|thousand)?\b/);if(amount){const n=Number(amount[1]),u=amount[2]||'',P=n*(/^(crore|cr)$/.test(u)?1e7:/^(lakh|lac|lakhs|lacs)$/.test(u)?1e5:/^(k|thousand)$/.test(u)?1e3:1);if(P>0)values.P=P;}const rate=q.match(/(\d+(?:\.\d+)?)\s*(?:%|percent|per cent|interest|p\.a\.)/);if(rate)values.a=Number(rate[1]);const years=q.match(/(\d+(?:\.\d+)?)\s*(?:years?|yrs?|year)/),months=q.match(/(\d+(?:\.\d+)?)\s*(?:months?|mos?)/);if(years)values.n=Math.round(Number(years[1])*12);else if(months)values.n=Math.round(Number(months[1]));}
