@@ -34,7 +34,7 @@ function percentage(q){
  m=s.match(/(-?\\d+(?:\\.\\d+)?)\\s*(?:total|maximum|overall)[^\\d]{0,30}(-?\\d+(?:\\.\\d+)?)/);
  if(m){const total=+m[1],part=+m[2];if(!total)return null;return {kind:'answer',reply:part+' out of '+total+' = '+fmt(part/total*100)+'%\\n\\nFormula: (part ÷ total) × 100',calculation:{part,total,percentage:part/total*100}};}
  m=s.match(/(-?\\d+(?:\\.\\d+)?)\\s*(?:gain|achieved|obtained|scored)[^\\d]{0,30}(-?\\d+(?:\\.\\d+)?)/);
- if(m){const part=+m[1],total=+m[2];if(!total)return null;return {kind:'answer',reply:part+' out of '+total+' = '+fmt(part/total*100)+'%\\n\\nFormula: (part ÷ total) × 100',calculation:{part,total,percentage:part/total*100};}return null;return {kind:'answer',reply:a+' out of '+b+' = '+fmt(a/b*100)+'%\n\nFormula: (part ÷ total) × 100',calculation:{part:a,total:b,percentage:a/b*100}};}
+ if(m){const part=+m[1],total=+m[2];if(!total)return null;return {kind:'answer',reply:part+' out of '+total+' = '+fmt(part/total*100)+'%\\n\\nFormula: (part ÷ total) × 100',calculation:{part,total,percentage:part/total*100}};return null;return {kind:'answer',reply:a+' out of '+b+' = '+fmt(a/b*100)+'%\n\nFormula: (part ÷ total) × 100',calculation:{part:a,total:b,percentage:a/b*100}};}
  return null;
 }
 function fmt(n){return Number(n.toFixed(6)).toLocaleString('en-IN',{maximumFractionDigits:6});}
