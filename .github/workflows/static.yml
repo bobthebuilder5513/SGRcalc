@@ -37,6 +37,8 @@ jobs:
           node-version: '20'
       - name: Run JavaScript syntax checks
         run: |
+          node --check ai-assistant.js
+          node --check server/index.js
           node --check command-bar.js
           node --check redesign.js
           node --check units.js
