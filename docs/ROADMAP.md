@@ -16,61 +16,61 @@ Build SGRcalc as a deterministic, searchable calculator platform spanning engine
 |---|---|---:|
 | 1 | Core application architecture and calculation foundation | Platform |
 | 2 | Catalogue, taxonomy, registry, search and calculation platform | Platform |
-| 3 | Mathematics | 160 |
-| 4 | Finance & Economics | 220 |
+| 3 | Mathematics | 120 |
+| 4 | Finance & Economics | 185 |
 | 5 | Business & Management | 120 |
-| 6 | Mechanical Engineering | 180 |
-| 7 | Civil, Structural, Construction & Architecture | 320 |
-| 8 | Electrical, Electronics, Energy & Utilities | 250 |
-| 9 | Chemical, Process, Manufacturing & Industry | 270 |
-| 10 | Science, Research & Computing | 230 |
-| 11 | Transport, Logistics, Agriculture & Natural Resources | 140 |
-| 12 | Health, Education & Everyday Life | 110 |
+| 6 | Mechanical Engineering | 120 |
+| 7 | Civil, Structural, Construction & Architecture | 255 |
+| 8 | Electrical, Electronics, Energy & Utilities | 240 |
+| 9 | Chemical, Process, Manufacturing & Industry | 240 |
+| 10 | Science, Research & Computing | 240 |
+| 11 | Transport, Logistics, Agriculture & Natural Resources | 240 |
+| 12 | Health, Education & Everyday Life | 240 |
 | | **Total** | **2,000** |
 
 ### Category-level allocation
 
 | Main category | Target |
 |---|---:|
-| Mathematics | 160 |
-| Finance & Economics | 220 |
+| Mathematics | 120 |
+| Finance & Economics | 185 |
 | Business & Management | 120 |
-| Mechanical Engineering | 180 |
-| Civil & Structural Engineering | 180 |
-| Electrical & Electronics | 150 |
-| Chemical & Process Engineering | 110 |
-| Construction & Architecture | 140 |
-| Manufacturing & Industry | 160 |
-| Energy & Utilities | 100 |
-| Science & Research | 130 |
-| Computing & IT | 100 |
-| Transport & Logistics | 70 |
-| Agriculture & Natural Resources | 70 |
-| Health & Medicine | 50 |
-| Education & Everyday Life | 60 |
+| Mechanical Engineering | 120 |
+| Civil & Structural Engineering | 135 |
+| Electrical & Electronics | 120 |
+| Chemical & Process Engineering | 120 |
+| Construction & Architecture | 120 |
+| Manufacturing & Industry | 120 |
+| Energy & Utilities | 120 |
+| Science & Research | 120 |
+| Computing & IT | 120 |
+| Transport & Logistics | 120 |
+| Agriculture & Natural Resources | 120 |
+| Health & Medicine | 120 |
+| Education & Everyday Life | 120 |
 | **Total** | **2,000** |
 
 Phase 7 combines Civil & Structural Engineering with Construction & Architecture. Phase 8 combines Electrical & Electronics with Energy & Utilities. Phase 9 combines Chemical & Process Engineering with Manufacturing & Industry. Phase 10 combines Science & Research with Computing & IT. Phase 11 combines Transport & Logistics with Agriculture & Natural Resources. Phase 12 combines Health & Medicine with Education & Everyday Life.
 
 ## Current verified repository baseline
 
-- Registered deterministic calculator modules in `index.html`: **165 unique IDs**.
+- Registered deterministic calculator modules in `index.html`: **374 unique IDs**.
 - Main categories: **16**.
 - Subcategories: **133**.
 - Planned backlog: **2,000 unique entries**.
 - Every subcategory must have at least 15 planned entries.
-- Current release version: **0.24.0**.
+- Current release version: **0.25.0**.
 - The 2,000-entry backlog currently covers all 133 subcategories with 15–16 planned entries each. The declared coverage metadata is reconciled to the actual taxonomy. Category assignment is fail-closed: unknown calculator labels are not silently placed under Mechanical Engineering. Every live calculator category is checked against the parent/subcategory taxonomy in automated tests.
 
-The 149 functional modules are spread across mechanical, civil/structural, construction, manufacturing, process, finance, business and mathematics topics. A category count is not the same as a completed phase: each phase target requires formula scope, inputs, units, assumptions, reference cases, edge tests, source records and documentation.
+The 374 functional modules are spread across Finance (141), Business & Management (120), Mechanical Engineering (42), Civil/Structural/Construction (49), Mathematics (12), Electrical & Electronics (1) and Chemical/Process/Manufacturing (9). A category count is not the same as a completed phase: each phase target requires formula scope, inputs, units, assumptions, reference cases, edge tests, source records and documentation.
 
 ## Phase status
 
 - **Phase 1 — Platform foundation:** baseline complete.
-- **Phase 2 — Catalogue and platform capabilities:** baseline complete; ongoing reconciliation and quality improvements.
+- **Phase 2 — Catalogue and platform capabilities:** complete — taxonomy, planned catalogue coverage, active registry mapping, search and browser release gates are reconciled.
 - **Phase 3 — Mathematics:** partially implemented (12 registered modules).
-- **Phase 4 — Finance & Economics:** partially implemented (32 registered modules); active workstream.
-- **Phase 5 — Business & Management:** partially implemented (20 registered modules); active workstream.
+- **Phase 4 — Finance & Economics:** partially implemented (141 registered modules); active workstream.
+- **Phase 5 — Business & Management:** partially implemented (120 registered modules); active workstream.
 - **Phase 6 — Mechanical Engineering:** partially implemented (42 registered modules); active workstream.
 - **Phase 7 — Civil, Structural, Construction & Architecture:** partially implemented (49 registered modules); active workstream.
 - **Phase 8 — Electrical, Electronics, Energy & Utilities:** partially implemented (1 registered module).
@@ -106,8 +106,8 @@ For engineering calculators, distinguish preliminary estimates from complete cod
 
 ## Immediate work order
 
-1. Keep the 2,000-entry backlog aligned with all 133 subcategories.
-2. Restore a green test and deployment pipeline after the RCC subcategory coverage correction.
+1. Maintain the completed 2,000-entry backlog and its exact parent/subcategory coverage metadata.
+2. Keep the calculation, catalogue, browser and deployment release gates green.
 3. Continue the combined Phases 4–7 programme in controlled batches: Finance & Economics, Business & Management, Mechanical Engineering, and Civil/Structural/Construction.
 4. Reconcile each implemented module to its category allocation and lifecycle status.
 5. Update this tracker after each accepted batch; never report deployment as live until GitHub Actions and the deployed-site smoke test pass.
@@ -215,3 +215,14 @@ The live registry contains **165 unique module IDs**: 157 at the 0.23.0 checkpoi
 ## 0.24.0 release-gate verification
 
 The 0.24.0 checkpoint passed **265/265 calculation tests**, all 165 registered module reference-output checks, JavaScript syntax, taxonomy/backlog validation, Chromium browser smoke tests with no page errors, and GitHub Pages live-site verification. The 2,000 planned catalogue records remain separate from the 165 functional modules.
+
+
+## Phase 2 closeout — 0.25.0
+
+Phase 2 is complete. The live catalogue contains 16 unique parent categories and 133 unique subcategories. The planned catalogue contains exactly 2,000 unique records, all explicitly marked planned and not implemented. Coverage is exactly 15–16 entries per subcategory; declared metadata records the actual totals for every parent category and is checked against the data by `npm run catalog:check`.
+
+The live JavaScript registry contains **374 unique working calculator modules**. All active legacy category labels map explicitly to a valid parent/subcategory; unknown labels fail the taxonomy regression rather than falling back to an arbitrary category. The calculation test harness checks all registered modules and their embedded reference cases. Natural-language search is covered by 100 representative query variants, including Hinglish loan phrases, Indian number formats, typo tolerance, direct arithmetic and unit conversion. Chromium smoke tests verify the landing page, Basic and GST shortcuts, Finance parent/child navigation, search, calculator routes and mobile layout.
+
+The 2,000 planned entries are a roadmap catalogue, not live functionality. Phase 3–12 targets now reconcile to the actual catalogue allocation: 120, 185, 120, 120, 255, 240, 240, 240, 240 and 240 respectively. Phase completion still requires deterministic implementation, domain and boundary tests, source/assumption documentation and appropriate professional review; registry count alone is not a completion claim.
+
+The Phase 2 closeout release passed JavaScript syntax checks, the calculation regression suite, strict catalogue validation, Chromium browser smoke tests, responsive screenshot capture, GitHub Pages deployment and live-site verification. The active Phase 4–7 work package currently contains 352 registered modules: Finance 141, Business & Management 120, Mechanical Engineering 42 and Civil/Structural/Construction 49.
