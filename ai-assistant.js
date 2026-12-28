@@ -75,19 +75,31 @@ function quickConvert(q){
  const precision=Math.abs(out)>=100?2:Math.abs(out)>=1?4:6;
  return value.toLocaleString('en-IN')+' '+src.u+' = '+out.toLocaleString('en-IN',{maximumFractionDigits:precision})+' '+dst.u+'\\n\\nConversion performed using the standard unit relationship. This is a unit conversion, not a motor performance or efficiency estimate.';
 }
+window.SGR_AI_ENDPOINT=window.SGR_AI_ENDPOINT||'https://sgrcalc-ai.onrender.com/api/assistant';
 async function ask(q){
  add(q,'user');
- const converted=quickConvert(q);if(converted){add(converted);return}
- if(window.SGR_AI_ENDPOINT){
-  try{state.textContent='Connected AI service';const res=await fetch(window.SGR_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,context:{product:'SGRcalc',calculatorCount:(window.M||[]).length,calculators:(window.M||[]).map(m=>({id:m.id,name:m.name,category:m.cat,formula:m.f,inputs:m.in}))}})});if(!res.ok)throw Error('AI service returned '+res.status);const data=await res.json();if(data.reply){add(String(data.reply));return}}catch(e){state.textContent='AI service unavailable · local smart mode';add('The connected AI service could not be reached. I will use the local calculator finder instead.')}
- }
+ let usedAI=false;
+ try{
+  state.textContent='Understanding your request…';
+  const res=await fetch(window.SGR_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,calculators:(window.M||[]).map(m=>({id:m.id,name:m.name,category:m.cat}))})});
+  const data=await res.json();
+  if(!res.ok)throw Error(data.error||'AI service is not ready');
+  if(data.reply){
+   usedAI=true;state.textContent='AI connected · verified calculation engine';
+   if(data.calculator){const m=data.calculator;add(data.reply,'bot',[{label:'Open '+m.name,run:()=>{if(typeof window.openMod==='function')window.openMod(m.id);close()}}]);}
+   else add(data.reply);
+   return;
+  }
+ }catch(e){state.textContent='AI connection unavailable · local tools active';}
+ const converted=quickConvert(q);
+ if(converted){add(converted);if(!usedAI)add('\\n\\nNote: AI connection is not active yet; this answer used the local conversion engine.');return;}
  const m=find(q);
  if(m){
-  add('I found a matching registered calculator: '+m.name+'.\nCategory: '+m.cat+'\nFormula: '+m.f+'\n\nOpen the calculator and enter the values in the labelled fields. I will not invent missing inputs or numerical results.', 'bot',[{label:'Open '+m.name,run:()=>{if(typeof window.openMod==='function')window.openMod(m.id);else if(typeof window.go==='function')window.go('eng');close()}}]);
+  add('Closest registered calculator: '+m.name+'.\\nCategory: '+m.cat+'\\nFormula: '+m.f+'\\n\\nOpen it and enter the labelled inputs. Numerical results are calculated by SGRcalc, not guessed by the assistant.', 'bot',[{label:'Open '+m.name,run:()=>{if(typeof window.openMod==='function')window.openMod(m.id);else if(typeof window.go==='function')window.go('eng');close()}}]);
   return;
  }
- try{if(typeof window.ev==='function'){const result=window.ev(q);if(Number.isFinite(result)){add('Calculated using SGRcalc’s deterministic arithmetic engine: '+result+'\nThis is arithmetic only; no AI model was used.');return}}}catch(_){}
- add('I could not confidently match that request to a registered calculator. Try including the subject and known values, for example:\n• Calculate GST on ₹1,00,000 at 18%\n• Find motor current for a 3-phase motor\n• Calculate concrete volume for a slab 20 ft × 15 ft × 5 in\n\nFor safety, I will not guess formulas or engineering inputs.');
+ try{if(typeof window.ev==='function'){const result=window.ev(q);if(Number.isFinite(result)){add('Calculated by SGRcalc’s arithmetic engine: '+result);return}}}catch(_){}
+ add('I could not confidently identify the calculation. Please tell me the quantity and any known values. I will not invent missing engineering inputs.');
 }
 function close(){panel.classList.remove('open');launch.setAttribute('aria-expanded','false')}
 launch.addEventListener('click',()=>{const on=!panel.classList.contains('open');panel.classList.toggle('open',on);launch.setAttribute('aria-expanded',String(on));if(on)input.focus()});
