@@ -22,29 +22,61 @@ return{values,chips,missing:(module.in||[]).filter(f=>!f.opts&&!f.o&&f.d==null&&
 function parseArithmetic(query){const s=String(query||'').trim().replace(/,/g,'').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');if(!/^[\d\s.+\-*/()%^!]+$/.test(s)||!/\d/.test(s)||!/[+\-*/%^!]/.test(s)||/!/.test(s))return null;try{const safe=s.replace(/\^/g,'**').replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');if(!/^[\d\s.+\-*/()%]+$/.test(safe))return null;const value=Function('"use strict";return ('+safe+')')();return Number.isFinite(value)?value:null;}catch(_){return null;}}
 return{norm,tokens,distance,similarity,score,rank,parseQuery,parseArithmetic};
 });
+
 (function(){
-if(!document.getElementById('nlq')||!window.SGRCommandCore)return;
-const core=window.SGRCommandCore,form=document.getElementById('nl'),input=document.getElementById('nlq'),msg=document.getElementById('nlmsg');
-const style=document.createElement('style');
-style.textContent='#nl{position:relative;flex:1;min-width:min(100%,320px);max-width:900px}#nlq{height:48px;border-radius:12px;padding:0 16px;background:var(--pn);border:1px solid var(--ln)}#nlq:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}#sgr-command-panel{position:absolute;left:0;right:0;top:calc(100% + 9px);z-index:1000;padding:12px;border:1px solid var(--ln);border-radius:14px;background:var(--pn);box-shadow:0 18px 50px #0003;display:none;max-height:min(70vh,560px);overflow:auto}#sgr-command-panel.open{display:block}.sgr-cmd-head{display:flex;justify-content:space-between;gap:8px;align-items:center;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:3px 5px 9px}.sgr-cmd-item{display:flex;width:100%;align-items:center;gap:12px;text-align:left;background:transparent;border:1px solid transparent;border-radius:9px;padding:10px;margin:2px 0}.sgr-cmd-item:hover,.sgr-cmd-item:focus-visible{background:var(--key);border-color:var(--ac)}.sgr-cmd-item strong{display:block}.sgr-cmd-item small{display:block;color:var(--mut);font-size:11px;margin-top:2px}.sgr-cmd-score{margin-left:auto;color:var(--mut);font:11px ui-monospace,monospace}.sgr-cmd-chips{display:flex;gap:7px;flex-wrap:wrap;padding:8px 4px}.sgr-cmd-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--ac);border-radius:999px;padding:5px 9px;background:color-mix(in srgb,var(--ac) 9%,var(--pn));font-size:12px}.sgr-cmd-chip input{width:90px;min-height:30px;padding:3px 6px;border-radius:6px}.sgr-cmd-empty{padding:12px;color:var(--mut);font-size:13px}.sgr-cmd-mic{height:44px;min-width:44px;padding:0;border-radius:10px}@media(max-width:760px){header{gap:10px;padding:10px 12px}#nl{order:2;min-width:100%;max-width:none}#nlq{height:46px}#sgr-command-panel{position:fixed;left:10px;right:10px;top:112px;max-height:65vh}}';
-document.head.appendChild(style);
-const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;if(Speech){const mic=document.createElement('button');mic.type='button';mic.className='sgr-cmd-mic';mic.title='Voice search';mic.setAttribute('aria-label','Voice search');mic.textContent='🎙';form.appendChild(mic);mic.onclick=()=>{const rec=new Speech();rec.lang='en-IN';rec.interimResults=false;rec.onresult=e=>{input.value=e.results[0][0].transcript;render();};rec.start();};}
-const panel=document.createElement('div');panel.id='sgr-command-panel';panel.setAttribute('role','listbox');form.appendChild(panel);let current=[],active=-1;
+const input=document.getElementById('mx-q'),panel=document.getElementById('mx-dd'),msg=document.getElementById('mx-msg');
+if(!input||!panel||!window.SGRCommandCore)return;
+const core=window.SGRCommandCore;let current=[],active=-1;
+const safe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function modules(){return typeof M!=='undefined'?M:[];}
-function render(){const q=input.value.trim();if(!q){panel.classList.remove('open');panel.innerHTML='';return;}const list=core.rank(modules(),q,4);current=list;active=-1;const arithmetic=core.parseArithmetic(q);let html='<div class="sgr-cmd-head"><span>Command suggestions</span><span>Enter to open · Esc to close</span></div>';if(arithmetic!=null)html+='<div class="sgr-cmd-item"><span><strong>Calculate expression</strong><small>'+q.replace(/</g,'&lt;')+' = '+arithmetic+'</small></span></div>';
-if(list.length&&list[0].score>=.48){html+=list.slice(0,3).map((x,i)=>'<button type="button" class="sgr-cmd-item" data-index="'+i+'"><span><strong>'+x.module.name+'</strong><small>'+x.module.cat+' · '+Math.round(x.score*100)+'% match</small></span><span class="sgr-cmd-score">'+(i===0?'BEST MATCH':'ALTERNATIVE')+'</span></button>').join('');const parsed=core.parseQuery(q,list[0].module);if(parsed.chips.length)html+='<div class="sgr-cmd-chips">'+parsed.chips.map(c=>'<label class="sgr-cmd-chip">'+c.label+' <input data-chip="'+c.key+'" value="'+c.value.replace(/"/g,'&quot;')+'"> '+c.unit+'</label>').join('')+'</div>';if(parsed.missing.length)html+='<div class="sgr-cmd-empty">Still needed: '+parsed.missing.join(', ')+'</div>';}
-else{html+='<div class="sgr-cmd-empty">No confident match. Choose a nearby tool instead of opening an unrelated calculator.</div>';html+=list.slice(0,3).map((x,i)=>'<button type="button" class="sgr-cmd-item" data-index="'+i+'"><span><strong>'+x.module.name+'</strong><small>'+x.module.cat+' · possible match</small></span></button>').join('');if(!list.length){
- if(/\b(bmi|body mass|body weight index)\b/.test(core.norm(q)))html+='<div class="sgr-cmd-empty">No BMI calculator is registered yet. Closest available: Unit Converter for height/weight units and Formula Builder for BMI = weight ÷ height².</div><button type="button" class="sgr-cmd-item" data-tab="conv"><strong>Unit Converter</strong><span class="sgr-cmd-score">OPEN</span></button><button type="button" class="sgr-cmd-item" data-tab="fx"><strong>Formula Builder</strong><span class="sgr-cmd-score">OPEN</span></button>';
- else if(/\b(electricity|electric|bijli|kwh|bill)\b/.test(core.norm(q))){const cost=modules().find(m=>m.id==='cost');if(cost){current=[{module:cost,score:.42}];html+='<div class="sgr-cmd-empty">No dedicated electricity-bill calculator is registered. The closest available tool can estimate electricity cost per tonne using kWh and tariff.</div><button type="button" class="sgr-cmd-item" data-index="0"><strong>'+cost.name+'</strong><small>'+cost.cat+' · electricity kWh and tariff inputs</small></button>';}else html+='<div class="sgr-cmd-empty">No dedicated electricity-bill calculator is registered. Browse Electrical & Energy tools to see available options.</div>';}
- else html+='<div class="sgr-cmd-empty">Try “loan ka hafta”, “GST kitna”, “motor torque” or “concrete volume”.</div>';
-}}
-panel.innerHTML=html;panel.classList.add('open');}
-function launch(item){const q=input.value.trim();if(!item){const arithmetic=core.parseArithmetic(q);if(arithmetic!=null){msg.textContent=q+' = '+arithmetic;panel.classList.remove('open');return;}return;}const parsed=core.parseQuery(q,item.module),values={...parsed.values};panel.querySelectorAll('[data-chip]').forEach(el=>{const n=Number(el.value);if(Number.isFinite(n))values[el.dataset.chip]=n;});fx._pre=values;cur=item.module;window.engActiveCat=cur.cat;go('eng');openMod(cur.id,values);fx._pre=null;const first=(cur.in||[]).find(f=>!f.opts&&!f.o&&(values[f.k]==null||values[f.k]===''));if(first)document.getElementById('f_'+first.k)?.focus();panel.classList.remove('open');msg.textContent='Opened '+cur.name+'. '+(first?'Complete the remaining inputs to calculate.':'All required inputs were detected; result calculated from the registered formula.');}
-form.onsubmit=e=>{e.preventDefault();if(current.length&&current[0].score>=.48)launch(current[0]);else{const arithmetic=core.parseArithmetic(input.value);if(arithmetic!=null){msg.textContent=input.value+' = '+arithmetic;panel.classList.remove('open');}else render();}};
-input.addEventListener('input',render);input.addEventListener('focus',()=>{if(input.value.trim())render();});
-panel.addEventListener('click',e=>{const tab=e.target.closest('[data-tab]')?.dataset.tab;if(tab){go(tab);panel.classList.remove('open');return;}const b=e.target.closest('[data-index]');if(b)launch(current[Number(b.dataset.index)]);});
-input.addEventListener('keydown',e=>{if(e.key==='Escape')panel.classList.remove('open');});
+function showMessage(s){msg.className='mx-note';msg.innerHTML='<span>'+safe(s)+'</span><button class="mx-b" data-nx aria-label="Dismiss message">×</button>';}
+function render(){
+ const q=input.value.trim();if(!q){panel.hidden=true;panel.innerHTML='';input.setAttribute('aria-expanded','false');return;}
+ const list=core.rank(modules(),q,5);current=list;active=-1;const arithmetic=core.parseArithmetic(q);
+ let html='';
+ if(arithmetic!=null)html+='<div role="option" class="sgr-cmd-item"><strong>Calculate expression</strong><small>'+safe(q)+' = '+arithmetic+'</small></div>';
+ if(list.length&&list[0].score>=.48){
+  html+=list.slice(0,3).map((x,i)=>'<div role="option" data-index="'+i+'" aria-selected="false"><strong>'+safe(x.module.name)+'</strong><small>'+safe(x.module.cat)+' · '+Math.round(x.score*100)+'% match · '+(i?'Alternative':'Best match')+'</small></div>').join('');
+  const p=core.parseQuery(q,list[0].module);
+  if(p.chips.length)html+='<div class="sgr-cmd-chips">'+p.chips.map(c=>'<label class="sgr-cmd-chip">'+safe(c.label)+' <input data-chip="'+safe(c.key)+'" value="'+safe(c.value)+'"> '+safe(c.unit)+'</label>').join('')+'</div>';
+  if(p.missing.length)html+='<div class="sgr-cmd-empty">Still needed: '+safe(p.missing.join(', '))+'</div>';
+ }else{
+  html+='<div class="sgr-cmd-empty">No confident match. Choose a nearby tool instead of opening an unrelated calculator.</div>';
+  html+=list.slice(0,3).map((x,i)=>'<div role="option" data-index="'+i+'"><strong>'+safe(x.module.name)+'</strong><small>'+safe(x.module.cat)+' · possible match</small></div>').join('');
+  const nq=core.norm(q);
+  if(/\b(bmi|body mass|body weight index)\b/.test(nq)){
+   html+='<div class="sgr-cmd-empty">No BMI calculator is registered yet. Closest available: Unit Converter for height/weight units and Formula Builder for BMI = weight ÷ height².</div><button type="button" data-tab="conv">Unit Converter</button> <button type="button" data-tab="fx">Formula Builder</button>';
+  }else if(/\b(electricity|electric|bijli|kwh|bill)\b/.test(nq)){
+   const cost=modules().find(m=>m.id==='cost');
+   if(cost){current=[{module:cost,score:.42}];html+='<div class="sgr-cmd-empty">No dedicated electricity-bill calculator is registered. Closest available: estimate electricity cost per tonne using kWh and tariff.</div><div role="option" data-index="0"><strong>'+safe(cost.name)+'</strong><small>'+safe(cost.cat)+' · electricity kWh and tariff inputs</small></div>';}
+   else html+='<div class="sgr-cmd-empty">No dedicated electricity-bill calculator is registered. Browse the available electrical and energy tools.</div>';
+  }else if(!list.length)html+='<div class="sgr-cmd-empty">Try “loan ka hafta”, “GST kitna”, “motor torque” or “concrete volume”.</div>';
+ }
+ panel.innerHTML=html;panel.hidden=false;input.setAttribute('aria-expanded','true');
+}
+function launch(item){
+ const q=input.value.trim();if(!item){const arithmetic=core.parseArithmetic(q);if(arithmetic!=null){showMessage(q+' = '+arithmetic);panel.hidden=true;return;}render();return;}
+ const parsed=core.parseQuery(q,item.module),values={...parsed.values};
+ panel.querySelectorAll('[data-chip]').forEach(el=>{const n=Number(el.value);if(Number.isFinite(n))values[el.dataset.chip]=n;});
+ if(typeof window.openMod!=='function'){showMessage('Calculator navigation is not ready. Please try again.');return;}
+ window.openMod(item.module.id,values);panel.hidden=true;const first=(item.module.in||[]).find(f=>!f.opts&&!f.o&&(values[f.k]==null||values[f.k]===''));
+ if(first)requestAnimationFrame(()=>document.getElementById('f_'+first.k)?.focus());
+ showMessage('Opened '+item.module.name+'. '+(first?'Complete the remaining inputs to calculate.':'All required values were detected; results use the registered deterministic formula.'));
+}
+input.oninput=render;input.onfocus=render;input.onblur=()=>setTimeout(()=>{if(!panel.contains(document.activeElement))panel.hidden=true;},120);
+input.onkeydown=e=>{
+ if(e.key==='Escape'){panel.hidden=true;input.setAttribute('aria-expanded','false');return;}
+ const options=[...panel.querySelectorAll('[data-index]')];
+ if(e.key==='ArrowDown'&&options.length){e.preventDefault();active=(active+1)%options.length;options[active].focus();}
+ if(e.key==='Enter'){e.preventDefault();if(current.length&&current[0].score>=.48)launch(current[0]);else{const arithmetic=core.parseArithmetic(input.value);if(arithmetic!=null)launch(null);else render();}}
+};
+panel.addEventListener('mousedown',e=>{const tab=e.target.closest('[data-tab]')?.dataset.tab;if(tab){e.preventDefault();location.hash='#/'+(tab==='conv'?'convert':'formulas');panel.hidden=true;return;}const el=e.target.closest('[data-index]');if(el){e.preventDefault();launch(current[Number(el.dataset.index)]);}});
+panel.addEventListener('input',e=>{if(e.target.matches('[data-chip]'))e.target.dataset.edited='1';});
 document.addEventListener('keydown',e=>{const tag=document.activeElement?.tagName;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();input.focus();input.select();render();}else if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!['INPUT','TEXTAREA','SELECT'].includes(tag)){e.preventDefault();input.focus();}});
-document.addEventListener('click',e=>{if(!form.contains(e.target))panel.classList.remove('open');});
-const oldGo=go;go=function(t){oldGo(t);panel.classList.remove('open');msg.textContent='';};if(location.hash)msg.textContent='';
+document.addEventListener('click',e=>{if(e.target.closest('[data-nx]')){msg.innerHTML='';msg.className='';}if(!e.target.closest('.mx-cmd'))panel.hidden=true;});
+window.addEventListener('hashchange',()=>{panel.hidden=true;msg.innerHTML='';msg.className='';input.value='';});
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(Speech&&!document.getElementById('sgr-mic')){const b=document.createElement('button');b.id='sgr-mic';b.type='button';b.className='mx-b';b.title='Voice search';b.setAttribute('aria-label','Voice search');b.textContent='🎙';input.parentElement.appendChild(b);b.addEventListener('click',()=>{const rec=new Speech();rec.lang='en-IN';rec.interimResults=false;rec.onresult=e=>{input.value=e.results[0][0].transcript;render();};rec.start();});}
+const st=document.createElement('style');st.textContent='.sgr-cmd-item{padding:10px 12px;border-bottom:1px solid var(--ln);cursor:pointer}.sgr-cmd-item:hover,.sgr-cmd-item:focus{background:var(--bg)}.sgr-cmd-item strong{display:block}.sgr-cmd-item small{display:block;color:var(--mut);font-size:11px}.sgr-cmd-chips{display:flex;gap:7px;flex-wrap:wrap;padding:9px}.sgr-cmd-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--ac);border-radius:20px;padding:5px 8px;font-size:11px}.sgr-cmd-chip input{width:82px;padding:4px}.sgr-cmd-empty{padding:10px 12px;color:var(--mut);font-size:12px}#sgr-mic{margin-left:6px;min-width:40px;height:39px}';
+document.head.appendChild(st);
 })();
