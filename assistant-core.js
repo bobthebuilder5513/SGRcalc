@@ -45,6 +45,11 @@ function percentage(q){
 }
 function fmt(n){return Number(n.toFixed(6)).toLocaleString('en-IN',{maximumFractionDigits:6});}
 function arithmetic(q,ev){
+ const natural=String(q||'').toLowerCase().replace(/,/g,'');
+ let diff=natural.match(/difference between (-?\d+(?:\.\d+)?) and (-?\d+(?:\.\d+)?)/);
+ if(diff){const a=+diff[1],b=+diff[2],result=Math.abs(a-b);return {kind:'answer',reply:'Difference between '+a+' and '+b+' = '+fmt(result),calculation:{expression:'absolute difference',result}};}
+ let sum=natural.match(/sum of (-?\d+(?:\.\d+)?) and (-?\d+(?:\.\d+)?)/);
+ if(sum){const a=+sum[1],b=+sum[2],result=a+b;return {kind:'answer',reply:a+' + '+b+' = '+fmt(result),calculation:{expression:'sum',result}};}
  let s=q.toLowerCase().replace(/,/g,'').replace(/what is|calculate|solve|equals|equal to|please/g,' ').replace(/×/g,'*').replace(/÷/g,'/').replace(/(d)s*xs*(d)/g,'$1*$2').trim();
  if(!/^[\d\s.+*/()%^\-]+$/.test(s)||!/[+*/%^-]/.test(s))return null;
  try{const n=ev(s);if(Number.isFinite(n))return {kind:'answer',reply:s+' = '+fmt(n),calculation:{expression:s,result:n}};}catch(_){}
