@@ -11,7 +11,7 @@ unit(['l','litre','litres','liter','liters'],'volume',.001,'L');unit(['ml','mill
 unit(['m2','sqm','square meter','square meters','square metre','square metres'],'area',1,'m²');unit(['ft2','sqft','sq ft','square foot','square feet'],'area',.09290304,'ft²');unit(['acre','acres'],'area',4046.8564224,'acre');unit(['hectare','hectares','ha'],'area',10000,'ha');
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const entries=Object.keys(U).sort((a,b)=>b.length-a.length).map(k=>({key:k,...U[k],re:new RegExp('(^|[^a-z0-9])'+esc(k)+'(?=$|[^a-z0-9])','gi')}));
-function extractUnits(s){const hits=[];for(const e of entries){e.re.lastIndex=0;let m;while((m=e.re.exec(s))){const start=m.index+m[1].length;if(e.key==='in'&&!/\\d\\s*$/.test(s.slice(0,start)))continue;hits.push({key:e.key,unit:e,start,end:start+e.key.length});}}hits.sort((a,b)=>a.start-b.start||b.key.length-a.key.length);const out=[];for(const h of hits){if(out.some(x=>h.start<x.end&&x.start<h.end))continue;out.push(h);}return out.sort((a,b)=>a.start-b.start);}
+function extractUnits(s){const hits=[];for(const e of entries){e.re.lastIndex=0;let m;while((m=e.re.exec(s))){const start=m.index+m[1].length;if(e.key==='in'&&!/\d\s*$/.test(s.slice(0,start)))continue;hits.push({key:e.key,unit:e,start,end:start+e.key.length});}}hits.sort((a,b)=>a.start-b.start||b.key.length-a.key.length);const out=[];for(const h of hits){if(out.some(x=>h.start<x.end&&x.start<h.end))continue;out.push(h);}return out.sort((a,b)=>a.start-b.start);}
 function convertIntent(q){
  const s=String(q||'').toLowerCase().replace(/,/g,'').replace(/²/g,'2').replace(/³/g,'3');
  const nm=s.match(/(?:^|[^a-z])(-?\d+(?:\.\d+)?)(?=$|[^a-z])/);if(!nm)return null;
