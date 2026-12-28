@@ -72,4 +72,4 @@ async function handle(req,res) {
  }
  return json(res,200,{intent:parsed.intent,reply:parsed.reply},ALLOWED_ORIGIN);
 }
-http.createServer((req,res)=>handle(req,res).catch(()=>json(res,500,{error:'Unexpected assistant error.'},ALLOWED_ORIGIN))).listen(PORT,'0.0.0.0',()=>console.log('SGRcalc AI listening on '+PORT));
+if (require.main === module) http.createServer((req,res)=>handle(req,res).catch(()=>json(res,500,{error:'Unexpected assistant error.'},ALLOWED_ORIGIN))).listen(PORT,'0.0.0.0',()=>console.log('SGRcalc AI listening on '+PORT));\nmodule.exports = { convert };
