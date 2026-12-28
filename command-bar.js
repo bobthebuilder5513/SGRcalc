@@ -10,7 +10,7 @@ function aliasesFor(m){const id=String(m.id||'').toLowerCase(),name=norm(m.name)
 function score(m,query){const q=norm(query),qt=tokens(q);if(!q||!qt.length)return 0;const id=String(m.id||'').toLowerCase(),name=norm(m.name),cat=norm(m.cat);let best=0;for(const a0 of aliasesFor(m)){const a=norm(a0);if(a===q)best=Math.max(best,1);if(a.includes(q)||q.includes(a))best=Math.max(best,Math.min(.98,.78+Math.min(q.length,a.length)/Math.max(q.length,a.length)*.2));const at=tokens(a);let hits=0;for(const t of qt){let b=0;for(const x of at)b=Math.max(b,similarity(t,x));if(b>=.78)hits+=b;}best=Math.max(best,(hits/qt.length)*.74+(qt.filter(t=>a.includes(t)).length/qt.length)*.18+(name.includes(q)?0.12:0));}
 if(qt.some(t=>['electricity','electric','bijli','kwh'].includes(t))&&/advert|click|ctr|campaign|marketing/.test(name+' '+cat))best*=.08;
 if(id==='emi'&&/\b(loan|emi|hafta|installment|kist)\b/.test(q))best=Math.max(best,.91);
-if(id==='torque'&&/\btorque\b/.test(q))best=Math.max(best,.86);
+if(id==='torque'&&/\btorque\b/.test(q))best=Math.max(best,.97);
 if(id==='gear'&&/\b(gear|gearbox|reduction|reducer)\b/.test(q))best=Math.max(best,.86);
 if(id==='gst'&&/\b(gst|cgst|sgst|igst|tax)\b/.test(q))best=Math.max(best,.9);
 if(id==='concrete-volume'&&/\b(slab|cement|concrete|rcc)\b/.test(q))best=Math.max(best,.82);
